@@ -42,6 +42,8 @@ def main() -> None:
     ap.add_argument("--grad-accum", type=int, default=16)
     ap.add_argument("--seed", type=int, default=3407)
     ap.add_argument("--eval-steps", type=int, default=20)
+    ap.add_argument("--save-steps", type=int, default=0,
+                    help="checkpoint every N steps; rerunning with the same --out resumes")
     ap.add_argument("--no-merge", action="store_true")
     args = ap.parse_args()
 
@@ -79,14 +81,16 @@ def main() -> None:
             num_train_epochs=args.epochs, learning_rate=args.lr,
             lr_scheduler_type="cosine", warmup_ratio=0.03, weight_decay=0.01,
             optim="adamw_8bit", bf16=True, logging_steps=5,
-            eval_strategy="steps", eval_steps=args.eval_steps, eval_on_start=True, save_strategy="no",
+            eval_strategy="steps", eval_steps=args.eval_steps, eval_on_start=True,
+            save_strategy="steps" if args.save_steps else "no", save_steps=args.save_steps or 500, save_total_limit=2,
             seed=args.seed, report_to="none"))
     trainer = train_on_responses_only(
         trainer, instruction_part="<|im_start|>user\n", response_part="<|im_start|>assistant\n")
 
     torch.cuda.reset_peak_memory_stats()
     t0 = time.time()
-    stats = trainer.train()
+    resume = bool(args.save_steps) and any((out / "checkpoints").glob("checkpoint-*"))
+    stats = trainer.train(resume_from_checkpoint=resume)
     final_eval = trainer.evaluate()
     gib = 1024 ** 3
     vram = {"peak_allocated_gib": round(torch.cuda.max_memory_allocated() / gib, 3),
