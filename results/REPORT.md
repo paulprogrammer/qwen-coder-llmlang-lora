@@ -9,6 +9,7 @@ Holdout A: 55 single functions, hidden tests. Holdout B: 30 programs, golden std
 | run | A compile | A test | A test pass@5 | B compile | B test | A compile, spec | A test, spec | B compile, spec | B test, spec | held-out ppl |
 |---|---|---|---|---|---|---|---|---|---|---|
 | qwen1.5b-base | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 16.4 | 0.0 | 3.3 | 0.0 | 4.076 |
+| qwen1.5b-base-v2 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 16.4 | 0.0 | 10.0 | 0.0 | 4.054 |
 | qwen1.5b-lora-v1 | 27.3 | 10.9 | 14.5 | 26.7 | 20.0 | 32.7 | 1.8 | 36.7 | 13.3 | 2.258 |
 | qwen7b-base | 0.0 | 0.0 | 0.0 | - | - | 7.3 | 3.6 | - | - | 3.469 |
 
@@ -17,6 +18,7 @@ Holdout A: 55 single functions, hidden tests. Holdout B: 30 programs, golden std
 | run | HumanEval+ | MBPP+ | LCB v6 easy+medium |
 |---|---|---|---|
 | qwen1.5b-base | 59.1 | 55.8 | 18.9 |
+| qwen1.5b-base-v2 | - | - | - |
 | qwen1.5b-lora-v1 | 57.9 | 57.7 | 16.8 |
 | qwen7b-base | 83.5 | 67.7 | 36.8 |
 
@@ -24,6 +26,8 @@ Holdout A: 55 single functions, hidden tests. Holdout B: 30 programs, golden std
 
 - qwen1.5b-base / A zero: per-category greedy control 0/6, json 0/2, money 0/6, scalar 0/17, shape 0/7, stdlib 0/4, string 0/13; top diagnostics E001×197, E002×100, E022×32, E013×1
 - qwen1.5b-base / A spec: per-category greedy control 0/6, json 0/2, money 0/6, scalar 0/17, shape 0/7, stdlib 0/4, string 0/13; top diagnostics E022×170, E002×69, E001×36, runtime/test×18, E010×13
+- qwen1.5b-base-v2 / A zero: per-category greedy control 0/6, json 0/2, money 0/6, scalar 0/17, shape 0/7, stdlib 0/4, string 0/13; top diagnostics E001×197, E002×99, E022×32, E010×1, E033×1
+- qwen1.5b-base-v2 / A spec: per-category greedy control 0/6, json 0/2, money 0/6, scalar 0/17, shape 0/7, stdlib 0/4, string 0/13; top diagnostics E022×162, E002×75, E001×34, runtime/test×20, E010×15
 - qwen1.5b-lora-v1 / A zero: per-category greedy control 4/6, json 0/2, money 0/6, scalar 1/17, shape 1/7, stdlib 0/4, string 0/13; top diagnostics E002×67, E001×65, runtime/test×59, E018×33, E024×27
 - qwen1.5b-lora-v1 / A spec: per-category greedy control 0/6, json 0/2, money 0/6, scalar 1/17, shape 0/7, stdlib 0/4, string 0/13; top diagnostics runtime/test×85, E002×71, E024×55, E001×41, E018×25
 - qwen7b-base / A zero: per-category greedy control 0/6, json 0/2, money 0/6, scalar 0/17, shape 0/7, stdlib 0/4, string 0/13; top diagnostics E001×118, E022×106, E002×103, E013×3
