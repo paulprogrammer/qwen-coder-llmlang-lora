@@ -1,0 +1,76 @@
+{
+  "zero": {
+    "tasks": 55,
+    "greedy_pass@1": 0.10909090909090909,
+    "greedy_compile_rate": 0.2727272727272727,
+    "sampled_compile_rate": 0.24727272727272728,
+    "per_category_greedy": {
+      "control": "4/6",
+      "json": "0/2",
+      "money": "0/6",
+      "scalar": "1/17",
+      "shape": "1/7",
+      "stdlib": "0/4",
+      "string": "0/13"
+    },
+    "failure_diagnostics": {
+      "E002": 67,
+      "E001": 65,
+      "runtime/test": 59,
+      "E018": 33,
+      "E024": 27,
+      "E017": 25,
+      "E013": 16,
+      "E005": 5,
+      "E004": 2,
+      "E009": 2,
+      "E010": 2,
+      "E006": 1
+    },
+    "passed_tasks_greedy": [
+      "clamp",
+      "day_name",
+      "make_squares",
+      "safe_div",
+      "sign",
+      "status_text"
+    ],
+    "pass@1": 0.07272727272727272,
+    "pass@5": 0.14545454545454545
+  },
+  "spec": {
+    "tasks": 55,
+    "greedy_pass@1": 0.01818181818181818,
+    "greedy_compile_rate": 0.32727272727272727,
+    "sampled_compile_rate": 0.2581818181818182,
+    "per_category_greedy": {
+      "control": "0/6",
+      "json": "0/2",
+      "money": "0/6",
+      "scalar": "1/17",
+      "shape": "0/7",
+      "stdlib": "0/4",
+      "string": "0/13"
+    },
+    "failure_diagnostics": {
+      "runtime/test": 85,
+      "E002": 71,
+      "E024": 55,
+      "E001": 41,
+      "E018": 25,
+      "E010": 11,
+      "E006": 11,
+      "E013": 10,
+      "E009": 7,
+      "E012": 2,
+      "E004": 1,
+      "E005": 1,
+      "E026": 1
+    },
+    "passed_tasks_greedy": [
+      "clamp"
+    ],
+    "pass@1": 0.02909090909090909,
+    "pass@5": 0.07272727272727272
+  }
+}
