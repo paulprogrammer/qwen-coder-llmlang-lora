@@ -1,0 +1,44 @@
+# Few-shot exemplars for the distillation teacher prompt. Deliberately distinct
+# from every eval task; verified by distill/run_distill.py --check-fewshot.
+- prompt: |
+    Write a function that returns the number of decimal digits in a non-negative integer (0 has 1 digit).
+
+    Implement it in llmlang as `: digit_count:int n:int`.
+  solution: |
+    : digit_count:int n:int
+        ? lt $ n 10
+            1
+            + 1 @1 digit_count / $ n 10
+  cases:
+    - ["@1 digit_count 0", "1"]
+    - ["@1 digit_count 12345", "5"]
+- prompt: |
+    Write a function that removes every space character from a string.
+
+    Implement it in llmlang as `: remove_spaces:str s:str`.
+  solution: |
+    : remove_spaces:str s:str
+        ? = sl $ s 0
+            ""
+            L head ss $ s 0 1
+            L rest @1 remove_spaces ss $ s 1 - sl $ s 1
+            ? = $ head " "
+                $ rest
+                sc $ head $ rest
+  cases:
+    - ['@1 remove_spaces " a b  c "', '"abc"']
+    - ['@1 remove_spaces ""', '""']
+- prompt: |
+    Write a function that returns True when an integer is a multiple of both 4 and 6, and False otherwise. Python's `%` operator is not available in llmlang.
+
+    Implement it in llmlang as `: multiple_of_12:bool n:int`.
+  solution: |
+    : rem:int a:int b:int
+        - $ a * / $ a $ b $ b
+
+    : multiple_of_12:bool n:int
+        & = @2 rem $ n 4 0 = @2 rem $ n 6 0
+  cases:
+    - ["@1 multiple_of_12 24", "1"]
+    - ["@1 multiple_of_12 18", "0"]
+    - ["@1 multiple_of_12 0", "1"]
