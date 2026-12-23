@@ -22,6 +22,7 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 | 7B v1 | 2,186 | 92a7e9e | **11/36** | 26/55 | 11/30 | 78.7 | 66.7 | 30.5 | 0.401 |
 | 7B v2 (source prompts) | 2,217 | 92a7e9e | **13/36** | 31/55 | 9/30 | - | - | - | 0.413 |
 | 7B v2, one epoch | 2,217 | 92a7e9e | 8/36 | 22/55 | 9/30 | - | - | - | 0.408 |
+| 7B v3 (string, `sf`, money examples) | 2,736 | 8086005 | running | | | | | | |
 
 ## 2026-12-22: Harness and baselines
 
@@ -125,3 +126,11 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 - Problem: one 7B run occupies the laptop for an hour, and 14B does not fit in 8 GB.
 - `cloud/modal_train.py` runs the unchanged trainer on a rented GPU with the locked packages and returns only the adapter (319 MB). `train/merge_adapter.py` merges it locally. Remerging round 6's adapter that way reproduced all 339 tensors exactly, so cloud and local runs share the same path to the benchmarks.
 - Status: the image builds. No GPU job has run yet, because Modal requires a payment method first. Speed and cost are still estimates.
+
+## 2026-12-23: Round 7, new source examples (7b v3, running)
+
+- Question: do the 33 new llmlang example programs fix the string, splitting, and money failures? Same recipe as round 5 (two epochs).
+- Built from llmlang 8086005, llmlang-docs ceb85b4, spearmint 5ff808b60. 2,736 training examples (up from 2,217) and 38% more answer tokens. Validation set size unchanged at 33.
+- All corpus, translated, loop, and targeted examples and all reference answers pass on 8086005, whose compiler source matches 92a7e9e. No held-out task names, Holdout B files, or hint text in training answers.
+- Memory test on the 32 longest examples: 6.1 GiB peak.
+- Caveat: the new examples were requested after reading Holdout A failures, so A will flatter this run. Judge it on the final set and Holdout B.
