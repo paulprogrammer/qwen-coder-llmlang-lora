@@ -15,6 +15,6 @@ finish_train() {
 }
 stage 7b-train uv run python train/train_lora.py --model $B --out $OUT --epochs 2 --save-steps 40
 stage 7b-gguf finish_train
-stage 7b-eval eval/run_all.sh $RUN "$GGUF" $OUT/merged
-stage 7b-base-eval eval/run_all.sh qwen7b-base-v2 models/gguf/qwen7b-base.Q4_K_M.gguf $B --skip-general
+stage 7b-eval eval/run_all.sh $RUN "$GGUF" $OUT/merged --4bit
+stage 7b-base-eval eval/run_all.sh qwen7b-base-v2 models/gguf/qwen7b-base.Q4_K_M.gguf $B --4bit --skip-general
 echo ROUND4_DONE

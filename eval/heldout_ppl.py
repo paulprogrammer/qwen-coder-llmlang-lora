@@ -26,6 +26,12 @@ def main() -> None:
     ap.add_argument("--load-4bit", action="store_true")
     args = ap.parse_args()
 
+    # A 7B in 16-bit is about 15 GB: fall back to 4-bit instead of running out of memory.
+    weights = sum(f.stat().st_size for f in Path(args.model).glob("*.safetensors"))
+    if not args.load_4bit and weights > 0.8 * torch.cuda.get_device_properties(0).total_memory:
+        args.load_4bit = True
+        print(f"{weights / 1e9:.1f} GB of weights will not fit in 16-bit, loading in 4-bit")
+
     tok = AutoTokenizer.from_pretrained(args.model)
     quant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.bfloat16,
                                bnb_4bit_quant_type="nf4") if args.load_4bit else None
