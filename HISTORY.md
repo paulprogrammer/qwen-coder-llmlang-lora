@@ -17,7 +17,10 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 | 1.5B v2-corpus | 852 | 2.0.3 | 0/36 | 4/55 | 7/30 | - | - | - | 0.516 |
 | 1.5B v2-full | 1,938 | 2.0.3 | 6/36 | 18/55 | 9/30 | 63.4 | 57.9 | 15.8 | 0.460 |
 | 1.5B v3-order | 1,938 | 2.0.3 | 2/36 | 21/55 | 8/30 | - | - | - | 0.461 |
-| 1.5B v3-loops | 2,178 | 2.0.3 | 6/36 | 25/55 | 9/30 | 63.4 | 59.8 | 16.8 | 0.465 |
+| 1.5B v3-loops | 2,178 | 92a7e9e | 6/36 | 25/55 | 9/30 | 63.4 | 59.8 | 16.8 | 0.465 |
+| 7B untrained | - | 92a7e9e | 0/36 | 0/55 | 0/30 | 83.5 | 67.7 | 36.8 | - |
+| 7B v1 | 2,186 | 92a7e9e | **11/36** | 26/55 | 11/30 | 78.7 | 66.7 | 30.5 | 0.401 |
+| 7B v2 (source prompts) | 2,217 | 92a7e9e | running | | | | | | |
 
 ## 2026-12-22: Harness and baselines
 
@@ -57,7 +60,10 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 - Training: 58 minutes, 6.3 GiB peak VRAM, validation loss 0.401 (best 1.5B: 0.465).
 - Incident avoided: the perplexity step would have loaded 15 GB of 16-bit weights on an 8 GB card. It now falls back to 4-bit. `5a3bcb3`
 - Incident: `llmlang test` caches every test binary and never evicts, which filled the 18 GB `/tmp` quota during this round's benchmarks. The harness now disables that cache. Results are checked for disk errors before they are reported.
-- Results: pending.
+- Result: the final set went from 6 of 36 (best 1.5B) to 11 of 36, and from 16 to 41 of 180 on sampled answers. Holdout A barely moved (25 to 26), which fits the view that the 1.5B's A score was inflated by data aimed at it. `d662713`
+- Wrong helper argument counts are nearly gone: 8 of 175 answers.
+- Cost: Python scores fell for the first time (HumanEval+ 83.5 to 78.7, LiveCodeBench 36.8 to 30.5). Validation loss bottomed at 0.381 near the end of epoch 1 and drifted up to 0.401, so a one-epoch run is worth testing.
+- The test cache fix and the upstream report: `dbd8bba`, llmlang #65. One of 1,872 saved answers across both 7B runs was hit by the full disk; it was regraded.
 
 ## 2026-12-23: Source annotations, ahead of round 5
 
@@ -66,3 +72,11 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 - Sampled hints matched the code in every case checked. No hint text reaches an answer, and no Holdout B file reaches training.
 - llmlang-docs moved to the 2.0 syntax at the source, so `lib/syntax.py` now only rewrites the hand-written `mod` helpers in rosetta 02, 05, 06, and 08 to `%`. Held-out text is unchanged by either edit.
 - The newest llmlang rejects unterminated strings, which exposed badly escaped failure messages in our harness. Fixed; grades are unaffected.
+
+## 2026-12-23: Round 5, 7B with source prompts (7b v2, running)
+
+- Question: how much do accurate task descriptions help? The model, recipe, and epochs match round 4. The data differs in three ways: descriptions come from the source hints, nine units and nine repair fixes are new, and llmlang moved to 92a7e9e.
+- Built from llmlang 92a7e9e, llmlang-docs ceb85b4, spearmint 5ff808b60. 2,217 examples, 772 of them (training and validation, before length filtering) described by source hints. `0396f93`
+- Every translated, loop, targeted, and corpus example and every reference answer was rechecked on 92a7e9e. No earlier pass count changed when 7B v1, the untrained 7B, and 1.5B v3-loops were regraded on it.
+- Caught before training: the filter for `^0`-style variables was reading comments, so a prompt that mentioned `^` dropped all 22 functions of the quantum simulator. It now looks at code only.
+- The validation examples also changed descriptions, so validation loss is not comparable with round 4.
