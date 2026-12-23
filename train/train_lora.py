@@ -4,17 +4,22 @@ Loss is computed on assistant turns only. Saves the adapter and a merged
 16-bit model (for GGUF conversion, so the post-training benchmark runs on the
 same llama.cpp path and quantization as the baseline).
 
-1.5B: bf16 LoRA fits easily in 8 GB.  7B: --load-4bit (QLoRA) at seq 2048.
+Settings target an 8 GB GPU for both model sizes: 4-bit QLoRA, micro-batch 1
+with gradient accumulation, Unsloth checkpointing, 8-bit AdamW, sequence <= 2048.
+Writes train_log.json (loss history, VRAM peak, time) and loss_curve.csv.
 """
 from __future__ import annotations
 
 import argparse
+import csv
 import json
+import time
 from pathlib import Path
 
 from unsloth import FastLanguageModel  # must precede transformers/trl imports
 from unsloth.chat_templates import train_on_responses_only
 
+import torch
 from datasets import load_dataset
 from trl import SFTConfig, SFTTrainer
 
@@ -28,15 +33,15 @@ def main() -> None:
     ap.add_argument("--train", default=str(ROOT / "data/sft/train.jsonl"))
     ap.add_argument("--val", default=str(ROOT / "data/sft/val.jsonl"))
     ap.add_argument("--max-seq", type=int, default=2048)
-    ap.add_argument("--load-4bit", action="store_true")
     ap.add_argument("--rank", type=int, default=32)
     ap.add_argument("--alpha", type=int, default=32)
     ap.add_argument("--dropout", type=float, default=0.0)
-    ap.add_argument("--epochs", type=float, default=2.0)
+    ap.add_argument("--epochs", type=float, default=3.0)
     ap.add_argument("--lr", type=float, default=2e-4)
-    ap.add_argument("--batch", type=int, default=4)
-    ap.add_argument("--grad-accum", type=int, default=4)
+    ap.add_argument("--batch", type=int, default=1)
+    ap.add_argument("--grad-accum", type=int, default=16)
     ap.add_argument("--seed", type=int, default=3407)
+    ap.add_argument("--eval-steps", type=int, default=20)
     ap.add_argument("--no-merge", action="store_true")
     args = ap.parse_args()
 
@@ -46,7 +51,7 @@ def main() -> None:
 
     model, tokenizer = FastLanguageModel.from_pretrained(
         model_name=args.model, max_seq_length=args.max_seq,
-        load_in_4bit=args.load_4bit, dtype=None)
+        load_in_4bit=True, dtype=None)
     model = FastLanguageModel.get_peft_model(
         model, r=args.rank, lora_alpha=args.alpha, lora_dropout=args.dropout,
         target_modules=["q_proj", "k_proj", "v_proj", "o_proj",
@@ -58,6 +63,10 @@ def main() -> None:
 
     ds = load_dataset("json", data_files={"train": args.train, "val": args.val})
     ds = ds.map(render, batched=True, remove_columns=ds["train"].column_names)
+    # Truncating a program teaches the model to stop mid-module: drop instead.
+    before = len(ds["train"])
+    ds = ds.filter(lambda ex: len(tokenizer(text=ex["text"]).input_ids) <= args.max_seq)
+    print(f"dropped {before - len(ds['train'])} of {before} examples over {args.max_seq} tokens")
 
     trainer = SFTTrainer(
         model=model, processing_class=tokenizer,
@@ -69,18 +78,32 @@ def main() -> None:
             gradient_accumulation_steps=args.grad_accum,
             num_train_epochs=args.epochs, learning_rate=args.lr,
             lr_scheduler_type="cosine", warmup_ratio=0.03, weight_decay=0.01,
-            optim="adamw_8bit", bf16=True, logging_steps=10,
-            eval_strategy="steps", eval_steps=50, save_strategy="no",
+            optim="adamw_8bit", bf16=True, logging_steps=5,
+            eval_strategy="steps", eval_steps=args.eval_steps, eval_on_start=True, save_strategy="no",
             seed=args.seed, report_to="none"))
     trainer = train_on_responses_only(
         trainer, instruction_part="<|im_start|>user\n", response_part="<|im_start|>assistant\n")
 
+    torch.cuda.reset_peak_memory_stats()
+    t0 = time.time()
     stats = trainer.train()
     final_eval = trainer.evaluate()
-    log = {"train": stats.metrics, "eval": final_eval, "history": trainer.state.log_history}
+    gib = 1024 ** 3
+    vram = {"peak_allocated_gib": round(torch.cuda.max_memory_allocated() / gib, 3),
+            "peak_reserved_gib": round(torch.cuda.max_memory_reserved() / gib, 3),
+            "device_total_gib": round(torch.cuda.get_device_properties(0).total_memory / gib, 3)}
+    history = trainer.state.log_history
+    log = {"train": stats.metrics, "eval": final_eval, "vram": vram,
+           "wall_seconds": round(time.time() - t0), "examples": len(ds["train"]), "history": history}
+    with open(out / "loss_curve.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["step", "epoch", "train_loss", "val_loss"])
+        for h in history:
+            if "loss" in h or "eval_loss" in h:
+                w.writerow([h["step"], round(h["epoch"], 3), h.get("loss", ""), h.get("eval_loss", "")])
     (out / "train_log.json").write_text(json.dumps(log, indent=2))
     print(json.dumps({"train_loss": stats.metrics.get("train_loss"),
-                      "eval_loss": final_eval.get("eval_loss")}, indent=2))
+                      "eval_loss": final_eval.get("eval_loss"), "vram": vram}, indent=2))
 
     model.save_pretrained(str(out / "adapter"))
     tokenizer.save_pretrained(str(out / "adapter"))
