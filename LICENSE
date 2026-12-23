@@ -1,0 +1,14 @@
+Copyright (C) 2026 Paul Williams
+
+This project is licensed under either of
+
+  * WTFPL, Version 2 (LICENSE-WTFPL)
+  * BSD Zero Clause License (LICENSE-0BSD)
+
+at your option.
+
+SPDX-License-Identifier: WTFPL OR 0BSD
+
+This covers the source code in this repository. Model weights and LoRA
+adapters derived from Qwen2.5-Coder remain subject to the base model's
+license; see the model card for the size used.
