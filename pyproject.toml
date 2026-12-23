@@ -1,0 +1,30 @@
+[project]
+name = "qwen-coder-lora"
+version = "0.1.0"
+description = "LoRA fine-tuning of Qwen2.5-Coder for llmlang, with pre/post coding benchmarks"
+license = "WTFPL OR 0BSD"
+license-files = ["LICENSE", "LICENSE-*"]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "datasets>=4.8.5",
+    "duckdb>=2.0.1",
+    "evalplus>=0.3.1",
+    "openai>=3.75.0",
+    "pyyaml>=6.0.5",
+    "torch>=2.11.0",
+    "torchvision>=0.26.0",
+    "tqdm>=4.70.2",
+    "unsloth>=2026.12.14",
+]
+
+[tool.uv]
+package = false
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }

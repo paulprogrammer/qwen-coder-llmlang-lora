@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+# Large or re-downloadable artifacts (scripts/setup.sh recreates them)
+models/
+runs/
+work/
+*.gguf
+tools/llama.cpp/
+tools/LiveCodeBench/
+# Generated data: rebuilt deterministically by the scripts. The small JSON
+# reports (corpus manifest, SFT mix) are kept for provenance.
+data/*
+!data/*.json
+# evalplus working dirs are large and regenerated per run
+results/*/evalplus/
+# Unsloth regenerates its patched trainer sources on import
+unsloth_compiled_cache/
+# Unsloth regenerates its patched trainer sources on import
+unsloth_compiled_cache/
