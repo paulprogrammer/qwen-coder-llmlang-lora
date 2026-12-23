@@ -7,6 +7,7 @@ Usage: eval/regrade.py <run>
 """
 import collections
 import json
+import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -63,3 +64,14 @@ for suite, (tasks, run) in SUITES.items():
         print(f"{suite}/{cond}: {len(rows)} answers, compile {rate('compiled'):.3f}, "
               f"pass {rate('passed'):.3f}, changed: {dict(flips) or 'none'}", flush=True)
     spath.write_text(json.dumps(summary, indent=2))
+
+# Answers were generated under one compiler and graded under another: record both.
+prov = out / "provenance.json"
+if prov.exists():
+    d = json.loads(prov.read_text())
+    now = (ROOT / "data_src" / "llmlang.commit").read_text().strip()
+    if d["llmlang_commit"] != now:
+        d.setdefault("generated_with_llmlang_commit", d["llmlang_commit"])
+        d["llmlang_commit"] = now
+        d["llmlang_version"] = subprocess.run(["llmlang", "--help"], capture_output=True, text=True).stdout.split("\n")[0]
+        prov.write_text(json.dumps(d, indent=2) + "\n")
