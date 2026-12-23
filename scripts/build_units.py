@@ -42,6 +42,7 @@ PPL_HELDOUT = [PEPPER / "knowledge/knowledge.llm",
                DOCS / "rosetta/09-auth-guards/llmlang/main.llm"]
 SKIP_DIRS = {"target", ".git", "node_modules", "editors", "negative", "harness"}
 MAX_CODE_TOKENS = 1300
+MAX_PROGRAM_TOKENS = 1850  # programs carry no context, so more of the 2048-token window is free
 MAX_CONTEXT_TOKENS = 500
 SIMILAR = 0.85
 
@@ -215,7 +216,8 @@ def main() -> None:
         local = {p.stem for p in path.parent.glob("*.llm")} | {"spearmint_common"}
 
         def add(kind: str, target: dict | None, code: str, used: list[dict], context: str, **extra) -> None:
-            if ntok(code) > MAX_CODE_TOKENS or ntok(context) > MAX_CONTEXT_TOKENS:
+            limit = MAX_PROGRAM_TOKENS if kind == "program" else MAX_CODE_TOKENS
+            if ntok(code) > limit or ntok(context) > MAX_CONTEXT_TOKENS:
                 stats[f"too_long:{kind}"] += 1
                 return
             units.append({

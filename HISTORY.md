@@ -107,3 +107,6 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 - 16 new example programs covering string parsing and building, and money. All compile and run on the pinned compiler, and the compiler source is unchanged since 92a7e9e.
 - Trial build: 175 functions and 166 modules, all 175 functions described by source prompts. Three functions that overlap test tasks, and everything that calls them, are filtered out.
 - None of the 16 becomes a whole-program example: 13 exceed the 1,300-token code limit and the other 3 contain an overlapping function.
+- llmlang `315b14b` adds 13 shorter programs (about 100 lines each) and money multiplication and division: 97 functions, all with prompts, 21 of them using `💰*` or `💰/`. All compile, run, and assert their own results.
+- The whole-program limit was 1,300 tokens, which rejected every one of these programs even though they fit the 2,048-token training window. It is now 1,850. Functions and modules keep the old limit.
+- Before the next training run: repeat the 7B memory test, since the longest examples will be longer than in round 5.
