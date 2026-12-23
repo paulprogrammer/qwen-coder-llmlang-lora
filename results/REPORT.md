@@ -19,6 +19,7 @@ Holdout A: 55 single functions, hidden tests. Holdout B: 30 programs, golden std
 | qwen7b-base-v2 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 12.7 | 3.6 | 10.0 | 3.3 | 3.463 |
 | qwen7b-lora-v1 | 76.4 | 47.3 | 61.8 | 50.0 | 36.7 | 49.1 | 30.9 | 50.0 | 36.7 | 1.968 |
 | qwen7b-lora-v2 | 78.2 | 56.4 | 69.1 | 43.3 | 30.0 | 49.1 | 36.4 | 46.7 | 33.3 | 1.933 |
+| qwen7b-lora-v2-1ep | 65.5 | 40.0 | 58.2 | 36.7 | 30.0 | 49.1 | 29.1 | 40.0 | 26.7 | 1.994 |
 
 ## Forgetting check (Python, percent)
 
@@ -35,6 +36,7 @@ Holdout A: 55 single functions, hidden tests. Holdout B: 30 programs, golden std
 | qwen7b-base-v2 | - | - | - |
 | qwen7b-lora-v1 | 78.7 | 66.7 | 30.5 |
 | qwen7b-lora-v2 | - | - | - |
+| qwen7b-lora-v2-1ep | - | - | - |
 
 ## Failure detail
 
@@ -60,3 +62,5 @@ Holdout A: 55 single functions, hidden tests. Holdout B: 30 programs, golden std
 - qwen7b-lora-v1 / A spec: per-category greedy control 3/6, json 0/2, money 1/6, scalar 9/17, shape 2/7, stdlib 1/4, string 1/13; top diagnostics E001×54, runtime/test×52, E024×31, E002×27, E009×21
 - qwen7b-lora-v2 / A zero: per-category greedy control 5/6, json 0/2, money 5/6, scalar 10/17, shape 3/7, stdlib 2/4, string 6/13; top diagnostics runtime/test×75, E001×38, E024×13, E002×10, E022×4
 - qwen7b-lora-v2 / A spec: per-category greedy control 3/6, json 1/2, money 1/6, scalar 10/17, shape 1/7, stdlib 2/4, string 2/13; top diagnostics runtime/test×73, E001×60, E024×25, E009×18, E002×15
+- qwen7b-lora-v2-1ep / A zero: per-category greedy control 5/6, json 0/2, money 2/6, scalar 6/17, shape 5/7, stdlib 2/4, string 2/13; top diagnostics runtime/test×69, E001×60, E024×37, E002×16, E013×15
+- qwen7b-lora-v2-1ep / A spec: per-category greedy control 1/6, json 1/2, money 1/6, scalar 7/17, shape 2/7, stdlib 1/4, string 3/13; top diagnostics runtime/test×61, E001×60, E002×53, E024×33, E026×25
