@@ -7,6 +7,13 @@ gets --samples completions; every completion is compiled and run against the
 task's hidden tests. All attempts are recorded, so build_sft.py can emit both
 solutions (passing code) and repair pairs (failing code + diagnostic -> fix).
 
+Each sample may take --repairs extra turns: a failing attempt gets its
+compiler diagnostic (or failing test) back and tries again. The spec-prompted
+7B base passes only ~1.5% of first attempts on the eval suite, mostly on
+diagnosable compile errors, so the feedback loop is what makes distillation
+yield usable. Every row records its turn; build_sft.py turns failed-then-fixed
+pairs into repair examples.
+
 Resumable: tasks already present in the output file are skipped.
 """
 from __future__ import annotations
@@ -48,6 +55,10 @@ def main() -> None:
     ap.add_argument("--temperature", type=float, default=0.8)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--max-tokens", type=int, default=768)
+    ap.add_argument("--repairs", type=int, default=3,
+                    help="compiler/test feedback rounds after a failed attempt")
+    ap.add_argument("--stop-on-pass", action="store_true",
+                    help="stop sampling a task once one sample passes (saves GPU time)")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--only-unsolved", default="", help="earlier attempts file: skip tasks it solved")
     args = ap.parse_args()
@@ -71,18 +82,34 @@ def main() -> None:
     lock = threading.Lock()
     stats = {"tasks": 0, "solved": 0, "attempts": 0, "passed": 0}
 
+    def feedback(res) -> str:
+        # Compiler diagnostics are specific (code, line, suggested fix); test
+        # failures name the failing call. Either goes back to the model.
+        if not res.compiled:
+            return f"That does not compile:\n{res.error}\n\nFix it. {FORMAT_RULES}"
+        return (f"That compiles but fails hidden tests: {res.error}\n\n"
+                f"Fix the logic. {FORMAT_RULES}")
+
     def work(t):
         rows = []
         for s in range(args.samples):
-            r = client.chat.completions.create(
-                model="model", temperature=args.temperature, top_p=0.95, seed=s,
-                max_tokens=args.max_tokens,
-                messages=prefix + [{"role": "user", "content": t["prompt"] + "\n" + FORMAT_RULES}])
-            text = r.choices[0].message.content or ""
-            code = extract_code(text)
-            res = run_task(code, t)
-            rows.append({"task": t["id"], "sample": s, "code": code,
-                         "finish": r.choices[0].finish_reason, **res.to_dict()})
+            msgs = prefix + [{"role": "user", "content": t["prompt"] + "\n" + FORMAT_RULES}]
+            # Turn 0 is the first attempt; turns 1..repairs feed back the error.
+            for turn in range(args.repairs + 1):
+                r = client.chat.completions.create(
+                    model="model", temperature=args.temperature, top_p=0.95,
+                    seed=s * 100 + turn, max_tokens=args.max_tokens, messages=msgs)
+                text = r.choices[0].message.content or ""
+                code = extract_code(text)
+                res = run_task(code, t)
+                rows.append({"task": t["id"], "sample": s, "turn": turn, "code": code,
+                             "finish": r.choices[0].finish_reason, **res.to_dict()})
+                if res.passed or r.choices[0].finish_reason != "stop":
+                    break
+                msgs = msgs + [{"role": "assistant", "content": text},
+                               {"role": "user", "content": feedback(res)}]
+            if rows[-1]["passed"] and args.stop_on_pass:
+                break
         with lock:
             with open(out, "a") as f:
                 for row in rows:
@@ -90,6 +117,8 @@ def main() -> None:
             stats["tasks"] += 1
             stats["attempts"] += len(rows)
             stats["passed"] += sum(r["passed"] for r in rows)
+            stats["first_try"] = stats.get("first_try", 0) + sum(
+                r["passed"] and r["turn"] == 0 for r in rows)
             stats["solved"] += int(any(r["passed"] for r in rows))
         return stats["solved"]
 

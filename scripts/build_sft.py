@@ -67,14 +67,26 @@ def main() -> None:
         user = task["prompt"] + "\n" + FORMAT_RULES
         for r in passing[: args.per_task]:
             solutions.append(chat(user, f"```llm\n{r['code'].rstrip()}\n```", "solution", tid))
+        # Prefer real repair trajectories: the failed turn immediately before a
+        # passing turn of the same sample, paired with that pass. Fall back to
+        # any failed attempt paired with a passing solution.
+        bad, fix = None, passing[0]
+        for r in rows:
+            if r["passed"] and r.get("turn", 0) > 0:
+                prev = [x for x in rows if x["sample"] == r["sample"]
+                        and x.get("turn", 0) == r["turn"] - 1 and not x["passed"]]
+                if prev and prev[0]["error"]:
+                    bad, fix = prev[0], r
+                    break
         failing = [r for r in rows if not r["passed"] and r["error"] and r["finish"] == "stop"]
-        if failing:
+        if bad is None and failing:
             bad = rng.choice(failing)
+        if bad is not None:
             what = (f"fails to compile:\n{bad['error']}" if not bad["compiled"]
                     else f"compiles but fails tests:\n{bad['error']}")
             fix_user = (f"{task['prompt']}\n\nThis llmlang attempt {what}\n\n"
                         f"```llm\n{bad['code'].rstrip()}\n```\n\nFix it. {FORMAT_RULES}")
-            repairs.append(chat(fix_user, f"```llm\n{passing[0]['code'].rstrip()}\n```", "repair", tid))
+            repairs.append(chat(fix_user, f"```llm\n{fix['code'].rstrip()}\n```", "repair", tid))
 
     rng.shuffle(repairs)
     repairs = repairs[: int(len(solutions) * args.repair_ratio)]
