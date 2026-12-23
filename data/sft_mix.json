@@ -1,11 +1,12 @@
 {
-  "train": 1938,
+  "train": 2178,
   "val": 32,
   "train_mix": {
     "translated": 806,
     "function": 358,
     "module": 316,
     "targeted": 280,
+    "loops": 240,
     "repair": 116,
     "program": 53,
     "port": 9
@@ -16,7 +17,7 @@
     "program": 6,
     "repair": 2
   },
-  "train_answer_tokens": 255847,
+  "train_answer_tokens": 278838,
   "skipped": {
     "no_description": 7,
     "too_many_helpers": 34,

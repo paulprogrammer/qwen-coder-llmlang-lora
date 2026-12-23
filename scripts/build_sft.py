@@ -22,7 +22,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "eval"))
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "synth"))
 from build_units import DOCS, blocks_of, holdout_functions, is_near_copy, ntok  # noqa: E402
+from order import helpers_first  # noqa: E402
 from describe_units import clean, key, load  # noqa: E402
 from run_holdout_b import RULES  # noqa: E402
 from run_llmlang_eval import FORMAT_RULES, SYSTEM_BASE  # noqa: E402
@@ -97,23 +99,29 @@ def port_examples() -> list[dict]:
     return out
 
 
-def synth_examples(targeted_repeat: int) -> list[dict]:
+def synth_examples(targeted_repeat: int, loops: bool, order) -> list[dict]:
     rows = []
     for r in map(json.loads, open(ROOT / "data" / "synth" / "translated.jsonl")):
         user = f"{r['prompt']}\nUse exactly this signature: `{r['signature']}`.\n{FORMAT_RULES}"
-        rows.append(chat(user, r["code"], "translated", r["id"]))
+        rows.append(chat(user, order(r["code"]), "translated", r["id"]))
     for r in map(json.loads, open(ROOT / "data" / "synth" / "targeted.jsonl")):
-        rows += [chat(r["prompt"] + "\n" + FORMAT_RULES, r["code"], "targeted", r["id"])] * targeted_repeat
+        rows += [chat(r["prompt"] + "\n" + FORMAT_RULES, order(r["code"]), "targeted", r["id"])] * targeted_repeat
+    if loops:
+        for r in map(json.loads, open(ROOT / "data" / "synth" / "loops.jsonl")):
+            rows.append(chat(r["prompt"] + "\n" + FORMAT_RULES, order(r["code"]), "loops", r["id"]))
     return rows
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--corpus-only", action="store_true", help="leave out translated and targeted data")
+    ap.add_argument("--no-loops", action="store_true", help="leave out synth/loops.py data")
+    ap.add_argument("--callers-first", action="store_true", help="round 2 behavior: keep the original function order")
     ap.add_argument("--targeted-repeat", type=int, default=2)
     ap.add_argument("--out", default=str(ROOT / "data" / "sft"))
     args = ap.parse_args()
-    out = Path(args.out)
+    order = (lambda c: c) if args.callers_first else helpers_first
+    out = Path(args.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     units = [json.loads(l) for l in open(ROOT / "data" / "units.jsonl")]
     descs = {k: {**v, "text": v["text"] if v["reviewed"] else clean(v["text"])} for k, v in load().items()}
@@ -138,7 +146,7 @@ def main() -> None:
             if u["code"].count("\n: ") > MAX_HELPERS:
                 skipped["too_many_helpers"] += 1
                 continue
-            rows.append(chat(module_prompt(u, desc), u["code"], "module", u["source"]))
+            rows.append(chat(module_prompt(u, desc), order(u["code"]), "module", u["source"]))
         elif u["kind"] == "function":
             rows.append(chat(function_prompt(u, desc), u["code"], "function", u["source"]))
         else:
@@ -158,7 +166,7 @@ def main() -> None:
     train = [r for r in fits if r["source"] not in val_src]
     train += [r for r in train if r["family"] == "repair"] * (REPAIR_REPEAT - 1)
     if not args.corpus_only:  # after the split, so validation is identical across variants
-        train += synth_examples(args.targeted_repeat)
+        train += synth_examples(args.targeted_repeat, not args.no_loops, order)
     rng.shuffle(train)
     rng.shuffle(val)
     for name, part in (("train", train), ("val", val)):
@@ -168,7 +176,7 @@ def main() -> None:
               "val_mix": dict(collections.Counter(r["family"] for r in val).most_common()),
               "train_answer_tokens": sum(ntok(r["messages"][2]["content"]) for r in train),
               "skipped": dict(skipped), "val_sources": sorted(val_src)}
-    (out / "mix.json" if args.corpus_only else ROOT / "data" / "sft_mix.json").write_text(json.dumps(report, indent=2))
+    (ROOT / "data" / "sft_mix.json" if out == ROOT / "data" / "sft" else out / "mix.json").write_text(json.dumps(report, indent=2))
     print(json.dumps(report, indent=2))
 
 
