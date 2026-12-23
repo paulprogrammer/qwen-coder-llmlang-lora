@@ -23,6 +23,7 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 | 7B v2 (source prompts) | 2,217 | 92a7e9e | **13/36** | 31/55 | 9/30 | - | - | - | 0.413 |
 | 7B v2, one epoch | 2,217 | 92a7e9e | 8/36 | 22/55 | 9/30 | - | - | - | 0.408 |
 | 7B v3 (string, `sf`, money examples) | 2,736 | 8086005 | running | | | | | | |
+| 7B v3, three epochs (Modal) | 2,736 | 8086005 | running | | | | | | |
 
 ## 2026-12-22: Harness and baselines
 
@@ -136,3 +137,8 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 - All corpus, translated, loop, and targeted examples and all reference answers pass on 8086005, whose compiler source matches 92a7e9e. No held-out task names, Holdout B files, or hint text in training answers.
 - Memory test on the 32 longest examples: 6.1 GiB peak.
 - Caveat: the new examples were requested after reading Holdout A failures, so A will flatter this run. Judge it on the final set and Holdout B.
+
+## 2026-12-23: Round 8, three epochs, first full Modal run (7b v3-3ep, running)
+
+- Question: two epochs beat one by a wide margin, so does a third help? Same data files, seed, and 4-bit recipe as round 7. Only `--epochs` differs, apart from the hardware (A10 instead of the laptop GPU).
+- Benchmarks run locally after round 7 finishes. The job is limited to 2 hours per attempt with two retries, about $9 at worst.
