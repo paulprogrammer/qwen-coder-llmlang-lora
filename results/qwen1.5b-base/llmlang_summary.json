@@ -1,0 +1,58 @@
+{
+  "zero": {
+    "tasks": 55,
+    "greedy_pass@1": 0.0,
+    "greedy_compile_rate": 0.0,
+    "sampled_compile_rate": 0.0,
+    "per_category_greedy": {
+      "control": "0/6",
+      "json": "0/2",
+      "money": "0/6",
+      "scalar": "0/17",
+      "shape": "0/7",
+      "stdlib": "0/4",
+      "string": "0/13"
+    },
+    "failure_diagnostics": {
+      "E001": 197,
+      "E002": 100,
+      "E022": 32,
+      "E013": 1
+    },
+    "passed_tasks_greedy": [],
+    "pass@1": 0.0,
+    "pass@5": 0.0
+  },
+  "spec": {
+    "tasks": 55,
+    "greedy_pass@1": 0.0,
+    "greedy_compile_rate": 0.16363636363636364,
+    "sampled_compile_rate": 0.02909090909090909,
+    "per_category_greedy": {
+      "control": "0/6",
+      "json": "0/2",
+      "money": "0/6",
+      "scalar": "0/17",
+      "shape": "0/7",
+      "stdlib": "0/4",
+      "string": "0/13"
+    },
+    "failure_diagnostics": {
+      "E022": 170,
+      "E002": 69,
+      "E001": 36,
+      "runtime/test": 18,
+      "E010": 13,
+      "E018": 7,
+      "E024": 7,
+      "E013": 4,
+      "E015": 2,
+      "E026": 2,
+      "E028": 1,
+      "E012": 1
+    },
+    "passed_tasks_greedy": [],
+    "pass@1": 0.0,
+    "pass@5": 0.0
+  }
+}
