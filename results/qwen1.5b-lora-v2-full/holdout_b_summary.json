@@ -1,0 +1,50 @@
+{
+  "zero": {
+    "tasks": 30,
+    "compile_pass@1": 0.5333333333333333,
+    "test_pass@1": 0.3,
+    "passed": [
+      "prog-borrowed_to_owned_params",
+      "prog-business",
+      "prog-complex_ownership",
+      "prog-float_ffi_money_test",
+      "prog-fn_result_shape_test",
+      "prog-prune_concat_test",
+      "prog-simd_perf_test",
+      "prog-typed_params",
+      "prog-user_fn_borrows"
+    ],
+    "failure_diagnostics": {
+      "runtime/test": 7,
+      "E001": 7,
+      "E025": 2,
+      "E002": 2,
+      "E024": 1,
+      "E013": 1,
+      "other": 1
+    }
+  },
+  "spec": {
+    "tasks": 30,
+    "compile_pass@1": 0.3,
+    "test_pass@1": 0.23333333333333334,
+    "passed": [
+      "prog-complex_ownership",
+      "prog-complex_soa_transform",
+      "prog-fn_result_shape_test",
+      "prog-prune_concat_test",
+      "prog-result_set_cells",
+      "prog-security_bounds_arith_test",
+      "prog-user_fn_borrows"
+    ],
+    "failure_diagnostics": {
+      "E024": 6,
+      "E001": 6,
+      "E002": 4,
+      "E005": 2,
+      "runtime/test": 2,
+      "E010": 2,
+      "other": 1
+    }
+  }
+}

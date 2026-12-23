@@ -1,0 +1,96 @@
+{
+  "zero": {
+    "tasks": 55,
+    "greedy_pass@1": 0.32727272727272727,
+    "greedy_compile_rate": 0.5636363636363636,
+    "sampled_compile_rate": 0.52,
+    "per_category_greedy": {
+      "control": "4/6",
+      "json": "1/2",
+      "money": "3/6",
+      "scalar": "1/17",
+      "shape": "4/7",
+      "stdlib": "2/4",
+      "string": "3/13"
+    },
+    "failure_diagnostics": {
+      "runtime/test": 84,
+      "E001": 58,
+      "E024": 34,
+      "E018": 23,
+      "E013": 15,
+      "E002": 14,
+      "E010": 3,
+      "E017": 2,
+      "E004": 1,
+      "E009": 1,
+      "E006": 1
+    },
+    "passed_tasks_greedy": [
+      "add_tax",
+      "clamp",
+      "count_expensive",
+      "count_out_of_stock",
+      "day_name",
+      "fizzbuzz",
+      "json_name",
+      "max_price",
+      "money_label",
+      "parse_or_default",
+      "price_sum",
+      "rev_str",
+      "safe_div",
+      "same_ci",
+      "sign",
+      "starts_with",
+      "status_text",
+      "total_value"
+    ],
+    "pass@1": 0.27636363636363637,
+    "pass@5": 0.45454545454545453
+  },
+  "spec": {
+    "tasks": 55,
+    "greedy_pass@1": 0.16363636363636364,
+    "greedy_compile_rate": 0.36363636363636365,
+    "sampled_compile_rate": 0.3381818181818182,
+    "per_category_greedy": {
+      "control": "3/6",
+      "json": "0/2",
+      "money": "2/6",
+      "scalar": "1/17",
+      "shape": "0/7",
+      "stdlib": "2/4",
+      "string": "1/13"
+    },
+    "failure_diagnostics": {
+      "E001": 98,
+      "runtime/test": 77,
+      "E024": 38,
+      "E010": 29,
+      "E002": 17,
+      "E018": 14,
+      "E013": 6,
+      "E009": 6,
+      "E003": 1,
+      "E022": 1,
+      "E004": 1,
+      "E026": 1,
+      "E012": 1,
+      "E027": 1
+    },
+    "passed_tasks_greedy": [
+      "add_tax",
+      "clamp",
+      "fizzbuzz",
+      "grade",
+      "money_label",
+      "parse_or_default",
+      "safe_div",
+      "same_ci",
+      "status_text"
+    ],
+    "pass@1": 0.10909090909090909,
+    "pass@5": 0.21818181818181817
+  }
+}

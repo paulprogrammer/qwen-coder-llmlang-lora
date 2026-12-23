@@ -1,0 +1,22 @@
+{
+  "tokens": 6980,
+  "nll": 0.7777429818423908,
+  "ppl": 2.1765541951594525,
+  "files": {
+    "08-bounded-channel__llmlang__main.llm": {
+      "tokens": 674,
+      "nll": 0.9451208142922964,
+      "ppl": 2.573124229993139
+    },
+    "09-auth-guards__llmlang__main.llm": {
+      "tokens": 694,
+      "nll": 0.8730819438307704,
+      "ppl": 2.3942785262489013
+    },
+    "services__knowledge__knowledge.llm": {
+      "tokens": 5612,
+      "nll": 0.7458509827883687,
+      "ppl": 2.108234743315644
+    }
+  }
+}
