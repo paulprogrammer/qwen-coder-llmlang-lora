@@ -1,0 +1,37 @@
+{
+  "rule": "positive tests whose own main catches >=75% of type-correct stub mutants (scripts/mutation_score.py), def_lines <= 120",
+  "harness": [
+    "tests/lang/business.llm",
+    "tests/lang/complex_ownership.llm",
+    "tests/lang/complex_soa_transform.llm",
+    "tests/lang/float_ffi_money_test.llm",
+    "tests/lang/fn_result_shape_test.llm",
+    "tests/lang/leak/borrowed_to_owned_params.llm",
+    "tests/lang/leak/cell_ownership.llm",
+    "tests/lang/leak/db_rows_param.llm",
+    "tests/lang/leak/join_shared_cells.llm",
+    "tests/lang/leak/json_children.llm",
+    "tests/lang/leak/len_of_temporary.llm",
+    "tests/lang/leak/panic_unwind.llm",
+    "tests/lang/leak/result_set_cells.llm",
+    "tests/lang/leak/returned_instance_param.llm",
+    "tests/lang/leak/security_unwind_and_emit.llm",
+    "tests/lang/leak/soa_refcount_ops.llm",
+    "tests/lang/leak/str_eq_leak.llm",
+    "tests/lang/leak/typed_params.llm",
+    "tests/lang/leak/user_fn_borrows.llm",
+    "tests/lang/leak/user_fn_ownership.llm",
+    "tests/lang/named_params_typed_json_test.llm",
+    "tests/lang/negative_numbers_test.llm",
+    "tests/lang/parallel.llm",
+    "tests/lang/prune_concat_test.llm",
+    "tests/lang/regex_cache_test.llm",
+    "tests/lang/security_bounds_arith_test.llm",
+    "tests/lang/simd_perf_test.llm",
+    "tests/lang/typed_params_test.llm",
+    "tests/lang/typed_shapes_test.llm"
+  ],
+  "program": [
+    "rosetta/08-bounded-channel"
+  ]
+}

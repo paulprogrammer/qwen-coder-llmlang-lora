@@ -1,0 +1,186 @@
+# Holdout B unit-function descriptions, written by hand from the reference code.
+#
+# For each source test: `units` are the functions the model must write (the
+# prompt gives each exact signature line plus this description). Every other
+# function in the file is part of the hidden postlude together with `main`;
+# imports and shape declarations form the hidden prelude. Descriptions state
+# behavior, not code, but are precise enough to pin the result the hidden
+# checks expect.
+
+tests/lang/business.llm:
+  units:
+    double_price: "Return the money amount multiplied by exactly 2 (money times money 2.00)."
+    is_high_score: "Row predicate for a filter over Product rows (takes every field in order). Return 1 when score is greater than 500, else 0."
+
+tests/lang/complex_ownership.llm:
+  units:
+    process_val: "Return val plus 10, reading val by borrow."
+    consume_val: "Return val plus 5, consuming (moving) val."
+    fail_func: "Takes no arguments and always panics with the message \"Expected failure\"."
+
+tests/lang/complex_soa_transform.llm:
+  units:
+    discount_price: "Return the money price multiplied by money 0.90 (a 10% discount)."
+    is_low_stock: "Row predicate for a filter over Asset rows (takes every field in order). Return 1 when qty is less than 10, else 0."
+
+tests/lang/float_ffi_money_test.llm:
+  units:
+    read_rate: "Return the f64 value stored under key in the parsed JSON document handle doc (standard library json get_float)."
+    half_rate: "Return rate divided by 2.0 as an f64."
+    usd_from_eur: "Convert the money amount eur to f64, multiply it by the f64 rate fx, and convert the product back to money (standard library num to_float / to_money)."
+    bump_fx: "Return x plus 0.25 as an f64."
+    choose_rate: "When ok is non-zero, return read_rate of doc with key \"fx\"; otherwise return 0."
+
+tests/lang/fn_result_shape_test.llm:
+  units:
+    lookup: "Run a query on db whose SQL selects the single literal string 'invoices/INV-7.pdf', returning it as a KeyRow instance. Pass a fresh one-row OneParam instance with val set to 0 as the query parameters."
+
+tests/lang/leak/borrowed_to_owned_params.llm:
+  units:
+    take_str_len: "Return the byte length of s."
+    greet: "Return \"hi \" concatenated with s."
+    id_str: "Return s unchanged."
+    id_let: "Bind a local to \"copy-\" concatenated with s, then return that local."
+    copy_via_shape: "Create a one-row Box, copy the name cell of row 0 of src into the Box's name at row 0, and return the Box."
+
+tests/lang/leak/cell_ownership.llm:
+  units:
+    remit_for: "Build and return a one-row Remit whose ref and note are both \"RMT-\" followed by n in decimal, whose memo is \"paid \" followed by vendor, and whose cents is n times 100."
+
+tests/lang/leak/db_rows_param.llm:
+  units:
+    record: "Insert one row into table pay with columns vendor, cents and ref taken from the fields of req (named SQL parameters), returning the exec result."
+    archive: "Insert every row of rows into table pay_archive using the standard library row-insert helper, returning its result."
+    lookup: "Query table pay for vendor, cents and ref where ref equals the ref field of key, returning the rows as a Pay instance."
+
+tests/lang/leak/join_shared_cells.llm:
+  units:
+    prices: "Query db with SQL that yields three rows ('WID-100', 1250), ('GAD-900', 89900) and ('BRK-7', 35), in that order, as a Quote instance. Pass a fresh one-row Unused0 instance with val set to 0 as the parameters."
+
+tests/lang/leak/json_children.llm:
+  units:
+    invoice_lines: "Parse the JSON text doc and return the array handle stored under its \"lines\" key."
+    vendor_name: "Parse the JSON text doc and return the \"name\" string of the object stored under its \"vendor\" key."
+    line_total: "Sum qty times unit_cents (both integers) over the elements of the JSON array handle lines from index i up to but not including n, adding to acc, and return the total."
+
+tests/lang/leak/len_of_temporary.llm:
+  units:
+    count_up: "For every k from i up to 199, add the byte length of \"invoice-\" followed by k in decimal to acc; return the final acc (return acc unchanged when i is 200 or more)."
+
+tests/lang/leak/panic_unwind.llm:
+  units:
+    check_amount: "Panic with \"invoice amount is negative\" when cents is below 0; otherwise return cents."
+    post_line: "Build the memo \"AP memo \" followed by ref, then the label memo followed by \" / 6100\"; return check_amount of cents plus the byte length of the label."
+    post_invoice: "Return post_line called with ref \"INV-\" followed by i in decimal and cents."
+    describe: "Return the byte length of \"INV-\" followed by i followed by check_amount of cents, all in decimal."
+    two_args: "Return the byte length of a plus b."
+    held_arg: "Return two_args of \"VENDOR-\" followed by i in decimal and check_amount of cents."
+    ignore_then_check: "Ignore note and return check_amount of cents."
+    moved_arg: "Bind note to \"hold for review \" followed by i in decimal, then return ignore_then_check with note moved in and cents."
+    map_panics: "Make a two-row Bill with cents 100 in row 0 and cents in row 1, map check_amount over its cents column, and return cents of row 0 of the result."
+    filter_panics: "Make a two-row Bill with cents 100 in row 0 and cents in row 1, filter it with check_amount as the row predicate, and return cents of row 0 of the result."
+    segment: "Return check_amount of cents as a field index into the string \"AP/INV-\" followed by i, split on \"/\"."
+    make_bill: "Return a one-row Bill whose cents is cents."
+    read_bill: "Return the cents cell at index check_amount of cents from a Bill made by make_bill of 250."
+
+tests/lang/leak/result_set_cells.llm:
+  units:
+    label: "Return \"vendor: \" concatenated with s."
+    open: "Return a database handle connected to an in-memory SQLite database."
+
+tests/lang/leak/returned_instance_param.llm:
+  units:
+    fill_days: "For every index from i up to but not including n, set cents of that row of rows to (index + 1) times 1000; return rows."
+    fill_typed: "For every index from i up to but not including n, set cents of that row of rows to 500; return rows."
+    month_total: "Sum the cents column of rows from index i up to but not including n onto the money accumulator acc, and return it."
+
+tests/lang/leak/security_unwind_and_emit.llm:
+  units:
+    set_oob_with_temp: "Build the string \"dynamic-label-\" followed by i, store it (moved) into the label field of n at row idx, and return 1."
+    div_with_temp: "Build the string \"held-before-div-\" followed by i, compute 100 divided by denom, and return that quotient plus the byte length of the string."
+
+tests/lang/leak/soa_refcount_ops.llm:
+  units:
+    bump_qty: "Return q plus 1."
+    prefix_name: "Return \"v2:\" concatenated with s."
+    keep_item: "Row predicate over Row rows (takes every field in order). Return 1 when qty is greater than 2, else 0."
+    borrow_and_return: "Set the name of row 0 of rows to \"static-replaced\" and return rows."
+
+tests/lang/leak/str_eq_leak.llm:
+  units:
+    loop_step: "Let s be \"Crème_\" followed by i. Return 1 only when all of these hold, else 0 - s equals \"Crème_\" followed by i; s equals \"creme_\" followed by i under diacritic- and case-insensitive comparison (standard library str eq_flat); the bytes of s equal a second bytes copy of s; and s folded with flags 3 (standard library str fold) equals \"creme_\" followed by i."
+
+tests/lang/leak/typed_params.llm:
+  units:
+    audited: "Ignore memo and return code."
+    over_limit: "Return 1 when the money cents is greater than the money limit, else 0."
+    total_from: "Sum the cents column of b from index i up to but not including n onto the money accumulator acc, and return it."
+    matched: "Inner-join b with v on b.vendor_id = v.id into a BillVendor instance; return 1 when the name of row 0 of the join equals \"Acme Industrial\", else 0."
+
+tests/lang/leak/user_fn_borrows.llm:
+  units:
+    audited: "Ignore ref and return note plus 1."
+    total: "Sum the cents column of p from index i up to but not including n onto the money accumulator acc, and return it."
+
+tests/lang/leak/user_fn_ownership.llm:
+  units:
+    size_of: "Return the length of the bytes value b."
+    consume_size: "Return the length of the bytes value b."
+    fold: "When n is 0, return the length of carry. Otherwise append the bytes of \"INV-2026-0001,\" to carry, keep only the last 4 bytes of the result, and recurse with that and n minus 1."
+    label: "Return \"invoice \" concatenated with s."
+
+tests/lang/named_params_typed_json_test.llm:
+  units:
+    setup: "Execute CREATE TABLE payments with columns ref TEXT PRIMARY KEY, vendor TEXT, payee TEXT, cents INTEGER, urgent INTEGER, passing a one-row EmptyArgs instance as parameters, and return the exec result."
+    record: "Insert one row into payments taking urgent, cents, ref and vendor from req by named parameter, and storing req's vendor in both the vendor and payee columns; return the exec result."
+    for_vendor: "Query payments for vendor, cents, ref and urgent where vendor and payee both equal filter's vendor and cents is at least filter's min_cents, ordered by ref, returning a PayRow instance."
+
+tests/lang/negative_numbers_test.llm:
+  units:
+    find_amount: "Return the first index from i up to but not including n whose cents in e equals cents, or -1 when there is none."
+    balance: "Sum the cents column of e from index i up to but not including n onto acc, and return it."
+
+tests/lang/parallel.llm:
+  units:
+    fib: "Return the n-th Fibonacci number (n itself when n is below 2), computing the two recursive calls concurrently with a bounded fan-out of two branches."
+
+tests/lang/prune_concat_test.llm:
+  units:
+    suffix: "Return \"#\" followed by n in decimal."
+
+tests/lang/regex_cache_test.llm:
+  units:
+    fill_64: "For every k from i up to 63, regex-match the string \"v\" followed by k against the pattern \"^v\" followed by k followed by \"$\"; then return 0."
+
+tests/lang/security_bounds_arith_test.llm:
+  units:
+    read_oob: "Return the id field of p at row idx."
+    write_oob: "Set the id field of p at row idx to val and return 1."
+    bad_new: "Allocate a new Item instance with cnt rows and return its row count."
+    div_int: "Return the integer quotient a divided by b."
+    add_money: "Return a plus b using money arithmetic."
+    sub_money: "Return a minus b using money arithmetic."
+    mul_money: "Return a times b using money arithmetic."
+    div_money: "Return a divided by b using money arithmetic."
+
+tests/lang/simd_perf_test.llm:
+  units:
+    add_one: "Return x plus 1."
+    fill_impl: "For every index from idx up to but not including count, set the val field of data at that row to the index; return data."
+
+tests/lang/typed_params_test.llm:
+  units:
+    bills: "Return a three-row Bill - (\"INV-7731\", vendor_id 17, cents 612345, days_late 0), (\"INV-7732\", vendor_id 42, cents 99000000000, days_late 45), (\"INV-7740\", vendor_id 17, cents 25000, days_late 90). cents values are raw fixed-point integers."
+    vendors: "Return a two-row Vendor - (id 17, \"Acme Industrial\", terms_days 30) and (id 42, \"Birch & Sons\", terms_days 45)."
+    total_from: "Sum the cents column of b from index i up to but not including n onto the money accumulator acc, and return it."
+    late_fee: "For row i of b, when days_late is above 0 return cents times 15 times (((days_late - 1) / 30) + 1), divided by 1000, all in integer arithmetic on the raw value; otherwise return 0."
+    with_vendor: "Inner-join b with v on b.vendor_id = v.id into a BillVendor instance and return it."
+    archive: "Insert every row of b into table bills with the standard library row-insert helper and return its result."
+    label: "Return who followed by \"/\" followed by n in decimal."
+    ack: "Ignore memo and return code."
+    pick: "Return a when flag is non-zero, else b."
+
+tests/lang/typed_shapes_test.llm:
+  units:
+    lookup: "Run a query on db whose SQL selects the single literal string 'bills/INV-7731.pdf', returning it as a KeyRow instance. Pass a fresh one-row OneParam instance with val set to 0 as the query parameters."
+    approve: "Return a one-row Approval with approver who, note \"auto\", and level 2 when row 0 of bill has cents greater than 500000, else level 1."

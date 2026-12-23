@@ -135,3 +135,47 @@ def diagnostic_of(source: str) -> tuple[str, str]:
     err = (proc.stderr or proc.stdout).strip()
     m = _DIAG_RE.search(err)
     return (m.group(1) if m else "EUNK"), "\n".join(err.splitlines()[:6])
+
+
+# ---------------------------------------------------------------------------
+# Program-level tasks (Holdout B): build an executable and compare stdout.
+
+_MAIN_BLOCK_RE = re.compile(r"^: main:[^\n]*\n(?:(?:[ \t][^\n]*|)\n)*", re.M)
+
+
+def strip_main(code: str) -> str:
+    """Remove a model-written `main` (the hidden harness supplies its own)."""
+    return _MAIN_BLOCK_RE.sub("", code + "\n")
+
+
+def run_program(code: str, task: dict, timeout: int = RUN_TIMEOUT_S) -> RunResult:
+    """Build prelude + code + postlude with llm-clang, run it, and require
+    exit 0 plus stdout identical to task["golden_stdout"]."""
+    if task["mode"] == "harness":
+        code = strip_main(code)
+        source = f"{task['prelude']}\n\n{code}\n\n{task['postlude']}\n"
+    else:
+        source = code
+    lib = Path(os.environ.get("LLMLANG_LIB", ROOT.parent / "llmlang" / "lib"))
+    with tempfile.TemporaryDirectory(prefix="llmprog-") as td:
+        src, binary = Path(td) / "prog.llm", Path(td) / "prog"
+        src.write_text(source)
+        b = subprocess.run(["llm-clang", str(src), "-o", str(binary), "-I", str(lib)],
+                           capture_output=True, text=True, cwd=td, timeout=120)
+        if b.returncode != 0 or not binary.exists():
+            err = (b.stderr or b.stdout).strip()
+            m = _DIAG_RE.search(err)
+            return RunResult(compiled=False, passed=False, diagnostic=m.group(1) if m else "",
+                             error="\n".join(err.splitlines()[:6]))
+        try:
+            r = subprocess.run([str(binary)], capture_output=True, text=True, timeout=timeout,
+                               cwd=td, env={"PATH": "/usr/bin:/bin", "HOME": "/tmp"})
+        except subprocess.TimeoutExpired:
+            return RunResult(compiled=True, passed=False, error="timeout")
+    if r.returncode != 0:
+        tail = (r.stderr or r.stdout).strip().splitlines()[-2:]
+        return RunResult(compiled=True, passed=False, error=f"exit {r.returncode}: {' | '.join(tail)}")
+    if r.stdout != task["golden_stdout"]:
+        return RunResult(compiled=True, passed=False,
+                         error=f"stdout mismatch: got {r.stdout[:120]!r}")
+    return RunResult(compiled=True, passed=True)
