@@ -20,7 +20,7 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 | 1.5B v3-loops | 2,178 | 92a7e9e | 6/36 | 25/55 | 9/30 | 63.4 | 59.8 | 16.8 | 0.465 |
 | 7B untrained | - | 92a7e9e | 0/36 | 0/55 | 0/30 | 83.5 | 67.7 | 36.8 | - |
 | 7B v1 | 2,186 | 92a7e9e | **11/36** | 26/55 | 11/30 | 78.7 | 66.7 | 30.5 | 0.401 |
-| 7B v2 (source prompts) | 2,217 | 92a7e9e | running | | | | | | |
+| 7B v2 (source prompts) | 2,217 | 92a7e9e | **13/36** | 31/55 | 9/30 | - | - | - | 0.413 |
 
 ## 2026-12-22: Harness and baselines
 
@@ -73,7 +73,7 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 - llmlang-docs moved to the 2.0 syntax at the source, so `lib/syntax.py` now only rewrites the hand-written `mod` helpers in rosetta 02, 05, 06, and 08 to `%`. Held-out text is unchanged by either edit.
 - The newest llmlang rejects unterminated strings, which exposed badly escaped failure messages in our harness. Fixed; grades are unaffected.
 
-## 2026-12-23: Round 5, 7B with source prompts (7b v2, running)
+## 2026-12-23: Round 5, 7B with source prompts (7b v2)
 
 - Question: how much do accurate task descriptions help? The model, recipe, and epochs match round 4. The data differs in three ways: descriptions come from the source hints, nine units and nine repair fixes are new, and llmlang moved to 92a7e9e.
 - Built from llmlang 92a7e9e, llmlang-docs ceb85b4, spearmint 5ff808b60. 2,217 examples, 772 of them (training and validation, before length filtering) described by source hints. `0396f93`
@@ -85,3 +85,15 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 
 - Paul's direction: Python scores are not a goal. The Python benchmarks are now opt-in (`eval/run_all.sh --general`), starting with round 5's evaluation. Earlier Python numbers stay in the scoreboard as history and should not steer decisions.
 - 7B v1 failures on Holdout A, for planning the next data pass: of 55 functions, 20 were never solved in six tries and 17 were solved only sometimes. String scanning and building, loop logic, and invented stdlib names account for most of them.
+
+### Round 5 results
+
+- Final set: 11 to 13 of 36 greedy, 41 to 55 of 180 sampled. Holdout A: 26 to 31 of 55 greedy, 134 to 150 of 275 sampled. Holdout B: 11 to 9 of 30 (3 gained, 5 lost).
+- Wrong helper argument counts fell from 8 of 175 answers to 1 of 160 on Holdout A.
+- Per-task sign-flip permutation test, v1 against v2 (sampled answers for the final set and A, greedy for B):
+  - final net 14 tasks up 13 down 4 two-sided p 0.106
+  - llmlang net 16 tasks up 18 down 10 two-sided p 0.301
+  - holdout_b net -2 tasks up 3 down 5 two-sided p 0.724
+  - final+A net 30 tasks up 31 down 14 two-sided p 0.073
+- One training run per arm, and the data also gained a few units and repairs, so the change cannot be credited to the prompts alone.
+- Validation loss was again lowest at the end of epoch 1 (0.379 at step 140) and ended at 0.413. Two rounds now show the same shape, so one epoch is the next recipe change to test.
