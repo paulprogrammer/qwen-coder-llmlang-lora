@@ -125,7 +125,9 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 
 - Problem: one 7B run occupies the laptop for an hour, and 14B does not fit in 8 GB.
 - `cloud/modal_train.py` runs the unchanged trainer on a rented GPU with the locked packages and returns only the adapter (319 MB). `train/merge_adapter.py` merges it locally. Remerging round 6's adapter that way reproduced all 339 tensors exactly, so cloud and local runs share the same path to the benchmarks.
-- Status: the image builds. No GPU job has run yet, because Modal requires a payment method first. Speed and cost are still estimates.
+- Two 10-step tests on an A10 (24 GB): about 4.9 s per optimizer step, against about 13 s on the laptop. Metered cost of all setup and both tests: $0.16, covered by the monthly credit.
+- Peak VRAM was 18.8 GiB against 6.1 locally. Unsloth keeps activations in memory instead of recomputing them when the card has room. It can also swap the 4-bit base for int8 on larger cards, which would change the recipe, so the trainer now pins 4-bit. The A10 results were the same with and without the pin, and rounds 4 to 7 all logged 4-bit.
+- Projected cost on today's data: roughly $0.75 to $1.00 for two epochs, $1.10 to $1.45 for three.
 
 ## 2026-12-23: Round 7, new source examples (7b v3, running)
 

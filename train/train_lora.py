@@ -13,8 +13,13 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import time
 from pathlib import Path
+
+# Unsloth swaps the 4-bit base for int8 weights when free VRAM allows, so the same
+# command could train differently on a larger GPU. Pin 4-bit for every run.
+os.environ.setdefault("UNSLOTH_LORA_BASE_INT8_FROM_4BIT", "0")
 
 from unsloth import FastLanguageModel  # must precede transformers/trl imports
 from unsloth.chat_templates import train_on_responses_only
