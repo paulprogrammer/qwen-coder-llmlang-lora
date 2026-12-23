@@ -1,36 +1,38 @@
 {
-  "train": 817,
-  "val": 27,
+  "train": 1938,
+  "val": 32,
   "train_mix": {
-    "function": 342,
-    "module": 306,
-    "repair": 110,
+    "translated": 806,
+    "function": 358,
+    "module": 316,
+    "targeted": 280,
+    "repair": 116,
     "program": 53,
-    "port": 6
+    "port": 9
   },
   "val_mix": {
-    "function": 11,
-    "module": 9,
-    "program": 4,
-    "repair": 3
+    "function": 12,
+    "module": 12,
+    "program": 6,
+    "repair": 2
   },
-  "train_answer_tokens": 176275,
+  "train_answer_tokens": 255847,
   "skipped": {
     "no_description": 7,
-    "too_many_helpers": 32,
+    "too_many_helpers": 34,
     "duplicate_code": 76,
     "embedded_key": 2,
-    "over_max_seq": 3
+    "over_max_seq": 9
   },
   "val_sources": [
-    "llmlang/examples/fault_tolerance.llm",
-    "llmlang/tests/integration/e2e/payables.llm",
-    "llmlang/tests/lang/http_native_test.llm",
-    "llmlang/tests/lang/import_verify.llm",
-    "llmlang/tests/lang/leak/early_return_match_leak.llm",
-    "llmlang/tests/lang/lib_ap.llm",
-    "negative/eq_str_int",
-    "negative/typed_param_text_arithmetic",
-    "negative/unterminated_raw_string"
+    "llmlang/benchmarks/04_string_split/split.llm",
+    "llmlang/tests/integration/driver_plugin/manifest_auto_app.llm",
+    "llmlang/tests/lang/http_dynamic_router_test.llm",
+    "llmlang/tests/lang/json_test.llm",
+    "llmlang/tests/lang/query_shape_infer_test.llm",
+    "llmlang/tests/lang/stdin_multiline_test.llm",
+    "llmlang/tests/lang/structured_fan_pmap_test.llm",
+    "negative/typed_annotation_outside_shape",
+    "negative/typed_param_text_arithmetic"
   ]
 }

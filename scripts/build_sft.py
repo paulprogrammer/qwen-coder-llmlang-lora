@@ -11,6 +11,7 @@ Output: data/sft/{train,val}.jsonl, data/sft_mix.json
 """
 from __future__ import annotations
 
+import argparse
 import collections
 import hashlib
 import json
@@ -96,7 +97,24 @@ def port_examples() -> list[dict]:
     return out
 
 
+def synth_examples(targeted_repeat: int) -> list[dict]:
+    rows = []
+    for r in map(json.loads, open(ROOT / "data" / "synth" / "translated.jsonl")):
+        user = f"{r['prompt']}\nUse exactly this signature: `{r['signature']}`.\n{FORMAT_RULES}"
+        rows.append(chat(user, r["code"], "translated", r["id"]))
+    for r in map(json.loads, open(ROOT / "data" / "synth" / "targeted.jsonl")):
+        rows += [chat(r["prompt"] + "\n" + FORMAT_RULES, r["code"], "targeted", r["id"])] * targeted_repeat
+    return rows
+
+
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--corpus-only", action="store_true", help="leave out translated and targeted data")
+    ap.add_argument("--targeted-repeat", type=int, default=2)
+    ap.add_argument("--out", default=str(ROOT / "data" / "sft"))
+    args = ap.parse_args()
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
     units = [json.loads(l) for l in open(ROOT / "data" / "units.jsonl")]
     descs = {k: {**v, "text": v["text"] if v["reviewed"] else clean(v["text"])} for k, v in load().items()}
     fn_desc = {(u["source"], u["name"]): descs.get(key(u), {}).get("text", "")
@@ -139,16 +157,18 @@ def main() -> None:
     val = [r for r in fits if r["source"] in val_src]
     train = [r for r in fits if r["source"] not in val_src]
     train += [r for r in train if r["family"] == "repair"] * (REPAIR_REPEAT - 1)
+    if not args.corpus_only:  # after the split, so validation is identical across variants
+        train += synth_examples(args.targeted_repeat)
     rng.shuffle(train)
     rng.shuffle(val)
     for name, part in (("train", train), ("val", val)):
-        (ROOT / "data" / "sft" / f"{name}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in part))
+        (out / f"{name}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in part))
     report = {"train": len(train), "val": len(val),
               "train_mix": dict(collections.Counter(r["family"] for r in train).most_common()),
               "val_mix": dict(collections.Counter(r["family"] for r in val).most_common()),
               "train_answer_tokens": sum(ntok(r["messages"][2]["content"]) for r in train),
               "skipped": dict(skipped), "val_sources": sorted(val_src)}
-    (ROOT / "data" / "sft_mix.json").write_text(json.dumps(report, indent=2))
+    (out / "mix.json" if args.corpus_only else ROOT / "data" / "sft_mix.json").write_text(json.dumps(report, indent=2))
     print(json.dumps(report, indent=2))
 
 
