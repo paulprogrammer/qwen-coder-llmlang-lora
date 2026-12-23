@@ -10,7 +10,7 @@ import re
 from pathlib import Path
 
 HINT = re.compile(r"^// Prompt:\s*(.+)$")
-FN = re.compile(r"^: (\w+)")
+FN = re.compile(r"^(?:X )?: (\w+)")  # X marks an exported function
 
 
 def read_prompts(path: Path) -> tuple[str, dict[str, str]]:
@@ -32,6 +32,12 @@ def read_prompts(path: Path) -> tuple[str, dict[str, str]]:
                 break
             j -= 1
     return (first[1].strip() if first else ""), fns
+
+
+def strip_prompts(text: str) -> str:
+    """Remove hint lines, and the bare `//` separator that follows a file hint."""
+    text = re.sub(r"\A// Prompt:.*\n(?://\n)?", "", text)
+    return re.sub(r"(?m)^// Prompt:.*\n", "", text)
 
 
 class RepoPrompts:

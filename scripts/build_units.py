@@ -30,6 +30,7 @@ from transformers import AutoTokenizer
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "lib"))
 from llmharness import holdout_tasks  # noqa: E402
+from repo_prompts import strip_prompts  # noqa: E402
 from syntax import migrate  # noqa: E402
 
 PROJ = ROOT.parent
@@ -249,7 +250,7 @@ def main() -> None:
     heldout_dir = ROOT / "data" / "heldout"
     heldout_dir.mkdir(parents=True, exist_ok=True)
     for p in PPL_HELDOUT:
-        (heldout_dir / f"{p.parent.parent.name}__{p.parent.name}__{p.name}").write_text(migrate(p.read_text()))
+        (heldout_dir / f"{p.parent.parent.name}__{p.parent.name}__{p.name}").write_text(strip_prompts(migrate(p.read_text())))
     (ROOT / "data" / "units.jsonl").write_text("".join(json.dumps(u) + "\n" for u in units))
     manifest = {"stats": dict(stats), "files": len({u["source"] for u in units}),
                 "code_tokens": sum(ntok(u["code"]) for u in units),
