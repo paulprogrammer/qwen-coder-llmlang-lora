@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import signal
 import subprocess
 import tempfile
 from dataclasses import dataclass, field
@@ -85,6 +86,27 @@ class RunResult:
         return self.__dict__.copy()
 
 
+def run_group(cmd: list[str], timeout: float, **kw) -> subprocess.CompletedProcess:
+    """subprocess.run, but a timeout kills the whole process group.
+
+    `llmlang test` runs the compiled test binary as a child. Killing only the
+    compiler would orphan a binary stuck in an infinite loop, which then holds
+    a CPU core indefinitely.
+    """
+    with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                          start_new_session=True, **kw) as proc:
+        try:
+            out, err = proc.communicate(timeout=timeout)
+        except BaseException:
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            proc.communicate()
+            raise
+    return subprocess.CompletedProcess(cmd, proc.returncode, out, err)
+
+
 def run_task(code: str, task: dict) -> RunResult:
     return run_source(code + "\n\n" + build_tests(task))
 
@@ -95,9 +117,8 @@ def run_source(source: str, timeout: int = RUN_TIMEOUT_S) -> RunResult:
         src = Path(td) / "candidate.llm"
         src.write_text(source)
         try:
-            proc = subprocess.run(
-                [LLMLANG, "test", str(src), "--format", "json"],
-                cwd=td, capture_output=True, text=True, timeout=timeout,
+            proc = run_group(
+                [LLMLANG, "test", str(src), "--format", "json"], timeout, cwd=td,
                 env={**os.environ, "TEST_DATA_DIR": td},
             )
         except subprocess.TimeoutExpired:
@@ -168,8 +189,7 @@ def run_program(code: str, task: dict, timeout: int = RUN_TIMEOUT_S) -> RunResul
             return RunResult(compiled=False, passed=False, diagnostic=m.group(1) if m else "",
                              error="\n".join(err.splitlines()[:6]))
         try:
-            r = subprocess.run([str(binary)], capture_output=True, text=True, timeout=timeout,
-                               cwd=td, env={"PATH": "/usr/bin:/bin", "HOME": "/tmp"})
+            r = run_group([str(binary)], timeout, cwd=td, env={"PATH": "/usr/bin:/bin", "HOME": "/tmp"})
         except subprocess.TimeoutExpired:
             return RunResult(compiled=True, passed=False, error="timeout")
     if r.returncode != 0:
