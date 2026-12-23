@@ -1,0 +1,15 @@
+{
+  "run": "qwen1.5b-base",
+  "date_utc": "2026-12-23T00:55:49Z",
+  "harness_commit": "61b349973054dea3d67cb46748250600f58be8f4",
+  "harness_dirty": true,
+  "llmlang_version": "llmlang v1.1.1",
+  "llmlang_commit": "3880003a835f9741227cc318b792ba273b83c6b8",
+  "llmlang_docs_commit": "cec84a284bfd2a9e2417819c5a0df51d1386eac7",
+  "pepperminto_commit": "3eb28ff255398020e28298a56ed04e7f4ab0db39",
+  "gguf": "qwen1.5b-base.Q8_0.gguf",
+  "gguf_sha256": "f69dbd8fb427d220b9bf02cfe924f6c0581af039326a6bb3863d97d842ae833d",
+  "serve_image": "sha256:f3feddbffb9b4965fd177ab8ac7d979edf5e27fa0b772da15046bec34f50d384",
+  "tasks_sha256": "65d4efc6efc86c574ad92897f3f4f3fbed78579d7c690a80082b8fd5cde88a61",
+  "spec_sha256": "4adaf59d9506357c4543588caff6fb7109a62525c6574049f1b2503c2a54fa3a"
+}
