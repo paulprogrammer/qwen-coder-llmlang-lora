@@ -58,3 +58,11 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 - Incident avoided: the perplexity step would have loaded 15 GB of 16-bit weights on an 8 GB card. It now falls back to 4-bit. `5a3bcb3`
 - Incident: `llmlang test` caches every test binary and never evicts, which filled the 18 GB `/tmp` quota during this round's benchmarks. The harness now disables that cache. Results are checked for disk errors before they are reported.
 - Results: pending.
+
+## 2026-12-23: Source annotations, ahead of round 5
+
+- Problem: the untrained 7B wrote our task descriptions, and about a quarter of those sampled were vague or wrong.
+- llmlang, llmlang-docs, and spearmint now carry `// Prompt:` hints per file and per function. The data builder prefers them; in a trial build they describe 701 of 737 real-code training examples. `95356c3` `dc4da8c`
+- Sampled hints matched the code in every case checked. No hint text reaches an answer, and no Holdout B file reaches training.
+- llmlang-docs moved to the 2.0 syntax at the source, so `lib/syntax.py` now only rewrites the hand-written `mod` helpers in rosetta 02, 05, 06, and 08 to `%`. Held-out text is unchanged by either edit.
+- The newest llmlang rejects unterminated strings, which exposed badly escaped failure messages in our harness. Fixed; grades are unaffected.
