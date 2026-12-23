@@ -110,3 +110,4 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 - llmlang `315b14b` adds 13 shorter programs (about 100 lines each) and money multiplication and division: 97 functions, all with prompts, 21 of them using `💰*` or `💰/`. All compile, run, and assert their own results.
 - The whole-program limit was 1,300 tokens, which rejected every one of these programs even though they fit the 2,048-token training window. It is now 1,850. Functions and modules keep the old limit.
 - Before the next training run: repeat the 7B memory test, since the longest examples will be longer than in round 5.
+- llmlang `f6bc279` adds 4 programs that split text with `sf` (passwd, HTTP headers, INI, Java properties): 28 functions before removing repeated helpers, all with prompts, no overlap with test tasks. 12 are recursive functions that slice strings. 3 of the 4 fit as whole programs.
