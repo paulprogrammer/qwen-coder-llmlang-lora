@@ -1,0 +1,55 @@
+{
+  "zero": {
+    "tasks": 30,
+    "compile_pass@1": 0.5,
+    "test_pass@1": 0.36666666666666664,
+    "passed": [
+      "prog-borrowed_to_owned_params",
+      "prog-complex_ownership",
+      "prog-fn_result_shape_test",
+      "prog-json_children",
+      "prog-len_of_temporary",
+      "prog-parallel",
+      "prog-prune_concat_test",
+      "prog-result_set_cells",
+      "prog-returned_instance_param",
+      "prog-soa_refcount_ops",
+      "prog-user_fn_borrows"
+    ],
+    "failure_diagnostics": {
+      "E001": 7,
+      "E024": 5,
+      "runtime/test": 4,
+      "E004": 1,
+      "E009": 1,
+      "E010": 1
+    }
+  },
+  "spec": {
+    "tasks": 30,
+    "compile_pass@1": 0.5333333333333333,
+    "test_pass@1": 0.36666666666666664,
+    "passed": [
+      "prog-complex_ownership",
+      "prog-complex_soa_transform",
+      "prog-fn_result_shape_test",
+      "prog-len_of_temporary",
+      "prog-named_params_typed_json_test",
+      "prog-negative_numbers_test",
+      "prog-prune_concat_test",
+      "prog-security_bounds_arith_test",
+      "prog-security_unwind_and_emit",
+      "prog-typed_shapes_test",
+      "prog-user_fn_borrows"
+    ],
+    "failure_diagnostics": {
+      "runtime/test": 5,
+      "E001": 4,
+      "E024": 3,
+      "E009": 3,
+      "E002": 2,
+      "E025": 1,
+      "E005": 1
+    }
+  }
+}

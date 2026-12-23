@@ -1,0 +1,30 @@
+{
+  "zero": {
+    "tasks": 30,
+    "compile_pass@1": 0.0,
+    "test_pass@1": 0.0,
+    "passed": [],
+    "failure_diagnostics": {
+      "E022": 25,
+      "E017": 3,
+      "E001": 2
+    }
+  },
+  "spec": {
+    "tasks": 30,
+    "compile_pass@1": 0.1,
+    "test_pass@1": 0.03333333333333333,
+    "passed": [
+      "prog-complex_ownership"
+    ],
+    "failure_diagnostics": {
+      "E001": 9,
+      "E002": 6,
+      "E024": 5,
+      "E022": 3,
+      "E013": 3,
+      "runtime/test": 2,
+      "E018": 1
+    }
+  }
+}

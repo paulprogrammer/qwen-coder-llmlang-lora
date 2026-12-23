@@ -16,6 +16,8 @@ Holdout A: 55 single functions, hidden tests. Holdout B: 30 programs, golden std
 | qwen1.5b-lora-v3-loops | 70.9 | 45.5 | 54.5 | 46.7 | 30.0 | 45.5 | 16.4 | 33.3 | 20.0 | 2.197 |
 | qwen1.5b-lora-v3-order | 60.0 | 38.2 | 49.1 | 50.0 | 26.7 | 41.8 | 18.2 | 33.3 | 16.7 | 2.167 |
 | qwen7b-base | 0.0 | 0.0 | 0.0 | - | - | 7.3 | 3.6 | - | - | 3.469 |
+| qwen7b-base-v2 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 14.5 | 3.6 | 10.0 | 3.3 | 3.463 |
+| qwen7b-lora-v1 | 76.4 | 47.3 | 61.8 | 50.0 | 36.7 | 47.3 | 30.9 | 53.3 | 36.7 | 1.968 |
 
 ## Forgetting check (Python, percent)
 
@@ -29,6 +31,8 @@ Holdout A: 55 single functions, hidden tests. Holdout B: 30 programs, golden std
 | qwen1.5b-lora-v3-loops | 63.4 | 59.8 | 16.8 |
 | qwen1.5b-lora-v3-order | - | - | - |
 | qwen7b-base | 83.5 | 67.7 | 36.8 |
+| qwen7b-base-v2 | - | - | - |
+| qwen7b-lora-v1 | 78.7 | 66.7 | 30.5 |
 
 ## Failure detail
 
@@ -48,3 +52,7 @@ Holdout A: 55 single functions, hidden tests. Holdout B: 30 programs, golden std
 - qwen1.5b-lora-v3-order / A spec: per-category greedy control 2/6, json 1/2, money 2/6, scalar 2/17, shape 0/7, stdlib 2/4, string 1/13; top diagnostics E024×69, E001×69, runtime/test×68, E002×31, E018×28
 - qwen7b-base / A zero: per-category greedy control 0/6, json 0/2, money 0/6, scalar 0/17, shape 0/7, stdlib 0/4, string 0/13; top diagnostics E001×118, E022×106, E002×103, E013×3
 - qwen7b-base / A spec: per-category greedy control 1/6, json 0/2, money 0/6, scalar 0/17, shape 0/7, stdlib 1/4, string 0/13; top diagnostics E022×179, E018×43, E002×39, E001×31, E010×14
+- qwen7b-base-v2 / A zero: per-category greedy control 0/6, json 0/2, money 0/6, scalar 0/17, shape 0/7, stdlib 0/4, string 0/13; top diagnostics E001×130, E022×106, E002×92, E013×2
+- qwen7b-base-v2 / A spec: per-category greedy control 1/6, json 0/2, money 0/6, scalar 0/17, shape 0/7, stdlib 1/4, string 0/13; top diagnostics E022×139, E018×60, E002×45, E001×37, runtime/test×17
+- qwen7b-lora-v1 / A zero: per-category greedy control 4/6, json 1/2, money 3/6, scalar 9/17, shape 4/7, stdlib 1/4, string 4/13; top diagnostics runtime/test×86, E001×26, E024×21, E013×11, E018×8
+- qwen7b-lora-v1 / A spec: per-category greedy control 3/6, json 0/2, money 1/6, scalar 9/17, shape 2/7, stdlib 1/4, string 1/13; top diagnostics runtime/test×56, E001×54, E024×30, E002×27, E009×21

@@ -1,0 +1,26 @@
+{
+  "zero": {
+    "tasks": 36,
+    "greedy_pass@1": 0.0,
+    "greedy_compile_rate": 0.0,
+    "sampled_compile_rate": 0.0,
+    "per_category_greedy": {
+      "control": "0/4",
+      "json": "0/2",
+      "money": "0/4",
+      "scalar": "0/8",
+      "shape": "0/5",
+      "stdlib": "0/4",
+      "string": "0/9"
+    },
+    "failure_diagnostics": {
+      "E002": 88,
+      "E001": 70,
+      "E022": 57,
+      "E010": 1
+    },
+    "passed_tasks_greedy": [],
+    "pass@1": 0.0,
+    "pass@5": 0.0
+  }
+}
