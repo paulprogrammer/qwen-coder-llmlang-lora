@@ -1,8 +1,8 @@
 {
   "stats": {
-    "unit:module": 398,
-    "unit:function": 409,
-    "unit:program": 69,
+    "unit:module": 400,
+    "unit:function": 411,
+    "unit:program": 70,
     "dropped:holdout_overlap": 26,
     "skip_file:no_compile": 1,
     "skip_file:debruijn": 7,
@@ -10,8 +10,8 @@
     "too_long:module": 13,
     "too_long:function": 2
   },
-  "files": 95,
-  "code_tokens": 196928,
+  "files": 96,
+  "code_tokens": 197754,
   "dropped_for_holdout_overlap": [
     "llmlang/benchmarks/03_recursion/fib.llm:fib",
     "llmlang/tests/integration/guards/expense_api.llm:same",

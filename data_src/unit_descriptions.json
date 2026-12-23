@@ -1413,6 +1413,16 @@
   "text": "Prints whether arithmetic operations (1+1=2, 3*4=12, 10/2=5) and comparisons (5 not < 10, 10 not gt 5) are correct. Uses constants 1, 2, 3, 4, 5, 10 for calculations. Does not use any external data or files.",
   "reviewed": false
  },
+ "0c95a894b8e09d54": {
+  "id": "llmlang/tests/lang/money_literals_test.llm#check_eq:function",
+  "text": "Return 0 when the two money amounts a and b are equal, otherwise return code.",
+  "reviewed": true
+ },
+ "61effa9df34f03b7": {
+  "id": "llmlang/tests/lang/money_literals_test.llm#check_str:function",
+  "text": "Return 0 when the money amount m, formatted as text, equals want; otherwise return code.",
+  "reviewed": true
+ },
  "838cad9de9347bc9": {
   "id": "llmlang/tests/lang/multiline_raw_string_test.llm#main:program",
   "text": "Connects to an SQLite database in memory. Creates a table named \"Ticket\" with columns \"ticketId\" and \"displayLabel\". Inserts a row into the \"Ticket\" table with values 'T-9' for ticketId and 'Urgent' for displayLabel. Queries the \"Ticket\" table using a parameterized query to retrieve the displayLabel for ticketId 'T-9'. Prints 'Urgent' if the query returns the correct value, otherwise it panics with an error message.",

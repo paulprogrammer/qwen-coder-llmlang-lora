@@ -32,7 +32,6 @@ from run_llmlang_eval import FORMAT_RULES, SYSTEM_BASE  # noqa: E402
 MAX_SEQ = 2048
 MAX_HELPERS = 3        # more unnamed helpers than this and the prompt underspecifies the answer
 REPAIR_REPEAT = 2
-VAL_FRAC = 0.06
 
 
 def chat(user: str, code: str, family: str, source: str) -> dict:
@@ -159,9 +158,8 @@ def main() -> None:
     skipped["over_max_seq"] = len(rows) + len(repairs) - len(fits)
 
     rng = random.Random(0)
-    sources = sorted({r["source"] for r in fits})
-    rng.shuffle(sources)
-    val_src = set(sources[: round(len(sources) * VAL_FRAC)])
+    # Fixed list, so adding a source file cannot reshuffle validation between rounds.
+    val_src = set(json.loads((ROOT / "data_src" / "val_sources.json").read_text()))
     val = [r for r in fits if r["source"] in val_src]
     train = [r for r in fits if r["source"] not in val_src]
     train += [r for r in train if r["family"] == "repair"] * (REPAIR_REPEAT - 1)

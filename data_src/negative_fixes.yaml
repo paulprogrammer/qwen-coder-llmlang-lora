@@ -69,3 +69,7 @@ unterminated_raw_string: [["unterminated raw string\n", "unterminated raw string
 legacy_money_literal: [["%12.50", "💰12.50"]]
 legacy_money_op: [["%+ $ a", "💰+ $ a"]]
 typed_float_modulo: [["% 10.5 3", "% 10 3"]]
+call_arity_too_few_import: [["@1 fold \"AbC\"", "@2 fold \"AbC\" 1"]]
+call_arity_too_few_local: [["@1 add 3", "@2 add 3 4"]]
+call_arity_too_many_import: [["@3 fold \"AbC\" 1 9", "@2 fold \"AbC\" 1"]]
+call_arity_too_many_local: [["@3 add 3 4 5", "@2 add 3 4"]]

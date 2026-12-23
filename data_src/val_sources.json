@@ -1,0 +1,11 @@
+[
+ "llmlang/benchmarks/04_string_split/split.llm",
+ "llmlang/tests/integration/driver_plugin/manifest_auto_app.llm",
+ "llmlang/tests/lang/http_dynamic_router_test.llm",
+ "llmlang/tests/lang/json_test.llm",
+ "llmlang/tests/lang/query_shape_infer_test.llm",
+ "llmlang/tests/lang/stdin_multiline_test.llm",
+ "llmlang/tests/lang/structured_fan_pmap_test.llm",
+ "negative/typed_annotation_outside_shape",
+ "negative/typed_param_text_arithmetic"
+]
