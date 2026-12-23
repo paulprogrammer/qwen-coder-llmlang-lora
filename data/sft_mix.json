@@ -1,27 +1,32 @@
 {
-  "train": 2186,
-  "val": 32,
+  "train": 2217,
+  "val": 33,
   "train_mix": {
     "translated": 806,
-    "function": 360,
-    "module": 318,
+    "function": 363,
+    "module": 321,
     "targeted": 280,
     "loops": 240,
-    "repair": 120,
-    "program": 53,
+    "repair": 136,
+    "program": 62,
     "port": 9
   },
   "val_mix": {
     "module": 12,
     "function": 12,
-    "program": 6,
+    "program": 7,
     "repair": 2
   },
-  "train_answer_tokens": 279122,
+  "train_answer_tokens": 284073,
+  "described_by_repo_hint": {
+    "module": 352,
+    "function": 361,
+    "program": 59
+  },
   "skipped": {
-    "no_description": 8,
+    "no_description": 1,
     "too_many_helpers": 34,
-    "duplicate_code": 76,
+    "duplicate_code": 96,
     "embedded_key": 2,
     "over_max_seq": 9
   },

@@ -200,7 +200,8 @@ def main() -> None:
     units, stats, dropped = [], collections.Counter(), []
     for path, src in corpus_files():
         rel = label(path)
-        if re.search(r"\^\d", src):  # de Bruijn-index style, not idiomatic
+        # De Bruijn-index style is not idiomatic. Ignore comments and strings, which may mention ^0.
+        if re.search(r"\^\d", re.sub(r'"(?:\\.|[^"\\\n])*"|//[^\n]*', "", src)):
             stats["skip_file:debruijn"] += 1
             continue
         blocks = blocks_of(src)
