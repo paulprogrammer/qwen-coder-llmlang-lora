@@ -80,3 +80,8 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 - Every translated, loop, targeted, and corpus example and every reference answer was rechecked on 92a7e9e. No earlier pass count changed when 7B v1, the untrained 7B, and 1.5B v3-loops were regraded on it.
 - Caught before training: the filter for `^0`-style variables was reading comments, so a prompt that mentioned `^` dropped all 22 functions of the quantum simulator. It now looks at code only.
 - The validation examples also changed descriptions, so validation loss is not comparable with round 4.
+
+### Goal clarified: llmlang only
+
+- Paul's direction: Python scores are not a goal. The Python benchmarks are now opt-in (`eval/run_all.sh --general`), starting with round 5's evaluation. Earlier Python numbers stay in the scoreboard as history and should not steer decisions.
+- 7B v1 failures on Holdout A, for planning the next data pass: of 55 functions, 20 were never solved in six tries and 17 were solved only sometimes. String scanning and building, loop logic, and invented stdlib names account for most of them.

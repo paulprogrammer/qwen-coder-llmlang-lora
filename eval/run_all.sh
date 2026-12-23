@@ -2,16 +2,18 @@
 # Run every benchmark for one model: llmlang (zero + spec), held-out perplexity,
 # HumanEval+/MBPP+, LiveCodeBench v6 easy+medium.
 #
-# Usage: eval/run_all.sh <run_name> <model.gguf> <hf_model_dir> [--4bit] [--skip-general]
+# Usage: eval/run_all.sh <run_name> <model.gguf> <hf_model_dir> [--4bit] [--general]
+#   --general     also run the Python benchmarks (off by default; llmlang is the goal)
 #   run_name      results/<run_name>/
 #   model.gguf    served by llama.cpp (CUDA container) for generation benchmarks
 #   hf_model_dir  base or merged HF checkpoint for the perplexity eval
 set -euo pipefail
 RUN="$1"; GGUF="$2"; HF="$3"; shift 3
-PPL_FLAGS=""; GENERAL=1
+PPL_FLAGS=""; GENERAL=0  # llmlang is the goal; Python benchmarks only with --general
 for a in "$@"; do
   case "$a" in
     --4bit) PPL_FLAGS="--load-4bit" ;;
+    --general) GENERAL=1 ;;
     --skip-general) GENERAL=0 ;;
   esac
 done
