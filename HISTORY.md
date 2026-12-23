@@ -97,3 +97,13 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
   - final+A net 30 tasks up 31 down 14 two-sided p 0.073
 - One training run per arm, and the data also gained a few units and repairs, so the change cannot be credited to the prompts alone.
 - Validation loss was again lowest at the end of epoch 1 (0.379 at step 140) and ended at 0.413. Two rounds now show the same shape, so one epoch is the next recipe change to test.
+
+## 2026-12-23: Round 6, one epoch (7b v2-1ep, running)
+
+- Question: does the second epoch overfit? Both 7B runs had their lowest validation loss at the end of epoch 1. Same model, data (`data/sft/train.jsonl`, 2,217 examples), compiler pin, and seed as round 5. Only `--epochs` changed, which also shortens the learning-rate schedule.
+
+### Queued for the data pass after it: llmlang `1995ab2`
+
+- 16 new example programs covering string parsing and building, and money. All compile and run on the pinned compiler, and the compiler source is unchanged since 92a7e9e.
+- Trial build: 175 functions and 166 modules, all 175 functions described by source prompts. Three functions that overlap test tasks, and everything that calls them, are filtered out.
+- None of the 16 becomes a whole-program example: 13 exceed the 1,300-token code limit and the other 3 contain an overlapping function.
