@@ -1,0 +1,30 @@
+{
+  "zero": {
+    "tasks": 30,
+    "compile_pass@1": 0.0,
+    "test_pass@1": 0.0,
+    "passed": [],
+    "failure_diagnostics": {
+      "E022": 24,
+      "E001": 4,
+      "E002": 2
+    }
+  },
+  "spec": {
+    "tasks": 30,
+    "compile_pass@1": 0.03333333333333333,
+    "test_pass@1": 0.0,
+    "passed": [],
+    "failure_diagnostics": {
+      "E001": 8,
+      "E024": 5,
+      "E002": 5,
+      "E010": 4,
+      "E022": 4,
+      "runtime/test": 1,
+      "E007": 1,
+      "E004": 1,
+      "E006": 1
+    }
+  }
+}
