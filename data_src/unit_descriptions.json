@@ -1,0 +1,1520 @@
+{
+ "0c2ef5bd98d4b17d": {
+  "id": "llmlang-docs/examples/money_precision.llm#bool_str:function",
+  "text": "Return a string representation of a boolean value. If the input boolean is true, return \"true\". If the input boolean is false, return \"false\".",
+  "reviewed": false
+ },
+ "50bc6a7427387eb6": {
+  "id": "llmlang-docs/examples/money_precision.llm#credit_loop:function",
+  "text": "Compute the total credit balance by iterating from index `i` up to but not including `n`, adding each invoice amount to a running total stored in `bal`. Return the final accumulated balance. Handle cases where `i` is less than `n` by recursively calling `credit_loop` with incremented `i`. Edge case: if `i` equals or exceeds `n`, return the current balance without further recursion.",
+  "reviewed": false
+ },
+ "92ce2d6d45ac196d": {
+  "id": "llmlang-docs/examples/money_precision.llm#debit_loop:function",
+  "text": "Compute the total debit amount from a balance over a range of indices. Handle cases where the index is less than the limit. Insert the computed total into the `invoice_total` variable. Return the final balance after processing all indices.",
+  "reviewed": false
+ },
+ "76066a024d8c3a0b": {
+  "id": "llmlang-docs/examples/money_precision.llm#invoice_total:function",
+  "text": "Compute the total amount of an invoice by adding a fixed fee, a per-item charge, and tax based on the item price. The function takes no parameters and returns a monetary value. Constants include a 10% fee, a $19.90 item price, and an 8.50% tax rate. Edge cases involve negative item prices resulting in a zero total.",
+  "reviewed": false
+ },
+ "b108512e67f707fd": {
+  "id": "llmlang-docs/examples/money_precision.llm#main:program",
+  "text": "prints the result of a series of financial calculations for fees, credits, debits, and a final balance check. uses constants like `0.10`, `0.20`, `0.0850`, and `218915.00`. performs operations such as adding fees, calculating taxes on items, iterating through credit and debit loops, and checking if the final balance is zero. prints whether each calculation result matches expected values in a human-readable format.",
+  "reviewed": false
+ },
+ "cede23097eafe2cb": {
+  "id": "llmlang-docs/examples/quantum_sim.llm#cnot_loop:function",
+  "text": "Compute a loop for a quantum gate operation on a state vector `sv` using control (`cmask`) and target (`tmask`). Handle cases where the index `i` is less than 8. Insert a swap operation if both control and target bits are set at index `i`. Recursively call `cnot_loop` with incremented index until all indices are processed.",
+  "reviewed": false
+ },
+ "bfdb124c41907e88": {
+  "id": "llmlang-docs/examples/quantum_sim.llm#gate_cnot:function",
+  "text": "Compute a CNOT gate operation on a quantum state vector `sv` using control qubit `ctrl` and target qubit `target`. Apply the CNOT gate for each bit in the `qubit_mask`, iterating from 0 to the limit specified by `cnot_loop`. Handle cases where `ctrl` or `target` are out of bounds within the quantum state vector.",
+  "reviewed": false
+ },
+ "2163d47f0f0f724c": {
+  "id": "llmlang-docs/examples/quantum_sim.llm#gate_h:function",
+  "text": "Apply a Hadamard gate to a quantum state vector `sv` at qubit index `q`. The function iterates over each bit in the `qubit_mask`, applying the Hadamard gate to the corresponding qubit if the bit is set. This operation transforms the state of the specified qubit, preparing it for further quantum operations.",
+  "reviewed": false
+ },
+ "8650303d8f4fea55": {
+  "id": "llmlang-docs/examples/quantum_sim.llm#gate_s:function",
+  "text": "Compute a gate operation on a quantum state vector `sv` at qubit index `q`. Initialize loop variables `s_loop`, `sv`, `mask`, and `i` to 0. The function iterates over each element in the state vector, applying a specific transformation based on the qubit mask.",
+  "reviewed": false
+ },
+ "54d3449630897b55": {
+  "id": "llmlang-docs/examples/quantum_sim.llm#gate_toffoli:function",
+  "text": "Compute a Toffoli gate operation on a quantum state vector `sv`. Apply the Toffoli gate to qubits specified by indices `c1`, `c2`, and `target`. The function iterates over the state vector using a loop defined in `toffoli_loop` to perform the necessary operations.",
+  "reviewed": false
+ },
+ "982cfeb704129ed2": {
+  "id": "llmlang-docs/examples/quantum_sim.llm#gate_x:function",
+  "text": "Apply a quantum gate X to a qubit in a state vector. The function takes a state vector `sv` and an integer `q` representing the qubit index. It iterates over the state vector using a loop, applying the X gate to the specified qubit. The loop starts from 0 and continues until it reaches the value of `qubit_mask`.",
+  "reviewed": false
+ },
+ "845cb5df825a1d21": {
+  "id": "llmlang-docs/examples/quantum_sim.llm#gate_z:function",
+  "text": "Apply a quantum Z gate to a qubit in a state vector. The function takes a state vector `sv` and an integer `q` representing the qubit index. It iterates over a loop defined by `z_loop`, applying the Z gate to the specified qubit.",
+  "reviewed": false
+ },
+ "8e0aff2b19c0445f": {
+  "id": "llmlang-docs/examples/quantum_sim.llm#h_loop:function",
+  "text": "Compute a loop that iterates up to 8 times, applying a bitwise AND operation between an index `i` and a mask `mask`, then calls another function `h_pair` if the result is zero. If the result is not zero, increment the index and continue looping until the limit of 8 is reached.",
+  "reviewed": false
+ },
+ "9a5b11bcf430dff0": {
+  "id": "llmlang-docs/examples/quantum_sim.llm#h_pair:function",
+  "text": "Compute the product of two complex numbers represented by `StateVec` at indices `i0` and `i1`, storing the result in the same `StateVec`. Constants include the imaginary unit's square root divided by 2 (`inv`). Handle edge cases where the input indices are out of bounds. Return 0 on successful computation.",
+  "reviewed": false
+ },
+ "aa2989f0d9065e40": {
+  "id": "llmlang-docs/examples/quantum_sim.llm#init_zero:function",
+  "text": "Return a new `StateVec` with all real parts set to 0 and imaginary parts set to 1. Initialize the vector with 8 rows.",
+  "reviewed": false
+ },
+ "8284751b963ce160": {
+  "id": "llmlang-docs/examples/quantum_sim.llm#ket_label:function",
+  "text": "Return a string based on the integer input. The function maps integers 0 through 6 to specific strings, and any other integer to \"|111>\".",
+  "reviewed": false
+ },
+ "fe7f5a505404f2b8": {
+  "id": "llmlang-docs/examples/quantum_sim.llm#print_circuit:function",
+  "text": "Prints a circuit's state to standard output. Takes a title string and a state vector as parameters. Outputs the title followed by each state in the vector, along with the total probability. The total probability is calculated and printed at the end. If the state vector is empty, it prints \"total_prob=0\".",
+  "reviewed": false
+ },
+ "051b7bcf8d6087c7": {
+  "id": "llmlang-docs/examples/quantum_sim.llm#print_state_loop:function",
+  "text": "Return a string representation of quantum state probabilities up to a specified index. Compute the norm of the probability amplitudes as it goes. Handle cases where the probability amplitude is greater than a threshold. Insert newline characters between each state for readability.",
+  "reviewed": false
+ },
+ "0c1bd2506b6dfd94": {
+  "id": "llmlang-docs/examples/quantum_sim.llm#prob_at:function",
+  "text": "Compute the probability at a specific index in a state vector by squaring the real and imaginary parts of the complex number at that index and summing them.",
+  "reviewed": false
+ },
+ "14f5450328b6fea2": {
+  "id": "llmlang-docs/examples/quantum_sim.llm#qubit_mask:function",
+  "text": "Return a mask based on the value of qubit q. If q is 0, return 4; if q is 1, return 2; otherwise, return 1. The function handles values of q outside the range [0, 1] by returning 1.",
+  "reviewed": false
+ },
+ "2dc11536fc06cbd4": {
+  "id": "llmlang-docs/examples/quantum_sim.llm#s_loop:function",
+  "text": "Compute a loop that iterates up to 8 times. For each iteration, if the mask at index i is 0, subtract the real part of StateVec at index i from itself and set the imaginary part to the real part. If the mask at index i is not 0, do nothing. Increment i by 1 after each iteration.",
+  "reviewed": false
+ },
+ "b3a981261ec23210": {
+  "id": "llmlang-docs/examples/quantum_sim.llm#swap_amps:function",
+  "text": "Swap the real and imaginary parts of two elements in a StateVec at specified indices.",
+  "reviewed": false
+ },
+ "25185e9525ce1141": {
+  "id": "llmlang-docs/examples/quantum_sim.llm#toffoli_loop:function",
+  "text": "Compute a loop for a quantum gate operation called Toffoli on a state vector `sv`. Handle three control qubits at indices `c1m`, `c2m`, and `tm`. Insert a swap operation between the target qubit and another qubit if all three control qubits are in the state |1⟩. Repeat this process for each index `i` from 0 to 7, incrementing `i` by 1 after each iteration.",
+  "reviewed": false
+ },
+ "e675816e8873e876": {
+  "id": "llmlang-docs/examples/quantum_sim.llm#x_loop:function",
+  "text": "Compute a loop that iterates up to 8 times, swapping elements in a StateVec based on a mask. Handle cases where the index is less than 8 and the corresponding bit in the mask is set. Insert the swapped elements back into the StateVec at their respective positions. Return 0 after completing the loop or encountering an edge case.",
+  "reviewed": false
+ },
+ "c405fd75ced55cd3": {
+  "id": "llmlang-docs/examples/quantum_sim.llm#z_loop:function",
+  "text": "Compute a loop that iterates up to 8 times. Handle each iteration by checking if the current index is less than 8. If true, check if the mask at the current index is zero. If it is, return 0. Otherwise, update the real and imaginary parts of the StateVec at the current index based on their values. Increment the index and continue the loop until all iterations are complete. Return 0 after the loop ends.",
+  "reviewed": false
+ },
+ "485a584d618e7de7": {
+  "id": "llmlang-docs/examples/quantum_sim.llm#zero_loop:function",
+  "text": "Initialize each element of a StateVec to zero up to index 7.",
+  "reviewed": false
+ },
+ "c327fce59cbbaea7": {
+  "id": "llmlang-docs/rosetta/01-hello-world/llmlang/main.llm#main:program",
+  "text": "Prints \"Hello, world!\" to standard output. Uses no data other than the string literal. Calls the `stdout` function to write the text. No constants or literals affect the result beyond the string itself.",
+  "reviewed": false
+ },
+ "9636dfa524b71dad": {
+  "id": "llmlang-docs/rosetta/02-sqlite-ledger/llmlang/main.llm#discount_for:function",
+  "text": "Compute a discount based on the gross amount and customer tier. If the tier is \"gold\", apply a 10% discount; if it's \"silver\", apply a 5% discount. Otherwise, no discount is applied. Handle cases where the tier is not recognized by returning zero.",
+  "reviewed": false
+ },
+ "9a2d88f0999a9268": {
+  "id": "llmlang-docs/rosetta/02-sqlite-ledger/llmlang/main.llm#fee_for:function",
+  "text": "Compute the fee for a quantity of items based on a discounted price. If the quantity is less than 5, apply a 25% discount; otherwise, apply a 50% discount. The function takes three parameters: `discounted` (the discounted price), `qty` (the quantity of items). Constants include 3 and 100 for the first discount calculation, and 2 and 100 for the second discount calculation. Edge cases include when `qty` is less than 5.",
+  "reviewed": false
+ },
+ "4dbbd6981122211c": {
+  "id": "llmlang-docs/rosetta/02-sqlite-ledger/llmlang/main.llm#flag_order:function",
+  "text": "Handle an order by setting its status to 'flagged' in the database using the provided order ID. The function takes two parameters: `db` (a database handle) and `oid` (the order ID). It updates the 'orders' table, specifically targeting the row where the 'id' column matches the given `oid`, by setting the 'status' column to 'flagged'. If successful, it returns without any additional output.",
+  "reviewed": false
+ },
+ "7f72e87800db0805": {
+  "id": "llmlang-docs/rosetta/02-sqlite-ledger/llmlang/main.llm#init_schema:function",
+  "text": "Return a function `init_schema` that initializes a database schema by executing a series of SQL statements on a provided database handle. The function sets up tables for accounts, orders, and settlements, along with their respective indexes. It ensures the integrity of foreign key relationships and optimizes query performance through indexing.",
+  "reviewed": false
+ },
+ "ae85f7d56e423349": {
+  "id": "llmlang-docs/rosetta/02-sqlite-ledger/llmlang/main.llm#print_region_rows:function",
+  "text": "Return a formatted string for each row in the `RegionSummary` table from index `idx` up to but not including `count`. Handle the case where `idx` is less than `count`, and print the region name, settled count, total net, and total fee for each row. If `idx` is not less than `count`, do nothing.",
+  "reviewed": false
+ },
+ "76121e4378c02697": {
+  "id": "llmlang-docs/rosetta/02-sqlite-ledger/llmlang/main.llm#print_report:function",
+  "text": "Return a formatted report by querying and printing data from a database handle. The report includes counts of orders by status, summaries of regions based on settlement data, and top accounts by balance. It handles SQL queries to fetch data from tables like `orders`, `settlements`, and `accounts`. Edge cases include empty query results or errors during database operations.",
+  "reviewed": false
+ },
+ "36a2d487f5c213bd": {
+  "id": "llmlang-docs/rosetta/02-sqlite-ledger/llmlang/main.llm#print_status_rows:function",
+  "text": "Return a formatted string of status rows up to a specified count. Handle each row by concatenating its status and count values. Insert a newline after each row. Edge cases include when the index exceeds the count, in which case no further rows are processed.",
+  "reviewed": false
+ },
+ "8df308756ab3df20": {
+  "id": "llmlang-docs/rosetta/02-sqlite-ledger/llmlang/main.llm#print_top_rows:function",
+  "text": "Return the top `count` rows from a table of type `TopAccount`, printing each row's account ID and balance in dollars. Handle cases where `idx` is less than `count`. Insert a newline after each row. Edge case: if `idx` equals or exceeds `count`, do nothing.",
+  "reviewed": false
+ },
+ "325f3c3c4f37e8cf": {
+  "id": "llmlang-docs/rosetta/02-sqlite-ledger/llmlang/main.llm#process_row:function",
+  "text": "Process a row from an `OpenOrder` table by calculating discounts and fees based on the order's gross value and tier. If the status is \"pending\" and the gross value exceeds 20,000, flag the order and settle it for one day later with additional fees. Otherwise, settle the order immediately with calculated fees. Handle edge cases where the gross value does not meet the threshold or the status is not \"pending\".",
+  "reviewed": false
+ },
+ "55a8f1d7d68d8aad": {
+  "id": "llmlang-docs/rosetta/02-sqlite-ledger/llmlang/main.llm#process_settlements:function",
+  "text": "Return a function `process_settlements` that takes a database handle as a parameter. Compute the number of rows in the `orders` table where the status is not 'cancelled'. Handle each row by calling `settle_one` for processing. Insert SQL commands to begin and commit a transaction around the settlement process. Return 0 upon completion.",
+  "reviewed": false
+ },
+ "b8f1bdba00e1d433": {
+  "id": "llmlang-docs/rosetta/02-sqlite-ledger/llmlang/main.llm#prune_cancelled:function",
+  "text": "Return a status code indicating success after executing SQL commands to delete cancelled orders from the `orders` table in the database. The function takes a database handle as a parameter and performs the following steps: begin a transaction, delete rows where the order status is 'cancelled', commit the transaction, and return 0 to indicate successful execution.",
+  "reviewed": false
+ },
+ "b52c43c576312333": {
+  "id": "llmlang-docs/rosetta/02-sqlite-ledger/llmlang/main.llm#resolve_db_path:function",
+  "text": "Return the value of the environment variable \"DB_PATH\" if it is set and not empty. If \"DB_PATH\" is not set or is an empty string, return \"ledger.db\".",
+  "reviewed": false
+ },
+ "db7be3bf8191d72d": {
+  "id": "llmlang-docs/rosetta/02-sqlite-ledger/llmlang/main.llm#run_ddl:function",
+  "text": "Run a DDL (Data Definition Language) command using the provided database handle and SQL string. Initialize a temporary table `Ddl` with one row, set its `unused` column to 0, and execute the given SQL command on the database. Handle any errors that occur during execution.",
+  "reviewed": false
+ },
+ "aee0e7a2ea61a337": {
+  "id": "llmlang-docs/rosetta/02-sqlite-ledger/llmlang/main.llm#settle_loop:function",
+  "text": "Return the result of processing each row in a table of open orders using the `process_row` function until all rows have been processed. Handle the case where the index is less than the count, calling `process_row` for each row and then recursively calling `settle_loop` with the next index. If the index is not less than the count, return 0 indicating completion.",
+  "reviewed": false
+ },
+ "f8eaceaf613b2037": {
+  "id": "llmlang-docs/rosetta/02-sqlite-ledger/llmlang/main.llm#settle_one:function",
+  "text": "Insert a settlement record into the database using provided order ID, net amount, fee, and settled day. Update the status of the corresponding order to 'settled'. Adjust the balance of the associated account by adding the net amount. Handle edge cases where the order or account might not exist.",
+  "reviewed": false
+ },
+ "860543fc3898e448": {
+  "id": "llmlang-docs/rosetta/03-httpbin/llmlang/client.llm#body_of:function",
+  "text": "Return a substring of `res` starting from index 1 if it is longer than 0 characters; otherwise, return an empty string.",
+  "reviewed": false
+ },
+ "9aa904c3c6bc85fb": {
+  "id": "llmlang-docs/rosetta/03-httpbin/llmlang/client.llm#check_404:function",
+  "text": "Return an integer indicating whether a GET request to a specified base URL returns a 404 status code or contains a specific error message in its body. The function takes one parameter: `base`, which is the base URL as a string. It makes a GET request to the URL concatenated with \"/no-such-route\". If the response status code is \"404\", it returns 0. If the response body contains an \"error\" field with the value \"not_found\", it also returns 0. Otherwise, it calls `fail_msg` with a descriptive error message and returns -1.",
+  "reviewed": false
+ },
+ "e650070b7ee16ae6": {
+  "id": "llmlang-docs/rosetta/03-httpbin/llmlang/client.llm#check_anything:function",
+  "text": "Return an integer indicating success or failure based on the response from a GET request to a specified URL. The function takes a base string as a parameter. It sends a GET request to \"GET /anything/item-7\" with a header \"X-Trace: tr-123\". If the status code of the response is not \"200\", it returns an error message. If the JSON body does not contain an \"id\" field with the value \"item-7\" or an \"x_trace\" field with the value \"tr-123\", it also returns an error message. Otherwise, it returns 0 indicating success.",
+  "reviewed": false
+ },
+ "14c275c7a116c760": {
+  "id": "llmlang-docs/rosetta/03-httpbin/llmlang/client.llm#check_base64:function",
+  "text": "Return 0 if the HTTP GET request to the specified base URL returns a status code of \"200\" and a body containing \"Hello httpbin\". Otherwise, return an error message indicating the failure reason. The function takes one parameter: `base`, which is the base URL for the request.",
+  "reviewed": false
+ },
+ "cd791e382f119190": {
+  "id": "llmlang-docs/rosetta/03-httpbin/llmlang/client.llm#check_delete:function",
+  "text": "Handle an HTTP DELETE request to a specified base URL. Compute the response status and body. Return 0 if the request is successful and meets the expected method and path, otherwise return an error message. Edge cases include non-200 status codes, incorrect method, or mismatched path.",
+  "reviewed": false
+ },
+ "61b52d8a125bf11e": {
+  "id": "llmlang-docs/rosetta/03-httpbin/llmlang/client.llm#check_get:function",
+  "text": "Return an integer indicating success or failure of a GET request to a specified base URL. Handle the response by checking its status code, method, path, and header. If any check fails, return 0 and a failure message. Edge cases include non-200 status codes, incorrect method, path, or missing header.",
+  "reviewed": false
+ },
+ "7046159e8d944b10": {
+  "id": "llmlang-docs/rosetta/03-httpbin/llmlang/client.llm#check_headers:function",
+  "text": "Return an integer indicating success or failure based on HTTP headers. The function takes a base URL as input. It sends a GET request to \"/headers\" endpoint of the base URL with specific headers \"Authorization: Bearer tok-42\" and \"X-Custom: val-99\". If the response status is not \"200\", it returns failure. If the \"authorization\" header in the response does not match \"Bearer tok-42\", or if the \"x_custom\" header does not match \"val-99\", it also returns failure. Otherwise, it returns success.",
+  "reviewed": false
+ },
+ "4990a72d8540399b": {
+  "id": "llmlang-docs/rosetta/03-httpbin/llmlang/client.llm#check_livez:function",
+  "text": "Return an integer indicating whether a livez check passed or failed. The function takes a base URL as a parameter. It sends a GET request to the \"/livez\" endpoint of the provided base URL and checks if the response status code is \"200\". If the status code is not \"200\", it returns an error message indicating that the GET /livez status check failed. Next, it parses the JSON body of the response and checks if the value associated with the key \"status\" is \"live\". If the value is not \"live\", it returns an error message indicating that the GET /livez body check failed. If both checks pass, it returns 0 to indicate a successful livez check.",
+  "reviewed": false
+ },
+ "c08368f24768321f": {
+  "id": "llmlang-docs/rosetta/03-httpbin/llmlang/client.llm#check_post:function",
+  "text": "Return an integer indicating success or failure after making a POST request to a specified base URL. The function takes one parameter: `base` (a string representing the base URL). It sends a POST request to `/post` with a content type of \"text/plain\" and a body of \"hello-httpbin\". If the response status is not \"200\", it returns an error message indicating that the POST /post status is incorrect. If the method in the response is not \"POST\", it returns an error message indicating that the POST /post method is incorrect. If the data in the response is not \"hello-httpbin\", it returns an error message indicating that the POST /post data is incorrect. If the length of the data in the response is not 13, it returns an error message indicating that the POST /post length is incorrect. If all checks pass, it returns 0 to indicate success.",
+  "reviewed": false
+ },
+ "920d26e0edcdc9c6": {
+  "id": "llmlang-docs/rosetta/03-httpbin/llmlang/client.llm#check_put:function",
+  "text": "Handle a PUT request to update data at a specified base URL. Check if the response status is 200, the method is \"PUT\", the data matches \"updated-payload\", and the length is 15. If any condition fails, return an error message. Otherwise, return 0 indicating success.",
+  "reviewed": false
+ },
+ "f80df240783b0e5f": {
+  "id": "llmlang-docs/rosetta/03-httpbin/llmlang/client.llm#check_readyz:function",
+  "text": "Return an integer indicating whether a readiness check passed or failed. The function takes a base URL as a parameter. It sends a GET request to the \"/readyz\" endpoint of that URL and checks if the response status is \"200\". If the status is not \"200\", it returns 1 with a failure message. If the status is \"200\", it parses the JSON body of the response and checks if the value associated with the key \"status\" is \"ready\". If the value is not \"ready\", it returns 1 with a failure message. If both conditions are met, it returns 0 indicating success.",
+  "reviewed": false
+ },
+ "f6985c6442dd8591": {
+  "id": "llmlang-docs/rosetta/03-httpbin/llmlang/client.llm#check_status_201:function",
+  "text": "Return an integer indicating success or failure based on the HTTP status of a GET request to a specified base URL. The function takes one parameter: `base`, which is a string representing the base URL. It makes a GET request to `/status/201` appended to the base URL and checks if the response status code is 201. If the status code is not 201, it returns an error message indicating that the GET /status/201 status was incorrect. If the status code is 201, it parses the JSON body of the response to ensure that a specific field named \"status\" has a value of 201. If this condition is not met, it returns an error message indicating that the GET /status/201 body was incorrect. If all conditions are met, it returns 0, indicating success.",
+  "reviewed": false
+ },
+ "27da1ad77f27a685": {
+  "id": "llmlang-docs/rosetta/03-httpbin/llmlang/client.llm#check_status_418:function",
+  "text": "Return an integer indicating success or failure based on the HTTP status of a GET request to a specified base URL. The function takes one parameter: `base`, which is a string representing the base URL. It makes a GET request to `/status/418` appended to the base URL and checks if the response status code is 418. If the status code is not 418, it returns an integer indicating failure with a message \"GET /status/418 status\". If the status code is 418, it further checks if the body of the response contains a JSON object with a key \"status\" and value 418. If this condition is met, it returns an integer indicating success; otherwise, it returns an integer indicating failure with a message \"GET /status/418 body\". The function handles edge cases where the HTTP request fails or the response does not contain the expected JSON structure.",
+  "reviewed": false
+ },
+ "20a74a7d5465322c": {
+  "id": "llmlang-docs/rosetta/03-httpbin/llmlang/client.llm#fail_msg:function",
+  "text": "Return a status code of 1 after writing an error message to standard error that includes the provided message string prefixed by \"FAIL: \".",
+  "reviewed": false
+ },
+ "137ef957041f2491": {
+  "id": "llmlang-docs/rosetta/03-httpbin/llmlang/client.llm#resolve_base:function",
+  "text": "Return the value of the environment variable \"BASE_URL\" if it is not empty and contains at least one character. If the environment variable is empty or does not exist, return \"http://127.0.0.1:8080\".",
+  "reviewed": false
+ },
+ "0950e4f4c13bedbd": {
+  "id": "llmlang-docs/rosetta/03-httpbin/llmlang/client.llm#status_of:function",
+  "text": "Return the first line of a string. The function takes two parameters: `res` (a string). It returns the substring from the start of `res` up to but not including the first newline character (`\\n`). If there is no newline character, it returns the entire string.",
+  "reviewed": false
+ },
+ "321433f70059ef8a": {
+  "id": "llmlang-docs/rosetta/03-httpbin/llmlang/server.llm#h_404:function",
+  "text": "Handle HTTP requests that result in a 404 error by returning a JSON response indicating \"not_found\". The function takes an HTTP request handle as input. It constructs an error response object, sets the error message to \"not_found\", and then sends this response back to the client with a status code of 404 and a content type of application/json.",
+  "reviewed": false
+ },
+ "6a4c8e1ccb71e04d": {
+  "id": "llmlang-docs/rosetta/03-httpbin/llmlang/server.llm#h_anything:function",
+  "text": "Handle an HTTP request by reading its headers to extract a trace ID and constructing a response object with method, ID, and trace information. Return this response as JSON. The function expects an HTTP request handle and an ID string as parameters. It reads the \"X-Trace\" header from the request, constructs a response object with the method set to \"GET\", and populates the ID and trace fields with the provided values and extracted header value, respectively. The response is then serialized to JSON and sent back to the client with a 200 status code and appropriate content type.",
+  "reviewed": false
+ },
+ "ff25327d012a2b30": {
+  "id": "llmlang-docs/rosetta/03-httpbin/llmlang/server.llm#h_base64:function",
+  "text": "Handle an HTTP request to decode a base64-encoded string. The function reads a base64-encoded string from the request body, decodes it, and returns the decoded string as plain text. If the decoding fails due to invalid base64 input, return a 400 status code with an error message.",
+  "reviewed": false
+ },
+ "9d1385edfff3dd60": {
+  "id": "llmlang-docs/rosetta/03-httpbin/llmlang/server.llm#h_delete:function",
+  "text": "Handle an HTTP DELETE request to the \"/delete\" path. Return a JSON response indicating success.",
+  "reviewed": false
+ },
+ "b488f54ecaa0b610": {
+  "id": "llmlang-docs/rosetta/03-httpbin/llmlang/server.llm#h_get:function",
+  "text": "Handle an HTTP GET request by reading a header value, constructing a response object, and sending it back to the client as JSON. The function takes an `req` handle as input. It reads the \"X-Test-Header\" from the request headers, constructs a response with method \"GET\", path \"/get\", and the header value, then sends this response back to the client with a 200 status code and content type \"application/json\".",
+  "reviewed": false
+ },
+ "6a56c95bab9aa67d": {
+  "id": "llmlang-docs/rosetta/03-httpbin/llmlang/server.llm#h_headers:function",
+  "text": "Handle HTTP requests to extract authorization and custom headers, store them in a structured format, and return the data as JSON. The function reads \"Authorization\" and \"X-Custom\" headers from the request, constructs a response object with these values, and sends it back to the client with a 200 status code. If any header is missing, it will still return an empty value for that field in the JSON response.",
+  "reviewed": false
+ },
+ "5fc5a6a146ef867b": {
+  "id": "llmlang-docs/rosetta/03-httpbin/llmlang/server.llm#h_livez:function",
+  "text": "Handle HTTP requests to check if a service is live. Respond with a JSON object containing a status of \"live\" when accessed. The function takes an HTTP request handle as input and returns a 200 OK response with the appropriate content type header. If any errors occur during processing, they are not handled within this code snippet.",
+  "reviewed": false
+ },
+ "aa462fe9871f549f": {
+  "id": "llmlang-docs/rosetta/03-httpbin/llmlang/server.llm#h_post:function",
+  "text": "Handle an HTTP POST request by reading its body, converting it to a string, and constructing a JSON response object containing the method, path, data, and length of the request. Return this JSON response as the HTTP reply. Edge cases include handling empty or malformed requests.",
+  "reviewed": false
+ },
+ "78e0f0121531ad62": {
+  "id": "llmlang-docs/rosetta/03-httpbin/llmlang/server.llm#h_put:function",
+  "text": "Handle an HTTP PUT request by reading its body, converting it to a string, and constructing a JSON response object containing the method, path, data, and length of the request body. Return this JSON response as the HTTP reply with a status code of 200 and a content type of application/json.",
+  "reviewed": false
+ },
+ "433f2d3dc4733712": {
+  "id": "llmlang-docs/rosetta/03-httpbin/llmlang/server.llm#h_readyz:function",
+  "text": "Handle HTTP requests to check if the service is ready. Respond with a JSON object indicating readiness status. Return a 200 OK response with content type \"application/json\". Edge case: always returns \"ready\" status.",
+  "reviewed": false
+ },
+ "0a9392067dc08ad8": {
+  "id": "llmlang-docs/rosetta/03-httpbin/llmlang/server.llm#h_status:function",
+  "text": "Handle HTTP requests to return a JSON status response. Compute the status code from the input string. Validate the status code to ensure it is within the valid range (200-599). If invalid, return a 400 error response. Otherwise, construct and send a JSON object containing the status code as part of the HTTP reply.",
+  "reviewed": false
+ },
+ "38b191c227e223db": {
+  "id": "llmlang-docs/rosetta/03-httpbin/llmlang/server.llm#resolve_port:function",
+  "text": "Return the value of the environment variable \"PORT\" if it is set and not empty. If the environment variable is not set or is an empty string, return the default port \"8080\".",
+  "reviewed": false
+ },
+ "91b64a21ab78ec75": {
+  "id": "llmlang-docs/rosetta/03-httpbin/llmlang/server.llm#safe_str:function",
+  "text": "Return an empty string if the input string is empty; otherwise, return the input string after removing any leading zeros. Handle the edge case where the input string is null by returning an empty string.",
+  "reviewed": false
+ },
+ "940c539a09a92de4": {
+  "id": "llmlang-docs/rosetta/05-order-fsm/llmlang/main.llm#bump_state:function",
+  "text": "Return the incremented value of a specific state field in the Totals table based on the input state index. Handle edge cases where the state index is out of bounds by returning 0.",
+  "reviewed": false
+ },
+ "b4b5e7a761939a81": {
+  "id": "llmlang-docs/rosetta/05-order-fsm/llmlang/main.llm#dispatch:function",
+  "text": "Handle an order state transition based on the current state and event. Increment ignored count if the state is invalid.",
+  "reviewed": false
+ },
+ "b9f437e7bc265c4c": {
+  "id": "llmlang-docs/rosetta/05-order-fsm/llmlang/main.llm#inc_ign:function",
+  "text": "Increment the `ignored` field of an `OrderFsm` object by 1 for a given index.",
+  "reviewed": false
+ },
+ "3b770c2bdba15c38": {
+  "id": "llmlang-docs/rosetta/05-order-fsm/llmlang/main.llm#inc_trans:function",
+  "text": "Increment the `transitions` field of an `OrderFsm` object by 1 for a given index.",
+  "reviewed": false
+ },
+ "0ed6366fbd6e388e": {
+  "id": "llmlang-docs/rosetta/05-order-fsm/llmlang/main.llm#step_authorized:function",
+  "text": "Handle an authorized event by updating the order state and ledger based on the event type and order details. If the event is of type 3 and meets specific conditions related to amount and risk score, transition the order state and update the ledger accordingly. If the event is of type 6, also transition the order state and update the ledger. In all other cases, increment an ignore counter.",
+  "reviewed": false
+ },
+ "6858cf85afd718e0": {
+  "id": "llmlang-docs/rosetta/05-order-fsm/llmlang/main.llm#step_new:function",
+  "text": "Handle an event for a new order state transition. If the event is 0 and the risk score is less than 85, set the state to 1 and then to 7. If the event is 6, set the state to 6. Always increment the transaction count regardless of the event type.",
+  "reviewed": false
+ },
+ "7003594806a6f897": {
+  "id": "llmlang-docs/rosetta/05-order-fsm/llmlang/main.llm#step_packed:function",
+  "text": "Handle an event based on its type. If the event type is 4, set the state to 4 and increment the transaction count. If the event type is 6, set the state to 6, adjust the ledger cents by subtracting the amount in cents, and then increment the transaction count. Otherwise, increment the ignored count.",
+  "reviewed": false
+ },
+ "e517843fa1436be0": {
+  "id": "llmlang-docs/rosetta/05-order-fsm/llmlang/main.llm#step_settled:function",
+  "text": "Handle an order state transition when an event is settled. If the event type is 7 and the order amount is greater than $50, update the order's state to 8, adjust the ledger balance accordingly, increment transaction count, and ignore the event. Otherwise, simply ignore the event.",
+  "reviewed": false
+ },
+ "082c2c567e5008f4": {
+  "id": "llmlang-docs/rosetta/05-order-fsm/llmlang/main.llm#step_shipped:function",
+  "text": "Handle an event where the order state is shipped. If the event value equals 5, update the order state to shipped, increment the transaction count, and return zero. If the event value equals 7, update the order state to completed, adjust the ledger cents by subtracting the amount cents, increment the transaction count, and return zero. Otherwise, increment the ignored count and return zero.",
+  "reviewed": false
+ },
+ "7a7bebcae62c3a91": {
+  "id": "llmlang-docs/rosetta/05-order-fsm/llmlang/main.llm#step_validated:function",
+  "text": "Handle an order validation event based on its type (`ev`). If `ev` is 1, update the state to 2, increase the ledger by the amount, and increment the transaction count. If `ev` is 2, increment the retry count; if retries are less than 3, continue; otherwise, set the state to 7 and increment the transaction count. If `ev` is 6, set the state to 6 and increment the transaction count. Always increment the ignored count for any other event type.",
+  "reviewed": false
+ },
+ "720bb620f6dd737e": {
+  "id": "llmlang-docs/rosetta/05-order-fsm/llmlang/main.llm#tally_loop:function",
+  "text": "Compute the total statistics for each state in an order FSM by iterating through a range of indices. Handle the current state's transitions, ignored events, retries, and ledger cents. Insert these totals into the Totals table. Return 0 after processing all indices.",
+  "reviewed": false
+ },
+ "4cc0fdcc006d42c5": {
+  "id": "llmlang-docs/rosetta/07-quantum-sim/llmlang/main.llm#fmt4:function",
+  "text": "Return a formatted string representation of a floating-point number `x` as money, using the currency format specified by the environment variable \"K\". If the environment variable is not set, use the default currency format. Handle cases where `x` is negative or zero by returning an empty string.",
+  "reviewed": false
+ },
+ "bdb53e0848d3ee68": {
+  "id": "llmlang-docs/rosetta/07-quantum-sim/llmlang/main.llm#print_circuit:function",
+  "text": "Prints a circuit's state to standard output. Takes a title string and a state vector as parameters. Outputs the title followed by each state in the vector formatted according to `fmt4`. Finally, prints the total probability of all states. Returns 0.",
+  "reviewed": false
+ },
+ "5536a5852e5dc551": {
+  "id": "llmlang-docs/rosetta/07-quantum-sim/llmlang/main.llm#print_state_loop:function",
+  "text": "Return a string representation of quantum state probabilities for indices up to 8. Compute the norm as the sum of squared probabilities. Handle each index, printing the ket label, amplitude, and probability if greater than 0.000001. Insert the next index into the loop until all indices are processed or norm is zero.",
+  "reviewed": false
+ },
+ "e544107f12422cc0": {
+  "id": "llmlang/benchmarks/01_memory_layout/soa_sum.llm#init_loop:function",
+  "text": "Return a vector of vectors, where each inner vector contains an integer `id`, `x`, `y`, and `z`. The function iterates from 0 up to but not including `c`, setting `id` to the current iteration value, and `x`, `y`, and `z` to 1, 2, and 3 respectively.",
+  "reviewed": false
+ },
+ "232ff636d5d1c66f": {
+  "id": "llmlang/benchmarks/01_memory_layout/soa_sum.llm#main:program",
+  "text": "Prints initialization and sum times for a vector of 2 million elements. Uses environment variables and standard output. Initializes a vector with 2000000 rows, each containing an id, x, y, and z. Calculates the sum of the x values in the vector. Prints the initialization time, the sum, and the sum calculation time.",
+  "reviewed": false
+ },
+ "08edbf44497cd32d": {
+  "id": "llmlang/benchmarks/01_memory_layout/soa_sum.llm#sum_loop:function",
+  "text": "Compute the sum of elements in a vector from index `i` to `c`, inclusive, using an accumulator `acc`. Handle the case where `i` is greater than or equal to `c` by returning the accumulated sum. Insert the value at index `i` of the vector into the accumulator before moving to the next index.",
+  "reviewed": false
+ },
+ "6cd9fe95bdc07944": {
+  "id": "llmlang/benchmarks/02_vector_math/vector_add.llm#add_loop:function",
+  "text": "Compute the sum of two vectors element-wise and store the result in a third vector. Handle cases where the index exceeds the limit of the input vectors. Return 0 upon successful completion.",
+  "reviewed": false
+ },
+ "5d0b87772dbd37fd": {
+  "id": "llmlang/benchmarks/02_vector_math/vector_add.llm#init_loop:function",
+  "text": "Return a vector `a` with values from 0 to `c - 1`. Compute a vector `b` where each element is twice the corresponding element in `a`. Handle the case when `i` equals `c` by returning 0.",
+  "reviewed": false
+ },
+ "47294bb8604723c0": {
+  "id": "llmlang/benchmarks/02_vector_math/vector_add.llm#main:program",
+  "text": "",
+  "rejected": "Writes a complete llmlang program that initializes two vectors of integers, performs vector addition, measures the time taken for the operation, and prints the duration in milliseconds. The data used includes: - Two input vectors `a` and `b`, each containing 2000000 integers. - A result vector `res` to store the sum of elements from vectors `a` and `b`. - A counter variable `count` initialized to 2000000. The steps performed are: 1. Initializes two input vectors `a` and `b` with 2000000 integers. 2. Initializes a result vector `res` to store the sum of elements from `a` and `b`. 3. Calls a loop function `init_loop` to populate vector `a` with values and vector `b` with double the values of corresponding elements in `a`. 4. Records the start time using a nanosecond clock. 5. Calls another loop function `add_loop` to add corresponding elements from vectors `a` and `b`, storing the results in vector `res`. 6. Records the end time using a nanosecond clock. 7. Calculates the duration of the operation in milliseconds by subtracting the start time from the end time and dividing by 1000000. 8. Prints \"Vector Add Time: \" followed by the calculated duration in milliseconds, appending \"ms\" at the end. No constants or literals other than the count value are mentioned directly.",
+  "reviewed": false
+ },
+ "f60646e21129dcea": {
+  "id": "llmlang/benchmarks/04_string_split/split.llm#main:program",
+  "text": "The program writes to standard output the time it takes to perform a series of operations that split strings into tokens. It uses an integer counter from 0 to 1999999 and splits the string \"apple,banana,cherry,date,elderberry\" by commas for each iteration. The process starts by recording the current timestamp before entering the loop and ends after the loop completes, with another timestamp recorded to calculate the elapsed time. It then prints the number of iterations and the duration in milliseconds.",
+  "reviewed": false
+ },
+ "8c10738fbbc283d4": {
+  "id": "llmlang/benchmarks/04_string_split/split.llm#split_loop:function",
+  "text": "Return a count of tokens in a string after splitting it by commas. The function takes an initial index, a limit, and a dummy variable as parameters. It recursively splits the string \"apple,banana,cherry,date,elderberry\" by commas starting from the given index up to but not including the limit. Each split operation increments both the index and the dummy variable. The function returns the count of tokens processed.",
+  "reviewed": false
+ },
+ "4b9ac1cf3e3c407e": {
+  "id": "llmlang/examples/env_access.llm#main:program",
+  "text": "reads an environment variable named \"API_KEY\", checks if it is set, prints a message to standard output if the API key is found, and writes an error message to standard error if the API key is not set. uses constants for the environment variable name and error messages.",
+  "reviewed": false
+ },
+ "211125b0f2a632c4": {
+  "id": "llmlang/examples/fault_tolerance.llm#main:program",
+  "text": "prints \"Caught panic, returning fallback 42\\n\" prints \"Final Result: 42\\n\" uses constants and literals: 0, 100 performs steps: - attempts to divide by zero in the risky_div function - catches the panic and prints a message - sets the result to 42 - prints the final result",
+  "reviewed": false
+ },
+ "814385046dad9040": {
+  "id": "llmlang/examples/fault_tolerance.llm#risky_div:function",
+  "text": "Compute the division of 100 by the input `x`. Handle the edge case where `x` is zero by panicking with the message \"Division by zero\". Return the result of the division if `x` is not zero.",
+  "reviewed": false
+ },
+ "19e079c40dd21f78": {
+  "id": "llmlang/examples/fault_tolerance_loop.llm#loop:function",
+  "text": "Return a value based on whether an input integer is less than 5. If true, compute the risky function with the input integer and return 0. Otherwise, print \"Value: \" followed by the input integer as text, then call loop recursively with the input integer incremented by 1. The function handles integers and returns 0 in all cases.",
+  "reviewed": false
+ },
+ "7b456136c671c844": {
+  "id": "llmlang/examples/fault_tolerance_loop.llm#main:program",
+  "text": "Prints values from 0 to 4, excluding 3, to standard output. Uses an environment variable and current time for operations. Handles HTTP routes and authorizations. Opens files and reads lines. Performs arithmetic and money calculations. Filters rows in a table. Joins tables based on conditions. Serializes and parses JSON data.",
+  "reviewed": false
+ },
+ "d96503b85641ccfb": {
+  "id": "llmlang/examples/fault_tolerance_loop.llm#risky:function",
+  "text": "Return the value of `i` if it is not equal to 3; otherwise, panic with \"Failure at 3\". The function takes an integer parameter `i`. It checks if `i` equals 3 and panics if true, otherwise returns `i`. There are no edge cases other than `i` being exactly 3.",
+  "reviewed": false
+ },
+ "04f6ab9c3ab34071": {
+  "id": "llmlang/examples/functional_test.llm#double:function",
+  "text": "Return the value of x multiplied by 2.",
+  "reviewed": false
+ },
+ "a8eea9ff6369ff94": {
+  "id": "llmlang/examples/functional_test.llm#is_old:function",
+  "text": "Return true if age is greater than 35; otherwise, return false.",
+  "reviewed": false
+ },
+ "c33859b2cbd4b754": {
+  "id": "llmlang/examples/functional_test.llm#main:program",
+  "text": "The program defines and uses functions to manipulate data and perform operations. It creates a table of users with IDs and ages, applies a function to double each age, filters users based on age, performs arithmetic operations with money literals, retrieves the current time, and prints formatted output. The exact text it prints includes messages about mapped ages, filtered counts, money calculations, and date comparisons.",
+  "reviewed": false
+ },
+ "415df28eca16ada9": {
+  "id": "llmlang/examples/greet.llm#main:program",
+  "text": "reads input from standard input, prompts the user to enter their name, reads the name, greets the user by printing \"Hello, [name]`n\", and then exits. uses no constants or literals other than the prompt text.",
+  "reviewed": false
+ },
+ "af5db54cc55db9d8": {
+  "id": "llmlang/examples/hello.llm#main:program",
+  "text": "Adds 40 to 2 and prints the result. Uses no external data or constants. Outputs \"42\".",
+  "reviewed": false
+ },
+ "e639561d550b0922": {
+  "id": "llmlang/examples/json_test.llm#main:program",
+  "text": "prints a serialized json representation of two users; reads the json back into a user table; unpacks and prints the id and age fields of each user. uses constants for the number of users (2) and the structure of the user table. outputs: \"Serialized: {\"users\":[{\"id\":101,\"age\":30},{\"id\":102,\"age\":40}]}\\nUnpacked ID 0: 101\\nUnpacked ID 1: 102\\nUnpacked Age 0: 30\\nUnpacked Age 1: 40\"",
+  "reviewed": false
+ },
+ "e4c81bcf800c561f": {
+  "id": "llmlang/examples/panic_test.llm#main:program",
+  "text": "Prints \"Testing panic...\\n\" to standard output. Panics with the message \"Critical Failure\". Uses no external data. Performs one step: printing the specified text and then panicking. No constants or literals other than the string for printing and the error message for the panic. The exact text it prints is \"Testing panic...\\n\".",
+  "reviewed": false
+ },
+ "35a0027adfab17cf": {
+  "id": "llmlang/examples/polymorphism.llm#get_x:function",
+  "text": "Return the x-coordinate of a point object. The function takes one parameter: `obj`, which is an instance of the `Point` type. This type has two fields: `x` and `y`. The function retrieves the value of the `x` field from the provided `obj` and returns it as an integer.",
+  "reviewed": false
+ },
+ "23497588c40741d6": {
+  "id": "llmlang/examples/test_trap.llm#main:program",
+  "text": "writes to standard output \"Try\\n\", panics with \"Error\", then writes \"Catch\\n\" before returning 0.",
+  "reviewed": false
+ },
+ "b879676f3a48eea2": {
+  "id": "llmlang/lib/otel.llm#emit_span:function",
+  "text": "Return a new row in the `OtelLog` table with the provided trace_id, span_id, parent_id, name, start_time, and end_time values. Handle any errors that occur during the operation. Insert the payload into the log.",
+  "reviewed": false
+ },
+ "cfd592a8be9c61bf": {
+  "id": "llmlang/tests/integration/driver_plugin/driver_plugin_app.llm#main:program",
+  "text": "This program tests various database operations by connecting to a mock database, executing queries, inserting data, handling errors, and returning results in JSON format. It uses environment variables to determine the mode of operation: positive testing, autoload, or probing. In positive mode, it inserts data into a table, retrieves it, and checks for correct values. In autoload mode, it performs similar operations without loading drivers. In probe mode, it tests loading and connecting functionalities with different parameters and paths. The program handles errors such as duplicate keys and prints the outcome of each test to standard output in JSON format.",
+  "reviewed": false
+ },
+ "388e867a3b19346b": {
+  "id": "llmlang/tests/integration/driver_plugin/driver_plugin_app.llm#run_negative_probe:function",
+  "text": "Return an integer based on the value of the environment variable \"PROBE_KIND\". If \"load\", call `load_driver` with the path from \"PROBE_PATH\". If \"double_load\", attempt to load the driver twice, first failing and then succeeding. If \"connect\", establish a connection using `connect` with parameters from \"PROBE_DRV\" and \"mem://x\". Return 0 for any other value of \"PROBE_KIND\".",
+  "reviewed": false
+ },
+ "9138760a37bdc879": {
+  "id": "llmlang/tests/integration/driver_plugin/driver_plugin_app.llm#run_positive:function",
+  "text": "Return a status indicating whether positive tests passed. Compute database connections using mock and memory drivers. Handle errors during connection attempts and insert operations. Insert rows into a table, filter for null values, retrieve data, and validate results. Return \"POSITIVE_OK\" if all tests pass, otherwise return an error code and message.",
+  "reviewed": false
+ },
+ "6772dd6219e41d66": {
+  "id": "llmlang/tests/integration/driver_plugin/manifest_auto_app.llm#main:program",
+  "text": "connects to a mock database using specified parameters executes a query to retrieve data based on a key filter outputs the count of rows returned by the query",
+  "reviewed": false
+ },
+ "5d9a0c97af5dab64": {
+  "id": "llmlang/tests/integration/duckdb/spend_analytics.llm#db_open:function",
+  "text": "Return a database connection handle by connecting to a DuckDB database using an environment variable for the URL.",
+  "reviewed": false
+ },
+ "6737d9642c0fe0ee": {
+  "id": "llmlang/tests/integration/duckdb/spend_analytics.llm#deny:function",
+  "text": "Handle an HTTP request by reading its status code and message from standard input, then send a plain text response with those values as the body and \"Content-Type: text/plain\" as the header.",
+  "reviewed": false
+ },
+ "979a9dfc395971c1": {
+  "id": "llmlang/tests/integration/duckdb/spend_analytics.llm#h_all:function",
+  "text": "Handle HTTP requests to retrieve all payment lines from a database and return them as JSON. The function opens a database connection, queries the \"payments\" table for rows ordered by id, checks if any rows are returned, and sends an HTTP response with status code 200 and the payment lines in JSON format. If no rows are found, it denies the request.",
+  "reviewed": false
+ },
+ "98336105f90f1184": {
+  "id": "llmlang/tests/integration/duckdb/spend_analytics.llm#h_batch:function",
+  "text": "Handle an HTTP request to record a batch payment. Read parameters from the request header, insert payment records into the database, and commit the transaction. If any step fails, deny the request and return an error status. On success, return a 201 status code indicating that the batch has been recorded.",
+  "reviewed": false
+ },
+ "ff2b327100733f6c": {
+  "id": "llmlang/tests/integration/duckdb/spend_analytics.llm#h_fallback:function",
+  "text": "Handle HTTP requests for routes that do not exist by returning a 404 status code with the message \"no such route\".",
+  "reviewed": false
+ },
+ "1b46b0452061aadf": {
+  "id": "llmlang/tests/integration/duckdb/spend_analytics.llm#h_get_receipt:function",
+  "text": "Handle an HTTP GET request to retrieve a receipt image by ID. Accepts parameters `req` (HTTP request handle) and `id` (string). Connects to a database, queries for a receipt image based on the provided ID, and returns the image if found or an error message if not found. Returns status code 404 if no receipt is found.",
+  "reviewed": false
+ },
+ "20eaea6b104eeb17": {
+  "id": "llmlang/tests/integration/duckdb/spend_analytics.llm#h_health:function",
+  "text": "Handle HTTP requests to check server health. Respond with a 200 status code and \"ok\" as the body for all incoming requests. No parameters are required. The function does not interact with any SQL tables or perform any computations. It simply confirms that the server is up and running by returning a success message.",
+  "reviewed": false
+ },
+ "9d0fd47a9c0d0c74": {
+  "id": "llmlang/tests/integration/duckdb/spend_analytics.llm#h_import:function",
+  "text": "Handle an HTTP request to import payment data into a database. Read the path from the request header \"X-Path\". Execute an SQL query to insert payment records from a CSV file located at the specified path into the \"payments\" table. If the number of affected rows is less than 0, deny the request and return a status code of 201 with a message indicating the import was successful.",
+  "reviewed": false
+ },
+ "a2195e8328e85bae": {
+  "id": "llmlang/tests/integration/duckdb/spend_analytics.llm#h_monthly:function",
+  "text": "Handle HTTP requests to retrieve monthly payment data. Compute the number of payments and total amount for each month from a database query. Return the results as JSON if available, otherwise deny access. Handle edge cases where no data is found by returning an empty response.",
+  "reviewed": false
+ },
+ "bd85ea2f5bfddfa5": {
+  "id": "llmlang/tests/integration/duckdb/spend_analytics.llm#h_payment:function",
+  "text": "Handle an HTTP request to record a payment. Extract parameters from the request headers, insert them into a database table named `payments`, and return a status message indicating success or failure. Edge cases include invalid input or database errors.",
+  "reviewed": false
+ },
+ "d6faa2dd17fce0b9": {
+  "id": "llmlang/tests/integration/duckdb/spend_analytics.llm#h_put_receipt:function",
+  "text": "Handle an HTTP request to store a receipt. Read the image from the request body. If the image is empty, return a 400 status code indicating an unreadable body. Otherwise, insert the receipt into the database and return a 201 status code confirming the receipt was stored.",
+  "reviewed": false
+ },
+ "1f39f9abacb7c973": {
+  "id": "llmlang/tests/integration/duckdb/spend_analytics.llm#h_setup:function",
+  "text": "Handle HTTP requests to set up database tables for payments and receipts. Return a status code of 201 if successful, indicating that the schema is ready. If any table creation fails, deny the request.",
+  "reviewed": false
+ },
+ "163b09a84cecf2ab": {
+  "id": "llmlang/tests/integration/duckdb/spend_analytics.llm#h_since:function",
+  "text": "Handle an HTTP request to retrieve payment data for a specific vendor since a given date. Compute the count of paid transactions and the total amount paid by the vendor within the specified time frame. Return the results as JSON if successful, or deny access if no data is found. Edge cases include invalid vendor names or dates outside the database's record range.",
+  "reviewed": false
+ },
+ "93cedab6e49728ed": {
+  "id": "llmlang/tests/integration/duckdb/spend_analytics.llm#h_top:function",
+  "text": "Handle HTTP requests to retrieve top vendors based on payment counts and amounts. Compute the limit from the request parameter. Connect to a database and execute a query to fetch vendor data, including count of payments, total amount, and last paid date. Return an error if the connection fails or no rows are found. Format the results as JSON and send them in the HTTP response.",
+  "reviewed": false
+ },
+ "137c276541fc63c9": {
+  "id": "llmlang/tests/integration/duckdb/spend_analytics.llm#h_vendor:function",
+  "text": "Handle HTTP requests to retrieve payment data for a specific vendor. Compute the count of payments, total amount, and last paid date for the given vendor from a database. Return 404 if no payments are found for the vendor. Otherwise, return the computed data in JSON format.",
+  "reviewed": false
+ },
+ "b1d6265bd2b0b82b": {
+  "id": "llmlang/tests/integration/duckdb/spend_analytics.llm#h_work:function",
+  "text": "Handle an HTTP request by connecting to a database, processing data from a table, and returning a response based on the result of the query. The function takes an HTTP request handle and a string representing rows in a table. It opens a database connection, reads the first row's checksum, executes a SQL query to sum values modulo 7 from a range, and returns a status code of 200 with the checksum if the query result is zero; otherwise, it denies the request.",
+  "reviewed": false
+ },
+ "616c5da126efa7c3": {
+  "id": "llmlang/tests/integration/duckdb/spend_analytics.llm#month_lines:function",
+  "text": "Return a string containing lines formatted from a table of monthly payments. Each line includes the month, number of payments, and total amount, separated by vertical bars. Handle cases where the index is less than the limit to avoid out-of-bounds errors. Insert newline characters between each line for readability.",
+  "reviewed": false
+ },
+ "af2db784f3b819f3": {
+  "id": "llmlang/tests/integration/duckdb/spend_analytics.llm#payment_lines:function",
+  "text": "Return a string containing payment lines formatted as CSV. Each line includes the payment ID, payee, amount, paid-on date, and memo. The function iterates over rows in a PaymentRow table from index i up to but not including n, appending each row's details to an accumulator string. If the memo is null, it appends \"<null>\". The function handles edge cases where the index exceeds the number of rows, ensuring no out-of-bounds access.",
+  "reviewed": false
+ },
+ "17785b5ef36c0836": {
+  "id": "llmlang/tests/integration/duckdb/spend_analytics.llm#run_ddl:function",
+  "text": "Execute SQL DDL statements using a database handle. The function takes three parameters: `db` (a database handle) and `sql` (a string containing SQL DDL commands). It runs the provided SQL commands on the specified database connection. If successful, it returns an integer value indicating success; otherwise, it handles any errors that occur during the execution of the SQL statements.",
+  "reviewed": false
+ },
+ "b422ca098179c569": {
+  "id": "llmlang/tests/integration/duckdb/spend_analytics.llm#spend_lines:function",
+  "text": "Return a string containing formatted lines of vendor spend data. Each line includes the supplier name, payment amount, total spend, and last paid date, separated by vertical bars. The function processes rows from an input table `rows` starting at index `i` up to but not including `n`. If `i` is less than `n`, it appends a formatted line to the accumulator `acc` and recursively calls itself with the next index. If `i` is not less than `n`, it returns the accumulated string.",
+  "reviewed": false
+ },
+ "03170c6066745a56": {
+  "id": "llmlang/tests/integration/e2e/payables.llm#h_approve:function",
+  "text": "Handle an HTTP request to approve a submission by updating its status in the database, deducting the amount from the vendor's budget, and logging the action. The function reads the approver's email from the request context, connects to a PostgreSQL database using the environment variable `PG_URL`, begins a transaction, updates the `submissions` table to mark the submission as approved by the given approver, deducts the submission amount from the vendor's budget in the `budgets` table, logs the approval action in the `submission_audit` table, and commits the transaction if all operations succeed. If any operation fails, it denies the request with a corresponding status code and error message. Edge cases include an invoice not found or already approved, a vendor having no budget, and database errors during the update or insert operations.",
+  "reviewed": false
+ },
+ "7fb904695b9d4d14": {
+  "id": "llmlang/tests/integration/e2e/payables.llm#h_link:function",
+  "text": "Handle an HTTP request to retrieve a PDF link for a given invoice number. The function reads the invoice number from the request, checks if it exists in the database, and returns a signed URL if found. If the invoice does not exist, return a 404 status code. If any errors occur during processing, deny access and return an appropriate error message.",
+  "reviewed": false
+ },
+ "02e40772dea5127b": {
+  "id": "llmlang/tests/integration/e2e/payables.llm#h_pdf:function",
+  "text": "Handle an HTTP request to retrieve a PDF file by invoice number. The function reads the invoice number from the request, checks if it exists in the database, and returns the corresponding PDF file if found. If the invoice number is invalid or not found, it returns a 404 error. If there's an issue accessing the storage, it also returns a 404 error.",
+  "reviewed": false
+ },
+ "c03deb72e72a07f8": {
+  "id": "llmlang/tests/integration/e2e/payables.llm#h_submit:function",
+  "text": "Handle an HTTP request to submit a filing. Extract email from context, parse form data for PDF and invoice details. Validate vendor ID and amount. Insert submission into database. Store PDF file in external storage. Return success status with key if all steps succeed; otherwise, return error status. Handle edge cases such as missing parts, invalid data, or database/file operations failing.",
+  "reviewed": false
+ },
+ "99288de3281fa3c2": {
+  "id": "llmlang/tests/integration/e2e/payables.llm#iap:function",
+  "text": "Handle HTTP requests to verify an IAP JWT assertion. Extract the email claim from the verified token and set it as a context string for the request if valid. Return 0 if the verification fails or no email is found.",
+  "reviewed": false
+ },
+ "17c94834fb1b7961": {
+  "id": "llmlang/tests/integration/e2e/payables.llm#pdf_key_of:function",
+  "text": "Compute the PDF key for a given submission number by connecting to a PostgreSQL database using an environment variable `PG_URL`. Handle the query to retrieve the PDF key from the `submissions` table where the `number` column matches the provided submission number. Return the PDF key if found, or handle any errors that occur during the connection or query process.",
+  "reviewed": false
+ },
+ "e28fec5923e63aa2": {
+  "id": "llmlang/tests/integration/guards/expense_api.llm#ctx_helper_len:function",
+  "text": "Return the length of the string stored in the variable `uid`.",
+  "reviewed": false
+ },
+ "b4e73710a2af307f": {
+  "id": "llmlang/tests/integration/guards/expense_api.llm#custom_deny:function",
+  "text": "Handle HTTP requests by checking if the status code is less than 400. If so, return a 403 Forbidden response. Otherwise, construct a JSON body detailing the error and send it as an HTTP response. The function reads the request context to include the peer IP in the response.",
+  "reviewed": false
+ },
+ "24f2caf880496566": {
+  "id": "llmlang/tests/integration/guards/expense_api.llm#global_deny:function",
+  "text": "Handle HTTP requests by checking if the status code is 401. If so, return a JSON response indicating an API key problem and deny access.",
+  "reviewed": false
+ },
+ "7325a03580d2ce6f": {
+  "id": "llmlang/tests/integration/guards/expense_api.llm#h_conn:function",
+  "text": "Handle HTTP requests by setting a spoofed peer IP address in the request context, retrieving various connection details from the request, concatenating these details into a string, and then sending this string as the response body with a status code of 200. The function reads parameters `req` (an HTTP request handle) and sets an environment variable \"conn.peer_ip\" to \"9.9.9.9\". It also retrieves and formats connection details such as peer IP, peer port, local port, protocol, scheme, TLS status, and a spoofed value. These details are concatenated into a string and sent back in the response body.",
+  "reviewed": false
+ },
+ "c8647ca28d80d670": {
+  "id": "llmlang/tests/integration/guards/expense_api.llm#h_fallback:function",
+  "text": "Handle HTTP requests by sending a 404 status code and \"not found\" as the response body when no other handler matches the request path.",
+  "reviewed": false
+ },
+ "224386e3790b8424": {
+  "id": "llmlang/tests/integration/guards/expense_api.llm#role:function",
+  "text": "Handle an HTTP request to check if a user has a required role. The function reads the \"x-roles\" header from the request, splits it by commas, and checks if the requested role is present in the list of roles. If the role is not found, return a 403 status code with a message indicating that the required role is missing. Otherwise, return 1 to indicate success.",
+  "reviewed": false
+ },
+ "6b016fd651091ee9": {
+  "id": "llmlang/tests/integration/guards/expense_api.llm#tenant:function",
+  "text": "Handle an HTTP request to set the tenant context based on a header value. The function reads the \"x-tenant\" header from the incoming request (`req`). If the header is missing, it returns 0. If the header value matches any of the values in the comma-separated list stored in the environment variable \"TENANTS\", it sets the \"tenant\" context for the request to that value and returns 0. If no match is found, it also returns 0 without setting the tenant context.",
+  "reviewed": false
+ },
+ "fa2dd10b46e7fb12": {
+  "id": "llmlang/tests/integration/http/orders_api.llm#h_create_order:function",
+  "text": "Handle an HTTP request to create an order. Read the request body and error code from the handle. If the raw data is empty, return a 400 status code with a message indicating that the request body was rejected. Otherwise, calculate the size of the received data and construct a JSON response indicating the number of bytes received. Return a 201 status code with a location header and the constructed JSON message.",
+  "reviewed": false
+ },
+ "1d227d6a32d58cb5": {
+  "id": "llmlang/tests/integration/http/orders_api.llm#h_get_order:function",
+  "text": "Handle an HTTP GET request to retrieve order status. The function reads an order ID from the request parameters, constructs a JSON response indicating that the order is shipped, and sends this response back to the client. It expects a request object and an order ID as input. If the order ID is not provided or is invalid, it should handle these cases appropriately, possibly returning an error status code.",
+  "reviewed": false
+ },
+ "5890dd28d12cb208": {
+  "id": "llmlang/tests/integration/http/orders_api.llm#h_health:function",
+  "text": "Handle HTTP requests to check the health status of a service. Respond with a JSON object containing a \"status\" field set to \"ok\". Accepts an HTTP request as input and returns a 200 OK response. No edge cases are handled within this function.",
+  "reviewed": false
+ },
+ "be945fa6f377525e": {
+  "id": "llmlang/tests/integration/http/orders_api.llm#h_inject:function",
+  "text": "Handle an HTTP request by sending a response. If the request is successful, return a 200 status code with headers \"X-Note: a\" and \"Set-Cookie: session=evil\". If the request has already been sent, reject it with a 400 status code and a message indicating that the header is unsafe.",
+  "reviewed": false
+ },
+ "ed26c963c224fd05": {
+  "id": "llmlang/tests/integration/http/orders_api.llm#h_panic:function",
+  "text": "Return an HTTP response indicating a panic due to malformed data returned by the inventory service. The function takes two parameters: `req` (an HTTP request handle) and does not return any value. It panics with the message \"inventory service returned malformed data\". This edge case occurs when the inventory service's response is not in the expected format, triggering a panic condition.",
+  "reviewed": false
+ },
+ "839d254273ea136f": {
+  "id": "llmlang/tests/integration/http/orders_api.llm#h_silent:function",
+  "text": "Return 0 when called with a request handle.",
+  "reviewed": false
+ },
+ "8fb23d3bbf64164b": {
+  "id": "llmlang/tests/integration/http/orders_api.llm#h_slow:function",
+  "text": "Handle an HTTP request by fetching stock data from a specified URL and returning it as JSON. The function reads the `UPSTREAM_URL` environment variable to determine the target URL for the GET request. It then makes the HTTP request, retrieves the response, and sends it back to the client with a status code of 200 and a content type of \"application/json\". If there are any errors during the process, they should be handled appropriately.",
+  "reviewed": false
+ },
+ "85a6a44475203cf8": {
+  "id": "llmlang/tests/integration/http/orders_api.llm#h_upload:function",
+  "text": "Handle an HTTP request to upload data. Read the raw body and error code from the request. If the raw body is empty, reject the upload with a status code of 200 and an empty message. Otherwise, return the length of the raw body as the response.",
+  "reviewed": false
+ },
+ "223c07f9686405d2": {
+  "id": "llmlang/tests/integration/http/orders_api.llm#main:program",
+  "text": "sets up an http server on port 8 from an environment variable defines handlers for various routes including health check, slow response, order creation, order retrieval, file upload, panic, silent response, header injection, and fallback reads request bodies and headers, validates data, and responds accordingly with appropriate status codes and messages prints \"orders-api stopped\\n\" when the server is gracefully shut down",
+  "reviewed": false
+ },
+ "0d5d80a0a23efdaf": {
+  "id": "llmlang/tests/integration/jose/approvals_api.llm#h_assertion:function",
+  "text": "Return a JSON Web Token (JWT) for authentication if the token is valid; otherwise, deny access. The function reads an RSA private key from an environment variable, signs a JWT payload using RS256, and returns the token as a response. If the signing process fails, it denies access with a status code of 403.",
+  "reviewed": false
+ },
+ "f48e4c9772038af9": {
+  "id": "llmlang/tests/integration/jose/approvals_api.llm#h_me:function",
+  "text": "Handle an HTTP request to verify a Google IAP JWT assertion. Extract the token from the \"x-goog-iap-jwt-assertion\" header, verify it using the provided audience, and if valid, return a JSON response containing the approver's email. If the token is invalid or missing, deny access with a 403 status code.",
+  "reviewed": false
+ },
+ "2634d677b66cb1ca": {
+  "id": "llmlang/tests/integration/jose/approvals_api.llm#h_partner_orders:function",
+  "text": "Handle HTTP requests for partner orders. Extracts an authorization token from the request header, verifies it using a specified issuer, and checks if the claim is valid. If the verification fails or the claim does not contain a subject, return a 403 Forbidden response. Otherwise, construct a JSON response with the partner's ID and an empty list of orders, then send it back to the client with a 200 OK status.",
+  "reviewed": false
+ },
+ "3885577a966c6b98": {
+  "id": "llmlang/tests/integration/jose/approvals_api.llm#main:program",
+  "text": "writes an http server that handles requests for user information, partner orders, and assertions. reads environment variables for configuration, verifies jwt tokens using specified issuers, signs jwt tokens with a service account key, and responds with json data or errors based on the request path. uses port 3 if not specified in the environment.",
+  "reviewed": false
+ },
+ "c131fafc6367e983": {
+  "id": "llmlang/tests/integration/multipart/vendor_onboarding.llm#h_double_take:function",
+  "text": "Handle an HTTP request by parsing a form, checking if it contains exactly two elements, and then returning a response that includes these elements in a formatted string. If the form does not contain exactly two elements, deny the request. The function uses environment variables and standard output for handling errors and logging.",
+  "reviewed": false
+ },
+ "b46931ccaa317cca": {
+  "id": "llmlang/tests/integration/multipart/vendor_onboarding.llm#h_raw:function",
+  "text": "Handle HTTP requests by reading the body content. If the body is empty, deny the request and return a 200 status code with an empty message and the size of the body as text. Otherwise, allow the request to proceed.",
+  "reviewed": false
+ },
+ "534c094fbb156db6": {
+  "id": "llmlang/tests/integration/pg/ap_ledger.llm#db_open:function",
+  "text": "Return a database connection handle using the PostgreSQL driver and the URL provided in the environment variable \"PG_URL\". Handle any errors that occur during the connection attempt. If successful, return the connection handle; otherwise, panic with an error message.",
+  "reviewed": false
+ },
+ "9d176668a41c9467": {
+  "id": "llmlang/tests/integration/pg/ap_ledger.llm#h_approve:function",
+  "text": "Handle an HTTP request to approve an invoice. Read approver information from the request header. Update the invoices table to mark the invoice as approved. If the invoice is not found or already approved, return a 409 status code and message. Adjust the remaining budget for the vendor associated with the invoice. If the vendor has no budget, return a 409 status code and message. Log the approval action in the audit table. Commit the transaction if all updates are successful. Return a 200 status code and confirmation message upon success.",
+  "reviewed": false
+ },
+ "329e0ee8c4534aa5": {
+  "id": "llmlang/tests/integration/pg/ap_ledger.llm#h_get_invoice:function",
+  "text": "Handle an HTTP GET request to retrieve an invoice by its number. The function takes a request handle and a string representing the invoice number. It opens a database connection, queries the invoices table for the specified invoice number, and returns the invoice details in a formatted line if found. If no such invoice exists or the note is null, it returns a 404 status code with an appropriate message.",
+  "reviewed": false
+ },
+ "469c1af86f8fc56e": {
+  "id": "llmlang/tests/integration/pg/ap_ledger.llm#h_get_scan:function",
+  "text": "Handle an HTTP GET request to retrieve a scan from the database based on a file number. The function takes an HTTP request handle and a string representing the file number as parameters. It opens a database connection, constructs a SQL query to fetch the scan associated with the given file number, and returns the scan if found. If no scan is found or the file number is invalid, it sends an appropriate HTTP response with a status code of 404 and an error message.",
+  "reviewed": false
+ },
+ "345485118d4c2d90": {
+  "id": "llmlang/tests/integration/pg/ap_ledger.llm#h_invoice:function",
+  "text": "Handle an HTTP request to record an invoice. Read the note, cents, and vendor from headers. Insert the invoice into the database. Return a status code indicating success or failure. Handle edge cases where the request is denied or the database operation fails.",
+  "reviewed": false
+ },
+ "b8b6e38e227c953d": {
+  "id": "llmlang/tests/integration/pg/ap_ledger.llm#h_large:function",
+  "text": "Handle an HTTP request to determine if a vendor's transaction amount exceeds a specified minimum. Compute the integer value of the minimum amount from the request parameter. If there is an error in processing, return a denial status. Otherwise, proceed to check if the transaction amount for the given vendor exceeds the minimum threshold.",
+  "reviewed": false
+ },
+ "a5601d99823d6d91": {
+  "id": "llmlang/tests/integration/pg/ap_ledger.llm#h_ping:function",
+  "text": "Handle HTTP requests to the \"/ping\" path using the \"GET\" method. Respond with a status code of 200 and the body \"pong\". No parameters are required, and there are no edge cases to consider.",
+  "reviewed": false
+ },
+ "9a63efcecbda1782": {
+  "id": "llmlang/tests/integration/pg/ap_ledger.llm#h_put_scan:function",
+  "text": "Handle an HTTP request to update an invoice's scan data in a database. The function reads the request body, parses it into a PdfIn structure, updates the corresponding invoice in the \"invoices\" table, and returns a 204 No Content status if successful or a 404 Not Found status if no such invoice exists.",
+  "reviewed": false
+ },
+ "a1a129abb3ea2766": {
+  "id": "llmlang/tests/integration/pg/ap_ledger.llm#h_raw:function",
+  "text": "Handle an HTTP request by executing a SQL query from the header \"X-SQL\". Return the result of the query as the response body. If the query execution fails, return a 200 status code with the error message. Edge case: if the query returns no results, return a 200 status code with an empty string.",
+  "reviewed": false
+ },
+ "eb5b92b080795e45": {
+  "id": "llmlang/tests/integration/pg/ap_ledger.llm#h_remitted:function",
+  "text": "Handle an HTTP request to retrieve remittance data. Compute the number of remittances for a given vendor and reference. Insert the vendor ID and reference into a database key. Retrieve rows from the \"remittances\" table using the database connection. If no rows are found, deny the request with a 403 status code. Otherwise, reply with a 200 status code and JSON data containing the remittance information.",
+  "reviewed": false
+ },
+ "75a2bd12e9089061": {
+  "id": "llmlang/tests/integration/pg/ap_ledger.llm#h_slow:function",
+  "text": "Handle an HTTP request by opening a database connection, setting a delay based on the input parameter `ms`, querying the database to simulate a delay, and responding with \"slept\" if no rows are returned. If rows are returned, deny the request. The function uses constants for the SQL query and status codes.",
+  "reviewed": false
+ },
+ "84a82d9d65dd744e": {
+  "id": "llmlang/tests/integration/pg/ap_ledger.llm#h_stats:function",
+  "text": "Handle HTTP requests to retrieve database statistics. Compute the response using the `stats` function from an open database connection. Return a JSON response with status code 200 and content type \"application/json\". Edge cases include handling errors during database operations and ensuring proper closure of the database connection.",
+  "reviewed": false
+ },
+ "e5d35a5b088891f4": {
+  "id": "llmlang/tests/integration/pg/ap_ledger.llm#h_totals:function",
+  "text": "Handle HTTP requests to retrieve total invoice counts and amounts for a specified vendor. Accepts parameters `req` (HTTP request handle) and `vendor` (string). Connects to a database, queries the `invoices` table for records matching the given vendor ID, calculates totals, and returns them as a formatted string. If no rows are found, denies access. Responds with HTTP status code 200 on success or an error message if denied.",
+  "reviewed": false
+ },
+ "5e7cd40cbe569815": {
+  "id": "llmlang/tests/integration/pg/ap_ledger.llm#h_vendor:function",
+  "text": "Handle an HTTP request to create a vendor record in the database. The function takes parameters `req` (an HTTP request handle) and `id` (a string representing the vendor ID). It opens a database connection, constructs a new vendor row with the provided ID and name from the request header \"X-Name\", inserts this row into the \"vendors\" table, and returns an HTTP response indicating success or failure. If the insertion fails, it denies the request and sends a 201 status code with a message \"vendor created\".",
+  "reviewed": false
+ },
+ "741cba15063e5d3c": {
+  "id": "llmlang/tests/integration/pg/ap_ledger.llm#large_for:function",
+  "text": "Handle an HTTP request to retrieve invoices for a specific vendor with amounts greater than or equal to a minimum value. The function connects to a database, executes a query based on the provided vendor and minimum amount, and returns the results as JSON. If no rows are found, it returns an empty JSON object with a 200 status code. If an error occurs during the process, it denies the request and returns a 403 status code.",
+  "reviewed": false
+ },
+ "3878f0e72ec256f3": {
+  "id": "llmlang/tests/integration/store/invoice_archive.llm#find_in:function",
+  "text": "Return the index of a needle bytes within a handle's content, starting from a base index. Handle reads chunks from the handle until the needle is found or the end is reached. If the needle is not found, return -1. Edge cases include an empty needle returning 0 and a needle longer than the chunk size causing additional reads.",
+  "reviewed": false
+ },
+ "0cc577a40082acd7": {
+  "id": "llmlang/tests/integration/store/invoice_archive.llm#h_delete:function",
+  "text": "Handle an HTTP DELETE request to delete a resource identified by `id`. Open a connection to a store using the URL from the environment variable \"STORE_URL\". Attempt to delete the resource with the given `id` and check if the operation was successful. If the deletion fails, return a 403 Forbidden status. Otherwise, return a 204 No Content status without any body.",
+  "reviewed": false
+ },
+ "033525087a882cee": {
+  "id": "llmlang/tests/integration/store/invoice_archive.llm#h_find:function",
+  "text": "Handle an HTTP request to find a specific ID in a CSV file stored at an environment variable URL. The function reads the CSV file, decodes its contents, searches for the needle string within the decoded data, and returns the offset of the found position or a 404 error if not found. Edge cases include empty input or invalid needle values.",
+  "reviewed": false
+ },
+ "112a336b83ad4aef": {
+  "id": "llmlang/tests/integration/store/invoice_archive.llm#h_get:function",
+  "text": "Handle an HTTP GET request to retrieve a PDF file from a storage URL based on the provided ID. Open a store connection using the environment variable \"STORE_URL\". Retrieve data for the given ID from the store. If no data is found, deny the request and return a 403 status code. Otherwise, send the retrieved data as a PDF response with a 200 status code and appropriate content type.",
+  "reviewed": false
+ },
+ "6dc967102f54fa9f": {
+  "id": "llmlang/tests/integration/store/invoice_archive.llm#h_link:function",
+  "text": "Handle an HTTP request to generate a signed URL for accessing a stored resource. The function takes parameters `req` (an HTTP request handle) and `id` (a string representing the resource identifier). It reads the environment variable \"STORE_URL\" to get the base storage URL, then generates a signed URL using the provided `inv_key` for the specified resource with a GET method and an expiration time of 900 seconds. If the generated URL is valid (not empty), it sends an HTTP response with status code 200 containing the URL; otherwise, it denies access by sending a response with a status code indicating denial.",
+  "reviewed": false
+ },
+ "40c5e42311cce712": {
+  "id": "llmlang/tests/integration/store/invoice_archive.llm#h_list:function",
+  "text": "Return an HTTP list response based on the store URL, page token, and request headers. Handle edge cases where the page token is empty by denying access.",
+  "reviewed": false
+ },
+ "fdb0c3eb7207d421": {
+  "id": "llmlang/tests/integration/store/invoice_archive.llm#h_meta:function",
+  "text": "Handle HTTP requests to retrieve metadata for a given identifier. Open a store connection using an environment variable. Retrieve metadata from the store based on the provided identifier. If the metadata is found, return it as JSON; otherwise, deny access and send a 403 status code.",
+  "reviewed": false
+ },
+ "95a88c3499488d01": {
+  "id": "llmlang/tests/integration/store/invoice_archive.llm#h_pinned:function",
+  "text": "Handle an HTTP request to retrieve a range of data from a store. The function takes parameters for the request handle, identifier, offset, and length. It opens a connection to a store using an environment variable. It retrieves a range of data based on the provided identifier, offset, and length. If no data is retrieved, it denies the request. Otherwise, it sends a partial content response with the retrieved data.",
+  "reviewed": false
+ },
+ "1bf7f7e93c96f0dc": {
+  "id": "llmlang/tests/integration/store/invoice_archive.llm#h_put:function",
+  "text": "Handle an HTTP PUT request to store a file. The function reads the request body, checks if it contains a valid PDF file, and stores it using the provided ID. If successful, it returns a 201 status code with \"stored\" as the response body. If any step fails, it denies the request.",
+  "reviewed": false
+ },
+ "ad3d968b622fd682": {
+  "id": "llmlang/tests/integration/store/invoice_archive.llm#h_range:function",
+  "text": "Handle HTTP requests for range data by opening a store connection using an environment variable, retrieving a specified range of data from the store based on provided parameters, and sending the retrieved data as a response if successful. If no data is found, deny the request and send a 416 status code indicating that the range is not satisfiable.",
+  "reviewed": false
+ },
+ "edf5b7da149afb66": {
+  "id": "llmlang/tests/integration/store/invoice_archive.llm#h_raw_key:function",
+  "text": "Handle an HTTP request to store a raw key in a specified URL. The function reads the \"STORE_URL\" environment variable to determine the storage location. It then attempts to put bytes into this storage using the provided key from the request header \"X-Key\". If the operation is successful, it denies further processing of the request and sends an HTTP response with status code 201 and a message indicating that the data has been stored. If the operation fails, it denies further processing and sends an HTTP response with a default message.",
+  "reviewed": false
+ },
+ "3e7b19a9b959f77a": {
+  "id": "llmlang/tests/integration/store/invoice_archive.llm#h_tail:function",
+  "text": "Handle an HTTP request to retrieve a tail of data from a store. The function takes parameters for the request handle, user ID, and number of items to retrieve. It opens a connection to a store using an environment variable. It retrieves the tail of data based on the user ID and number provided. If no data is found, it denies access. Otherwise, it sends the retrieved data as a response with a 206 status code indicating partial content.",
+  "reviewed": false
+ },
+ "7e5c4f65850910eb": {
+  "id": "llmlang/tests/integration/store/invoice_archive.llm#h_total:function",
+  "text": "Handle HTTP requests to calculate the total of a value from a CSV file stored in an environment variable \"STORE_URL\". The function reads the CSV file specified by the request parameter \"id\", checks if the total is non-negative, and returns it as plain text. If the total is negative or the file does not exist, it denies the request with a 403 status code.",
+  "reviewed": false
+ },
+ "43e62540c14233d6": {
+  "id": "llmlang/tests/integration/store/invoice_archive.llm#h_upload:function",
+  "text": "Handle an HTTP request to upload a PDF file. The function reads the request, extracts the PDF file from the form data, stores it in a specified location using the provided ID and key, and returns a 201 status code if successful. If any step fails, it denies the request and returns an appropriate error message.",
+  "reviewed": false
+ },
+ "4f6980e76ec378b5": {
+  "id": "llmlang/tests/integration/store/invoice_archive.llm#h_xref:function",
+  "text": "Handle an HTTP request to retrieve a cross-reference (xref) entry from a store. The function reads from a file specified by an environment variable `STORE_URL` and an ID parameter. It checks for the presence of \"startxref\" in the last 1024 bytes of the file. If found, it extracts the xref offset and generation number, then returns this information as a plain text response. If \"startxref\" is not found or any other error occurs, it denies access with an appropriate status code and message.",
+  "reviewed": false
+ },
+ "cb0f0ea78429ff52": {
+  "id": "llmlang/tests/integration/store/invoice_archive.llm#inv_key:function",
+  "text": "Return a string representing the path to an invoice file. The function takes two parameters: `inv_key` (the invoice key) and `id` (the invoice identifier). It concatenates \"invoices/\" with the value of `id`, appending \".pdf\" to form the full path to the invoice file.",
+  "reviewed": false
+ },
+ "21b5eff105789792": {
+  "id": "llmlang/tests/integration/store/invoice_archive.llm#total_of:function",
+  "text": "Compute the total of integers read from a handle until encountering a zero. Initialize an accumulator to zero. For each chunk read from the handle, if it is not zero, recursively call `total_of` with the rest of the chunk and update the accumulator by adding the current chunk's value. If the chunk is zero, return the accumulated total. Handle edge cases where the handle might be empty or contain non-integer values.",
+  "reviewed": false
+ },
+ "f6fb7c3bd89d5584": {
+  "id": "llmlang/tests/lang/advanced.llm#main:program",
+  "text": "writes a program that initializes variables `x`, `_`, `my_tz`, `f1`, `f2`, and `many`. it checks if `x` equals 10, if `my_tz` has more than zero rows, if `f1` is less than `f2`, and if the number of rows in `many` equals 1000. it prints \"Mut\", \"TZ\", and \"Float\" based on these conditions. opens a file at path \"/path\" with mode \"name:arg\". reads an HTTP request header named \"Name\" and sends an HTTP response with status, headers, and body.",
+  "reviewed": false
+ },
+ "98198f51f9dbc8dc": {
+  "id": "llmlang/tests/lang/ap_import_test.llm#main:program",
+  "text": "Creates an invoice object with two entries, sets the number and cents for each entry, constructs a memo message based on the first entry's number, calculates the total bill amount, checks if the memo length is appropriate, counts the number of lines in the memo, calculates a fee based on the total bill, and prints a JSON string representing the invoice details.",
+  "reviewed": false
+ },
+ "9b7ddfae4497e10c": {
+  "id": "llmlang/tests/lang/crypto_test.llm#main:program",
+  "text": "This program performs several cryptographic operations using ECDSA for signing and verifying messages, and AES-GCM for encrypting and decrypting data. It starts by defining two keys: an EC private key and an EC public key. It then signs the message \"hello world\" with the private key, verifies it with the public key, and checks if the verification is successful. If the verification fails, it panics with the message \"ECDSA Verification failed\". Next, it tries to verify a message that does not match the original one (\"wrong message\") and checks if the verification correctly identifies it as invalid. If the verification passes unexpectedly, it panics with the message \"ECDSA Verification bad message check failed\". After that, it encrypts the string \"secret data\" using AES-GCM with a predefined key, then decrypts it and verifies if the decrypted text matches the original message exactly. If the decryption fails or does not match the expected result, it panics with the message \"AES-GCM Decryption failed\".",
+  "reviewed": false
+ },
+ "603969e6bfef9cd1": {
+  "id": "llmlang/tests/lang/db_helpers_test.llm#atomic_batch:function",
+  "text": "Return an integer status code indicating success or failure of a database transaction. The function `atomic_batch` takes a database handle as a parameter. It begins by setting up a table named `Ddl` with one row and initializes it with specific values for a purchase order line item. It then attempts to insert this data into the `po_lines` table within a transaction. If the insertion fails, it rolls back the transaction and returns a status code of 61. If the insertion is successful but no rows are returned from querying the `Ordered` column in the `ByPo` table for the given purchase order, it returns a status code of 0. Otherwise, it returns a status code of 62.",
+  "reviewed": false
+ },
+ "53f4b492348a29aa": {
+  "id": "llmlang/tests/lang/db_helpers_test.llm#duplicate_mid_batch:function",
+  "text": "Inserts three rows into a table named \"po_lines\" with specific values for each row. Handles edge cases where the number of inserted rows is less than zero, and checks if there are any rows in the \"Ordered\" column that match the inserted PO numbers. Returns status codes 409, 53, or 52 based on these conditions.",
+  "reviewed": false
+ },
+ "decce8cc0e00fc22": {
+  "id": "llmlang/tests/lang/db_helpers_test.llm#order_lines:function",
+  "text": "Return a table of order lines with specified details. The function initializes a new table `l` of type `PoLine` with three rows. Each row represents an order line with a purchase order number, line number, SKU, quantity, and unit price in cents. The constants \"PO-24017\", \"WID-100\", \"GAD-900\", \"BRK-7\" are used for the purchase order numbers and SKUs. The quantities and unit prices are specified as integers representing counts and monetary values in cents, respectively.",
+  "reviewed": false
+ },
+ "da9bf4ff8e48b1af": {
+  "id": "llmlang/tests/lang/db_helpers_test.llm#schema:function",
+  "text": "Create a table named `po_lines` in the database using the provided handle. The table includes columns for purchase order (`po`), line number (`line_no`), SKU (`sku`), quantity (`qty`), and unit price in cents (`unit_cents`). Ensure that the quantity is greater than zero. Initialize an unused integer column with a value of 0.",
+  "reviewed": false
+ },
+ "67f54f98c06f6407": {
+  "id": "llmlang/tests/lang/db_v2_sqlite_test.llm#main:program",
+  "text": "connects to an in-memory SQLite database, creates a table named `prices`, inserts two rows into the table, updates one of the rows with binary data, and queries the updated row. it prints nothing. uses constants for SQL commands and error codes.",
+  "reviewed": false
+ },
+ "cf6a329f496f9223": {
+  "id": "llmlang/tests/lang/early_return_match_test.llm#all_return:function",
+  "text": "Return 10 if x is 1; return 20 if x is 2; otherwise, return 99.",
+  "reviewed": false
+ },
+ "2e9074862e048eab": {
+  "id": "llmlang/tests/lang/early_return_match_test.llm#ledger_ref:function",
+  "text": "Return the reference of a ledger based on its string identifier. The function takes a parameter `l` which is an instance of type `Ledger`. It retrieves the value of the column `ref` from the row at index 0 of the table `l`. If the table or the specified row does not exist, it may return an error or default to a predefined value.",
+  "reviewed": false
+ },
+ "07576852ba71a0fb": {
+  "id": "llmlang/tests/lang/early_return_match_test.llm#role_level:function",
+  "text": "Compute the role level based on the input role string. If the role is \"reader\", return 1; if it's \"admin\", return 9. For roles \"viewer\" and \"editor\", compute a specific value. Handle invalid roles by returning 0.",
+  "reviewed": false
+ },
+ "201df9a89f3a1c5b": {
+  "id": "llmlang/tests/lang/early_return_match_test.llm#to_f64_early:function",
+  "text": "Return 3.5 if the flag is 1; otherwise, return 2.5.",
+  "reviewed": false
+ },
+ "57897c6bb43fe4cc": {
+  "id": "llmlang/tests/lang/err_signaling_test.llm#main:program",
+  "text": "Opens a file that does not exist, expecting a 404 error and an error message. Parses invalid JSON, expecting a 400 error and an error message. Attempts to connect to a non-existent Redis database, expecting a 501 error. No text is printed; the program checks for specific error codes and messages upon file opening, JSON parsing, and database connection attempts.",
+  "reviewed": false
+ },
+ "f92ae07a053af623": {
+  "id": "llmlang/tests/lang/fault_tolerance.llm#main:program",
+  "text": "prints an intentional failure message if risky_failure function panics reads a line from standard input to check if it equals 42 prints a success message if the value is indeed 42 attempts to perform a nested operation and prints a deep failure message if it fails ensures that all steps are completed without errors, returning 0",
+  "reviewed": false
+ },
+ "ed41f93b8f6b67f7": {
+  "id": "llmlang/tests/lang/fault_tolerance.llm#risky_failure:function",
+  "text": "Return an intentional failure with a status code indicating an error.",
+  "reviewed": false
+ },
+ "42289c1dcb2e4106": {
+  "id": "llmlang/tests/lang/fetch_ssrf_test.llm#main:program",
+  "text": "writes two HTTP GET requests to specific URLs, checks the response codes and error messages for expected values, and prints an error message if any of the conditions are not met. uses constants like \"http://127.0.0.1:8080/\" and \"403\" in its operations.",
+  "reviewed": false
+ },
+ "59b369da60c72c75": {
+  "id": "llmlang/tests/lang/file_io_test.llm#double_str:function",
+  "text": "Return a string that is the input string repeated n times. Handle cases where n is less than or equal to zero by returning the original string.",
+  "reviewed": false
+ },
+ "d74312acfa6b70b5": {
+  "id": "llmlang/tests/lang/file_io_test.llm#main:program",
+  "text": "The program opens and writes to a file named `test_file.txt`, reads it back, and checks if the content matches expectations. It then doubles a string multiple times and writes the result to another file, reading it back to verify correctness. Finally, it attempts to read a long line from a file and compares its length and content against expected values. It uses a single data structure: a file path `test_file.txt`. The constants and literals include strings like \"Hello File I/O\", \"x\", and numeric values for string doubling (14). It prints the text \"File read mismatch 1\" if the first file content check fails, \"File read mismatch 2\" if the second file content check fails, and \"Long line read truncated\" or \"Long line read content mismatch\" if the long line read checks fail. If all operations succeed, it does not print anything (returns 0).",
+  "reviewed": false
+ },
+ "e2b7031c2af0fd24": {
+  "id": "llmlang/tests/lang/http_db_test.llm#h_db:function",
+  "text": "Handle an HTTP request to interact with a database. Connects to SQLite and Redis databases, inserts sample data into SQLite, queries both databases based on age criteria, constructs a response string containing Bob's name from SQLite, Redis connection status, and count of users over 30 from K8s, then sends the response back to the client.",
+  "reviewed": false
+ },
+ "e0cb115bc7f44cc8": {
+  "id": "llmlang/tests/lang/http_db_test.llm#h_fallback:function",
+  "text": "Return a 404 Not Found HTTP response when handling a request.",
+  "reviewed": false
+ },
+ "2e16dbfd80190b87": {
+  "id": "llmlang/tests/lang/http_db_test.llm#main:program",
+  "text": "opens a SQLite database connection to \"sqlite://test.db\", creates a table if it doesn't exist, deletes all existing data from the users table, inserts two new user records (Alice and Bob), queries for users older than 30, retrieves Bob's name, attempts to connect to a Redis server at \"redis://127.0.0.1:6379\", counts the number of users older than 30 from a Kubernetes SQLite connection, constructs a response string containing Bob's name, Redis connection status, and the count of users, sends an HTTP response with this body if the request method is GET to \"/test-db\". If the request method or path does not match, returns a \"404 Not Found\" response.",
+  "reviewed": false
+ },
+ "5d5b240bd06dfa6e": {
+  "id": "llmlang/tests/lang/http_dynamic_router_test.llm#find_query_param:function",
+  "text": "Return a query parameter value from a URL query string. Compute the key-value pairs by splitting the query string at each \"&\". Handle cases where the query string is empty or the key does not exist, returning an empty string in those scenarios. Insert the index to handle multiple occurrences of the same key, recursively searching for the next occurrence if the current one is not found.",
+  "reviewed": false
+ },
+ "a6712ed39c79b67f": {
+  "id": "llmlang/tests/lang/http_dynamic_router_test.llm#get_query:function",
+  "text": "Return a query parameter value from a raw path string. The function takes three parameters: `raw_path` (the URL path as a string), `key` (the name of the query parameter to retrieve), and an optional `index` (default is 0, used for handling multiple values with the same key). If no query parameters are present in the path, return an empty string. Otherwise, extract the query string after the '?' character, then find the value associated with the specified key at the given index. If the key is not found or the index is out of bounds, return an empty string.",
+  "reviewed": false
+ },
+ "cf065c1f742a0cb2": {
+  "id": "llmlang/tests/lang/http_dynamic_router_test.llm#h_comment:function",
+  "text": "Handle an HTTP POST request to comment on a post. Extract the post ID and comment ID from the request body. Concatenate \"Post: \" with the post ID, \", Comment: \" with the comment ID, and the concatenated string with the body of the request. Send the resulting string as the response.",
+  "reviewed": false
+ },
+ "a66c4fca65e780ca": {
+  "id": "llmlang/tests/lang/http_dynamic_router_test.llm#h_group:function",
+  "text": "Handle an HTTP request to display a group ID and search value. Read the raw path from the request, extract the \"search\" query parameter, decode it, concatenate the group ID and decoded search value into a body message, and send this message as the response. Edge cases include missing or invalid parameters, which should be handled appropriately.",
+  "reviewed": false
+ },
+ "8a97002cb87513c0": {
+  "id": "llmlang/tests/lang/http_dynamic_router_test.llm#h_home:function",
+  "text": "Handle HTTP requests for the home page. Read a request handle named `req`. Return \"Home Page\" as the response body.",
+  "reviewed": false
+ },
+ "c596594ee65027ac": {
+  "id": "llmlang/tests/lang/http_dynamic_router_test.llm#h_search:function",
+  "text": "Handle HTTP requests to perform a search operation. Extracts the query parameter \"q\" from the request path, decodes it, constructs a response body containing the search results for the decoded query, and sends this response back to the client. The function reads from the request's raw path, handles potential errors in decoding, and ensures that the response is properly formatted and sent.",
+  "reviewed": false
+ },
+ "489d82317275ed4d": {
+  "id": "llmlang/tests/lang/http_dynamic_router_test.llm#h_user:function",
+  "text": "Handle an HTTP request to display a user profile. The function reads a user ID from the request body, prepends \"User profile: \" to it, and sends the result as the response body. It expects an integer `id` parameter and a handle for reading the request body. The status code is 200 OK by default.",
+  "reviewed": false
+ },
+ "b0c9ca8c599d1bbc": {
+  "id": "llmlang/tests/lang/http_dynamic_router_test.llm#main:program",
+  "text": "writes an http server that listens on port 8083 handles GET requests for \"/user/:id\", \"/posts/:id/comments/:comment_id\", \"/search\", and \"/groups/:groupid\" reads query parameters from the request path decodes any encoded values in the query parameters constructs a response body based on the request path and query parameters prints \"User profile: [id]\" for \"/user/:id\" requests prints \"Post: [post_id], Comment: [comment_id]\" for \"/posts/:id/comments/:comment_id\" requests prints \"Search results for: [decoded]\" for \"/search\" requests prints \"Group: [groupid], Search: [decoded]\" for \"/groups/:groupid\" requests prints \"Home Page\" for \"/home\" requests prints \"404 Not Found\" for any other requests",
+  "reviewed": false
+ },
+ "5fbb7f547682df52": {
+  "id": "llmlang/tests/lang/http_headers_test.llm#h_headers:function",
+  "text": "Handle HTTP requests by reading specific headers (Authorization, x-custom-key, X-Missing), concatenating their values into a single string, and appending this string to the request body before sending the response. The function takes an integer `int` as a parameter, which is not used in the provided code snippet. It reads the \"Authorization\", \"x-custom-key\", and \"X-Missing\" headers from the incoming HTTP request, concatenates them with descriptive labels, and appends this concatenated string to the original request body. The function then sends an HTTP response using the modified request body.",
+  "reviewed": false
+ },
+ "515d9b4492cf23b3": {
+  "id": "llmlang/tests/lang/http_headers_test.llm#main:program",
+  "text": "writes an HTTP server that listens on port 8084 handles GET requests to \"/test-headers\" reads the \"Authorization\", \"x-custom-key\", and \"X-Missing\" headers from incoming requests concatenates these header values into a single string with labels sends this concatenated string as the response body for any other requests, sends a 404 Not Found response",
+  "reviewed": false
+ },
+ "32daa9fa75e73b1c": {
+  "id": "llmlang/tests/lang/http_live_test.llm#main:program",
+  "text": "",
+  "rejected": "serves an HTTP GET request to \"http://127.0.0.1:8080/json/get\", parses the JSON response, checks if it's successful and contains the expected URL, then serves an HTTP POST request to \"http://127.0.0.1:8080/json/post\" with a body containing \"data=llmlang live payload\". It parses the JSON response from the POST request, verifies if it's successful and contains the expected data, and prints no output on success.",
+  "reviewed": false
+ },
+ "427073fe7a799d0c": {
+  "id": "llmlang/tests/lang/http_native_test.llm#main:program",
+  "text": "Sends an HTTP GET request to \"http://127.0.0.1:8080/get\", checks if the response contains the text \"Hello.*\", sends an HTTP POST request to \"http://127.0.0.1:8080/post\" with a body of \"Hello World\", and verifies if the response matches \"Echo: Hello World\".",
+  "reviewed": false
+ },
+ "973a6c4a7084b0f3": {
+  "id": "llmlang/tests/lang/http_router_test.llm#h_fallback:function",
+  "text": "Handle HTTP requests by writing \"Fallback handler called\" to standard output and sending a 404 Not Found response.",
+  "reviewed": false
+ },
+ "31f250a122e495d1": {
+  "id": "llmlang/tests/lang/http_router_test.llm#h_first:function",
+  "text": "Handle an HTTP request by writing \"Handler first called\" to standard output and returning \"Response from first handler\". The function takes a request handle as input. It does not use any constants, string literals, SQL tables, columns, status codes, or edge cases.",
+  "reviewed": false
+ },
+ "a97912dff40d508a": {
+  "id": "llmlang/tests/lang/http_router_test.llm#h_second:function",
+  "text": "Handle HTTP requests by writing \"Handler second called\\n\" to standard output and returning a JSON object with the route name \"second\".",
+  "reviewed": false
+ },
+ "34288c0a39dff7f9": {
+  "id": "llmlang/tests/lang/http_router_test.llm#main:program",
+  "text": "Serves HTTP routes on port 8082. Handles GET requests to \"/first\" with \"Handler first called\\n\" followed by \"Response from first handler\". Handles POST requests to \"/second\" with \"Handler second called\\n\" and a JSON response \"{\\\"route\\\":\\\"second\\\"}\". For other routes, it prints \"Fallback handler called\\n\" and returns a 404 Not Found message.",
+  "reviewed": false
+ },
+ "6c71e1026b09b25a": {
+  "id": "llmlang/tests/lang/http_server_test.llm#main:program",
+  "text": "",
+  "rejected": "writes a complete llmlang program that starts an HTTP server on port 8081, logs each request path, and responds to two types of requests: plain text and JSON. it uses constants for the port number and initial status message. it reads request paths, constructs log messages, and sends responses.",
+  "reviewed": false
+ },
+ "3e4b969854d99a0a": {
+  "id": "llmlang/tests/lang/http_test.llm#main:program",
+  "text": "Opens standard output for HTTP responses. Reads environment variables. Uses current time and nanosecond clock. Defines functions for HTTP GET and POST requests. Allocates memory for URL strings and request bodies. Sends an HTTP GET request to \"http://127.0.0.1:8080/get\" with no body, checks response for a specific pattern, and prints an error if the pattern is not found. Sends an HTTP POST request to \"http://127.0.0.1:8080/post\" with a body containing \"Hello World\", checks response for expected text, and prints an error if the expected text is not received. Returns zero indicating successful execution.",
+  "reviewed": false
+ },
+ "c06efb6a0bec7450": {
+  "id": "llmlang/tests/lang/https_json_test.llm#main:program",
+  "text": "sends an HTTP POST request to `http://127.0.0.1:8080/json/post` with a JSON payload containing user data and hobbies. parses the response to extract nested JSON objects and arrays. validates the extracted data against expected values, including status codes, user names, and hobbies. prints an error message if any validation fails; otherwise, it completes silently without output.",
+  "reviewed": false
+ },
+ "0bc264bdfeab2a5a": {
+  "id": "llmlang/tests/lang/https_test.llm#main:program",
+  "text": "",
+  "rejected": "writes a complete llmlang program that sets up an HTTPS server on port 8443, reads incoming HTTP requests, logs each request path, and sends responses. uses certificates and keys for secure connections. reads paths from incoming requests, constructs log messages with the paths, prints these logs to standard output, and responds with \"Hello from llmlang HTTPS server\" and a JSON status object to clients.",
+  "reviewed": false
+ },
+ "ae3e57f8454fca1e": {
+  "id": "llmlang/tests/lang/import_verify.llm#main:program",
+  "text": "Creates an instance of `Point` from the `lib_math` library, sets its x-coordinate to 10 and y-coordinate to 20, calculates the sum of these coordinates using the `add` function from `lib_math`, checks if the result equals 30, creates a new variable for the triple of 10 using the `triple` function from `lib_math`, checks if this result equals 30, constructs a greeting message for \"Paul\" using the `greet` function from `lib_math`, and verifies that the greeting matches \"Hello, Paul\".",
+  "reviewed": false
+ },
+ "7a49130e7aa5b2d6": {
+  "id": "llmlang/tests/lang/json_soa.llm#main:program",
+  "text": "Creates two users in a table, each with an ID and score. Serializes the table to JSON, validates that the serialized data contains expected values for IDs and scores. Deserializes the JSON back into a table, checks if the deserialized data matches the original, and prints success or failure messages accordingly.",
+  "reviewed": false
+ },
+ "a76980c9110894bc": {
+  "id": "llmlang/tests/lang/json_test.llm#main:program",
+  "text": "parses a JSON string containing user data, extracts specific fields, validates their values, and prints error messages if any discrepancies are found. uses constants for keys and expected values to ensure accuracy.",
+  "reviewed": false
+ },
+ "785b6dff8326ad33": {
+  "id": "llmlang/tests/lang/leak/early_return_match_leak.llm#main:program",
+  "text": "Prints \"done\" if the input is 0; otherwise, processes steps from 1 to n-1. For each step i, it constructs a JSON object with a key and payload based on the value of i. If the step number is a multiple of 2, it updates the key with a specific format. It then recursively calls itself until all steps are processed or returns \"done\".",
+  "reviewed": false
+ },
+ "a81832d7682ec3e8": {
+  "id": "llmlang/tests/lang/leak/early_return_match_leak.llm#run_n:function",
+  "text": "Return 1 if n is 0; otherwise, recursively call run_n with n decremented by 1 until n reaches 0.",
+  "reviewed": false
+ },
+ "03080a536032e462": {
+  "id": "llmlang/tests/lang/leak/early_return_match_leak.llm#step:function",
+  "text": "Return a string indicating whether processing is complete based on an integer input. Handle edge cases where the input is zero. Compute a key for a stored file using the input and construct a JSON document. Insert the computed key and payload into a table. If the input is not zero, determine a kind based on the input value. Return the determined kind or \"done\" if the input is zero.",
+  "reviewed": false
+ },
+ "fbc88584b582f35c": {
+  "id": "llmlang/tests/lang/leak/json_row_pack.llm#build_parent:function",
+  "text": "Return a `ParentDto` object with two rows. The first row has an ID of \"p-\" followed by the input integer, a raw value of \"ok\", and metadata containing the step number as JSON. The second row has an ID of \"second\" and empty metadata and items arrays.",
+  "reviewed": false
+ },
+ "122ad1a3ac7527ab": {
+  "id": "llmlang/tests/lang/leak/json_row_pack.llm#main:program",
+  "text": "Builds parent objects with child rows, serializes them to JSON, and checks conditions based on row counts before returning an integer value. Uses environment variables, standard output, HTTP routes, and concurrent operations. Data includes strings, integers, bytes, JSON objects, and arrays. Performs arithmetic operations, string manipulations, and conditional logic. Outputs a final integer result based on the specified conditions.",
+  "reviewed": false
+ },
+ "4f091968f1d5beb0": {
+  "id": "llmlang/tests/lang/leak/json_row_pack.llm#round:function",
+  "text": "Compute the number of hits based on whether the index is less than 40, the first row in a parent DTO has more than 10 items, and the array in the parent DTO has more than 20 elements. Increment the index and hits accordingly. Return the updated hits count.",
+  "reviewed": false
+ },
+ "0058021efeea3125": {
+  "id": "llmlang/tests/lang/leak/regex_cache_leak.llm#churn:function",
+  "text": "Return a string based on the input integer `i`. If `i` is less than 150, prepend \"match-\" to the string representation of `i`. Otherwise, return an empty string.",
+  "reviewed": false
+ },
+ "f0eb5f8634496f59": {
+  "id": "llmlang/tests/lang/leak/regex_cache_leak.llm#main:program",
+  "text": "reads environment variables for regex cache configuration, churns an integer until it exceeds 150, initializes statistics table, checks if statistics are empty, clears regex cache, and returns zero. uses constants \"lru\", \"match-42\", and \"stats empty\". prints no text.",
+  "reviewed": false
+ },
+ "2b2f784d50e2daa7": {
+  "id": "llmlang/tests/lang/leak/structured_concurrency_leak.llm#main:program",
+  "text": "writes an http server that handles requests to different paths. reads environment variables for error messages. performs various operations on strings and tables. uses concurrent programming to handle multiple tasks simultaneously. filters, maps, and joins data within tables. writes responses with HTTP status codes. prints specific text based on the flow of operations and conditions.",
+  "reviewed": false
+ },
+ "1a847cbb4f50abaf": {
+  "id": "llmlang/tests/lang/leak/structured_concurrency_leak.llm#make_str_task:function",
+  "text": "Return a string task based on an integer input. If the input is 4, panic with \"panic at 4\". Otherwise, concatenate \"str-\", the input as a string, \"-\", and \"-payload\" to form the output string. Handle edge cases where the input is not equal to 4.",
+  "reviewed": false
+ },
+ "62be7ac9af85ad00": {
+  "id": "llmlang/tests/lang/leak/structured_concurrency_leak.llm#map_str_panic:function",
+  "text": "Return a modified string if it contains \"hit\", otherwise panic with an error message. The function takes two parameters: `s` (the input string). If `s` is equal to \"hit\", it panics with the message \"pmap boom\". Otherwise, it prepends \"ok-\" to `s`.",
+  "reviewed": false
+ },
+ "2f195df87ec231c9": {
+  "id": "llmlang/tests/lang/leak/structured_concurrency_leak.llm#ok_str_task:function",
+  "text": "Return a string prefixed with \"ok-\" followed by the integer value of the parameter `i`.",
+  "reviewed": false
+ },
+ "31ad993c4ded3415": {
+  "id": "llmlang/tests/lang/leak/structured_concurrency_leak.llm#reduce_panic_at_3:function",
+  "text": "Return a string by concatenating `acc` and `val` if `i` equals 3; otherwise, return `acc`. The function panics with \"reducer boom\" when `i` is 3. Parameters are `i`, `acc`, and `val`. Constants include the string \"reducer boom\".",
+  "reviewed": false
+ },
+ "d11a702987232bb1": {
+  "id": "llmlang/tests/lang/leak/structured_concurrency_leak.llm#upper_wrap:function",
+  "text": "Return a string that wraps the input string `s` in angle brackets `< >`.",
+  "reviewed": false
+ },
+ "9fb96ecac28acf1f": {
+  "id": "llmlang/tests/lang/leak/unset_fields.llm#main:program",
+  "text": "The program initializes a table of vendors with specified fields: id, name, tax_id, credit, active, and note. It sets values for three vendor records in the table. The program then reads a JSON representation of the vendor data and checks various conditions. If the credit value is 0, it checks if the id is 17. If both conditions are met, it ensures that the tax_id field in the JSON output is null for all vendors. If the credit is not 0 but the id is 42, it sets the tax_id to null and credit to 0.00 for all vendors, ensuring note values are set to 0 for all vendors. The program prints a numeric code based on these conditions: 3 if both conditions are met, 4 if only the credit condition is met, 5 if only the id condition is met, and 0 otherwise.",
+  "reviewed": false
+ },
+ "e8191f3c58a0b8d1": {
+  "id": "llmlang/tests/lang/lib_ap.llm#fee_bp:function",
+  "text": "Compute the fee_bp by dividing the cents by 10000 and storing the result in bp.",
+  "reviewed": false
+ },
+ "60b4e0709523c6c2": {
+  "id": "llmlang/tests/lang/lib_ap.llm#memo_len:function",
+  "text": "Return the length of the memo string stored in the variable `memo`.",
+  "reviewed": false
+ },
+ "2d0674f4f7a98831": {
+  "id": "llmlang/tests/lang/lib_math.llm#add:function",
+  "text": "Compute the sum of two integers x and y.",
+  "reviewed": false
+ },
+ "04aa9d490a597e9b": {
+  "id": "llmlang/tests/lang/lib_math.llm#triple:function",
+  "text": "Return the product of the input integer `x` and 3.",
+  "reviewed": false
+ },
+ "98a720a71c15d78c": {
+  "id": "llmlang/tests/lang/lib_remit.llm#ref_len:function",
+  "text": "Return the length of the string stored in the reference `ref`.",
+  "reviewed": false
+ },
+ "2fd90f5dc55270ed": {
+  "id": "llmlang/tests/lang/lib_remit.llm#stamp:function",
+  "text": "Return a string prefixed with \"RMT-\" followed by the current timestamp. The function takes no parameters. It uses an environment variable for the timestamp format. If the timestamp cannot be retrieved, it returns an empty string.",
+  "reviewed": false
+ },
+ "09bd846adf32de40": {
+  "id": "llmlang/tests/lang/lib_remit.llm#wire_ref:function",
+  "text": "Return a decoded string from a base64url-encoded reference string.",
+  "reviewed": false
+ },
+ "d78fea5875a62469": {
+  "id": "llmlang/tests/lang/math.llm#main:program",
+  "text": "Prints whether arithmetic operations (1+1=2, 3*4=12, 10/2=5) and comparisons (5 not < 10, 10 not gt 5) are correct. Uses constants 1, 2, 3, 4, 5, 10 for calculations. Does not use any external data or files.",
+  "reviewed": false
+ },
+ "838cad9de9347bc9": {
+  "id": "llmlang/tests/lang/multiline_raw_string_test.llm#main:program",
+  "text": "Connects to an SQLite database in memory. Creates a table named \"Ticket\" with columns \"ticketId\" and \"displayLabel\". Inserts a row into the \"Ticket\" table with values 'T-9' for ticketId and 'Urgent' for displayLabel. Queries the \"Ticket\" table using a parameterized query to retrieve the displayLabel for ticketId 'T-9'. Prints 'Urgent' if the query returns the correct value, otherwise it panics with an error message.",
+  "reviewed": false
+ },
+ "e9ff9986a8d1a85b": {
+  "id": "llmlang/tests/lang/otel_async_test.llm#main:program",
+  "text": "prints 6 uses no external data performs two operations: increments a value by 1 twice constant literals are 5 and 10 exact text printed is \"6\\n\"",
+  "reviewed": false
+ },
+ "dcd25048158d53be": {
+  "id": "llmlang/tests/lang/patch_test.llm#main:program",
+  "text": "",
+  "rejected": "Writes a complete llmlang program that multiplies two integers. Uses data type Point for x and y. Multiplies values of x and y. Prints the result of the multiplication. Does not use any external variables or constants other than input parameters.",
+  "reviewed": false
+ },
+ "c73e427ced9e765f": {
+  "id": "llmlang/tests/lang/query_shape_infer_test.llm#main:program",
+  "text": "connects to an in-memory SQLite database, initializes a table named DraftIn with one row, sets the note field of that row to 'net 30', queries the database for rows matching the pattern 'INV-1', and checks if the number of returned rows is equal to 6. If not, it returns 1; otherwise, it returns 0.",
+  "reviewed": false
+ },
+ "f34131be306abca3": {
+  "id": "llmlang/tests/lang/query_shape_prune_test.llm#main:program",
+  "text": "connects to an in-memory SQLite database, executes a query that selects 3 and 612345 into columns invoices and cents respectively, checks if the value of invoices is equal to 3, and if so, checks if the value of cents is equal to 612345. If both conditions are met, it returns 2; otherwise, it returns 0.",
+  "reviewed": false
+ },
+ "a98e708194ef5225": {
+  "id": "llmlang/tests/lang/set_borrow_uaf_test.llm#main:program",
+  "text": "Creates a draft object with a title and body based on predefined strings. Sets the title of the first row in the draft table to \"Quarterly close\" and the body of the same row to \"Accrual review\". If the total number of rows in the draft table is 15, it modifies the title of the second row to be a substring of the original title from the third character onwards. It also adjusts the body of the first row by removing characters from the fourth position to the end. Finally, it prints \"2\" if these conditions are met, otherwise it prints \"1\".",
+  "reviewed": false
+ },
+ "7f19c2187a915f20": {
+  "id": "llmlang/tests/lang/simple.llm#main:program",
+  "text": "The program initializes two integers to zero and then terminates without any output. It uses no external data or constants.",
+  "reviewed": false
+ },
+ "cfde8aa729d72163": {
+  "id": "llmlang/tests/lang/stdin_multiline_test.llm#main:program",
+  "text": "reads input from standard input; checks if each of the first three lines matches specific patterns (\"alpha\", \"beta\", \"gamma\"); prints an error message and exits if any line does not match; confirms that the end of file (EOF) is reached after the third line; outputs nothing if all conditions are met.",
+  "reviewed": false
+ },
+ "4cecd37c1bff7429": {
+  "id": "llmlang/tests/lang/str_eq_test.llm#main:program",
+  "text": "Compares strings and bytes for equality using different options, including case-insensitive comparison and diacritic folding. Prints error messages if any comparisons fail. Uses constants like \"admin\", \"hello\", and \"abc\". Opens standard output to report results.",
+  "reviewed": false
+ },
+ "5dc420942cf56226": {
+  "id": "llmlang/tests/lang/structured_fan_pmap_test.llm#boost_score:function",
+  "text": "Compute the score by adding 2.5 to the input value x.",
+  "reviewed": false
+ },
+ "26e95bf2419f54bd": {
+  "id": "llmlang/tests/lang/structured_fan_pmap_test.llm#fan_work:function",
+  "text": "Return a string based on the input integer `i`. If `i` equals 5, return \"fan task 5 boom\". Otherwise, concatenate \"item-\" with the string representation of `i`. Handle the edge case where `i` is not equal to 5 by returning a formatted string.",
+  "reviewed": false
+ },
+ "72854dd864e6037b": {
+  "id": "llmlang/tests/lang/structured_fan_pmap_test.llm#inc_id:function",
+  "text": "Return the value of `x` incremented by 10.",
+  "reviewed": false
+ },
+ "20e3e36562e8f7f9": {
+  "id": "llmlang/tests/lang/structured_fan_pmap_test.llm#main:program",
+  "text": "",
+  "rejected": "Writes a complete llmlang program that increments IDs by 10, boosts scores by 2.5, tags labels, and performs concurrent operations. Uses constants like \"fan task 5 boom\", \"item-\", and \"Out\". Reads an environment variable for panic messages. Performs HTTP routes with specific methods and paths. Opens files, reads lines, and writes text. The program prints various results based on the operations performed, such as IDs, scores, labels, and error messages.",
+  "reviewed": false
+ },
+ "ec432340573bb03e": {
+  "id": "llmlang/tests/lang/structured_fan_pmap_test.llm#tag_label:function",
+  "text": "Return a string formatted as a label enclosed in square brackets. The function takes two parameters: `tag_label` (the text to be labeled) and `s` (a constant string). It concatenates `[`, the value of `tag_label`, and `]`. If `tag_label` is an empty string, it returns `[]`.",
+  "reviewed": false
+ },
+ "85b38b6db6ff9042": {
+  "id": "llmlang/tests/lang/structured_par_test.llm#early_par:function",
+  "text": "Return the sum of two strings \"alpha-\" and \"1\" if a flag is set to 0; otherwise, return the sum of 40 and 2.",
+  "reviewed": false
+ },
+ "fdbebd159598d283": {
+  "id": "llmlang/tests/lang/structured_par_test.llm#main:program",
+  "text": "",
+  "rejected": "Writes a complete llmlang program that defines functions to create pairs, scale floating-point numbers, handle early returns, and panic branches. The program uses constants like `1.5`, `40`, `2`, `77`, and strings like `\"hello-\"`, `\"world\"`, `\"t-77\"`, and `\"alpha-\"`. It performs operations such as addition, multiplication, string concatenation, and conditional checks. The program outputs specific values based on conditions met, including printing `-101` when certain conditions are true, and handling panics by returning a default value of `999` in case of errors.",
+  "reviewed": false
+ },
+ "7fd32ae50a705212": {
+  "id": "llmlang/tests/lang/structured_par_test.llm#make_pair:function",
+  "text": "Return a new pair with the given integer as its left value and a string prefixed by \"t-\" followed by the integer as its tag value.",
+  "reviewed": false
+ },
+ "1f9d4b841dfb24ad": {
+  "id": "llmlang/tests/lang/structured_par_test.llm#panic_branch:function",
+  "text": "Return an error message \"par sibling boom\" if the mode parameter is equal to 1. If the mode parameter is not equal to 1, increment the mode parameter by 10 and return its new value.",
+  "reviewed": false
+ },
+ "0022f252034e12c0": {
+  "id": "llmlang/tests/lang/structured_par_test.llm#scale_f64:function",
+  "text": "Return a value that is 1.5 times the input integer `x`.",
+  "reviewed": false
+ },
+ "557c1142eea6ba13": {
+  "id": "llmlang/tests/lang/temporal.llm#main:program",
+  "text": "checks if the date in row 0 of table t2 matches January 1, 2024; prints an error message if any part of the date does not match; otherwise, completes silently. uses constants for year (2024), month (1), and day (1). performs no external operations or file handling.",
+  "reviewed": false
+ },
+ "00d2007a9dcf8008": {
+  "id": "llmlang/tests/lang/typed_channels_test.llm#consumer:function",
+  "text": "Handle incoming jobs from a channel, accumulate job counts, and return the total count. If a job has a status code of 410, return the current accumulated count without further processing. If any other error occurs during job handling, panic with \"recv failed\". Each job's sequence number is prepended to its payload string before processing.",
+  "reviewed": false
+ },
+ "8268ca826a821fb9": {
+  "id": "llmlang/tests/lang/typed_channels_test.llm#main:program",
+  "text": "",
+  "rejected": "writes a complete llmlang program that creates two channels for integer jobs and float numbers. it initializes variables, sends integers to a producer channel, receives them in a consumer channel, calculates a total sum of job sequences, handles errors like timeouts and closed channels, manages concurrent execution using parallel branches, and simulates a panic scenario by sending an error message through a cancel channel. it prints the total sum and indicates whether the program was cancelled due to a panic.",
+  "reviewed": false
+ },
+ "cf38b663825b0887": {
+  "id": "llmlang/tests/lang/typed_channels_test.llm#make_job:function",
+  "text": "Return a new job object with a sequence number set to 0 and a payload formatted as \"job-\" followed by the input integer.",
+  "reviewed": false
+ },
+ "d8ab42fd30217cdb": {
+  "id": "llmlang/tests/lang/typed_channels_test.llm#panicking_prod:function",
+  "text": "Return an error message indicating that the producer failed mid-flight when attempting to produce a job.",
+  "reviewed": false
+ },
+ "44c9820ae28d1216": {
+  "id": "llmlang/tests/lang/typed_channels_test.llm#producer:function",
+  "text": "Return a job to a channel for each integer from 0 up to but not including n. If n is less than 1, close the channel. Otherwise, send a job to the channel and recursively call producer with n decremented by 1.",
+  "reviewed": false
+ },
+ "e6131954cf76336b": {
+  "id": "llmlang/tests/lang/typed_channels_test.llm#send_f64:function",
+  "text": "Return a value of 3.25 to the channel `q` and then receive a value from the same channel `q`.",
+  "reviewed": false
+ },
+ "cd5db8d3bd8629a1": {
+  "id": "llmlang/tests/link/api_only.llm#main:program",
+  "text": "writes an http server that listens on a port specified by the environment variable `APP_PORT` or defaults to 1. handles two routes: `/health` responds with a status code of 200 and the body \"ok\", while any other route returns a status code of 404 and the body \"no such route\".",
+  "reviewed": false
+ },
+ "e01b53c77b7a3e36": {
+  "id": "llmlang/tests/link/pg_auto.llm#main:program",
+  "text": "connects to a postgresql database using the provided connection string. checks if the connection was successful by evaluating the result of the connection attempt. if the connection is successful, it returns 0; otherwise, it returns 1.",
+  "reviewed": false
+ },
+ "7f8cd4040dd43c4a": {
+  "id": "llmlang/tests/link/rate_feed.llm#main:program",
+  "text": "reads an environment variable named \"RATE_URL\", sends an HTTP GET request to that URL, checks if the response status is 0, and returns 1 if true, otherwise returns 0. uses no external data beyond the environment variable. prints nothing.",
+  "reviewed": false
+ },
+ "3082d59c2b9dd24e": {
+  "id": "llmlang/tests/link/runtime_driver.llm#main:program",
+  "text": "connects to a database using an environment variable for the driver type, checks if the connection is successful, sets an HTTP response status and body based on whether SQLite is enabled, and prints nothing.",
+  "reviewed": false
+ },
+ "0654c507b017ed23": {
+  "id": "llmlang/tests/link/sign_remittance.llm#main:program",
+  "text": "reads an environment variable named \"SIGNING_KEY\", assigns its value to a variable s, checks if s is equal to 0, and returns 1 if true, otherwise returns 0.",
+  "reviewed": false
+ },
+ "6a61f601f0f62113": {
+  "id": "llmlang/tests/link/sqlite_ledger.llm#main:program",
+  "text": "connects to an in-memory SQLite database, creates a table named `entries` with columns for account and cents, inserts two entries into the table, one with positive cents and another with negative cents, queries the sum of all cents from the entries, and checks if the sum equals 600000.",
+  "reviewed": false
+ },
+ "71a35a97d7c49737": {
+  "id": "llmlang/tests/link/tls_api.llm#main:program",
+  "text": "starts an HTTPS server on port 0 using certificates from environment variables CERT_PEM and KEY_PEM. listens for incoming connections. if the listener fails to start, it returns 1; otherwise, it returns 0.",
+  "reviewed": false
+ },
+ "a49beacd96ff7f00": {
+  "id": "llmlang/tests/soak/soak_server.llm#h_add_item:function",
+  "text": "Handle an HTTP request to add an item to a database. Read the request body, parse it as JSON, insert the parsed data into the `items` table of the database, and return a response indicating success or failure based on the operation's outcome. Edge cases include missing or malformed request bodies, and database insertion failures.",
+  "reviewed": false
+ },
+ "ac182a73ef4e9623": {
+  "id": "llmlang/tests/soak/soak_server.llm#h_fallback:function",
+  "text": "Handle HTTP requests by sending a 404 status code with \"not found\" as the response body when no other handler matches the request path.",
+  "reviewed": false
+ },
+ "1c97ea926f04c3fa": {
+  "id": "llmlang/tests/soak/soak_server.llm#h_health:function",
+  "text": "Handle HTTP requests to check server health. Respond with a 200 status code and \"ok\" as the body for all incoming requests.",
+  "reviewed": false
+ },
+ "3126d479dcc2a746": {
+  "id": "llmlang/tests/soak/soak_server.llm#h_list_items:function",
+  "text": "Handle HTTP requests to list items from a database. Read an open database connection. Initialize a dummy variable for item data. Query the \"items\" table for the latest 20 rows, ordered by row ID. If no rows are returned, send a 500 status code with a plain text error message. Otherwise, send a 200 status code with JSON-formatted data of the queried items.",
+  "reviewed": false
+ },
+ "5f86e3996973ddab": {
+  "id": "llmlang/tests/soak/soak_server.llm#h_panic:function",
+  "text": "Handle an HTTP request by creating a table of items, setting the name to \"soak-\" and quantity to 42, then calling a panic helper function. If successful, return a 200 OK response with plain text content type and message \"unreachable\".",
+  "reviewed": false
+ },
+ "bf4ca5cb73606316": {
+  "id": "llmlang/tests/soak/soak_server.llm#init_soak_db:function",
+  "text": "Return a function `init_soak_db` that initializes a SQLite database connection for soak testing. Connects to a database specified by the environment variable \"SOAK_DB\". Creates a table named \"items\" if it does not exist, with columns \"name\" and \"qty\". Sets the journal mode to WAL and busy timeout to 5000 milliseconds.",
+  "reviewed": false
+ },
+ "dd67858681a9e7b3": {
+  "id": "llmlang/tests/soak/soak_server.llm#main:program",
+  "text": "listens on the port specified by the SOAK_PORT environment variable, serving HTTP routes for health checks, item addition, item listing, and panic testing. handles GET requests to /health by responding with \"ok\", POST requests to /items by adding an item to a SQLite database, and GET requests to /items by returning the last 20 items from the database in JSON format. responds with a custom panic message when accessing the /panic route, and returns a 404 error for all other routes. initializes a SQLite database connection and creates a table named \"items\" if it doesn't exist. prints \"soak-server stopped\\n\" to standard output when shutting down. uses constants such as \"sqlite\", \"PRAGMA journal_mode=WAL\", and \"Content-Type: application/json\".",
+  "reviewed": false
+ },
+ "1e8de7354c4aa177": {
+  "id": "llmlang/tests/soak/soak_server.llm#open_soak_db:function",
+  "text": "Return a database connection to an SQLite database specified by the environment variable \"SOAK_DB\". Initialize a dummy variable `d` with a value of 0. Set a busy timeout for the database connection to 5000 milliseconds. Handle any errors that occur during the connection or initialization process.",
+  "reviewed": false
+ },
+ "68b9f927f216fabd": {
+  "id": "llmlang/tests/soak/soak_server.llm#panic_helper:function",
+  "text": "Return the length of a string minus one if it is non-empty; otherwise, panic with \"soak panic\". The function takes two parameters: `s` (a string). It checks if the string is empty and returns its length minus one if not; otherwise, it panics.",
+  "reviewed": false
+ }
+}

@@ -1,0 +1,36 @@
+{
+  "train": 817,
+  "val": 27,
+  "train_mix": {
+    "function": 342,
+    "module": 306,
+    "repair": 110,
+    "program": 53,
+    "port": 6
+  },
+  "val_mix": {
+    "function": 11,
+    "module": 9,
+    "program": 4,
+    "repair": 3
+  },
+  "train_answer_tokens": 176275,
+  "skipped": {
+    "no_description": 7,
+    "too_many_helpers": 32,
+    "duplicate_code": 76,
+    "embedded_key": 2,
+    "over_max_seq": 3
+  },
+  "val_sources": [
+    "llmlang/examples/fault_tolerance.llm",
+    "llmlang/tests/integration/e2e/payables.llm",
+    "llmlang/tests/lang/http_native_test.llm",
+    "llmlang/tests/lang/import_verify.llm",
+    "llmlang/tests/lang/leak/early_return_match_leak.llm",
+    "llmlang/tests/lang/lib_ap.llm",
+    "negative/eq_str_int",
+    "negative/typed_param_text_arithmetic",
+    "negative/unterminated_raw_string"
+  ]
+}

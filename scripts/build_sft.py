@@ -1,124 +1,153 @@
-"""Assemble the SFT mixture: real-corpus families + distilled solutions + repairs.
+"""Assemble the SFT set: (task -> valid llmlang) pairs plus compiler-repair traces.
 
-Prompts for distilled examples carry the same FORMAT_RULES suffix as the
-benchmark, and never the spec: the point is to move in-context knowledge into
-the weights. Output: data/sft/train.jsonl, data/sft/val.jsonl, mix report.
+Prompts use the exact wording of the two holdout formats, and never contain the
+language spec, matching the primary (spec-free) evaluation condition. The
+validation split holds out whole source files so its loss is not memorization.
+It is a training diagnostic only; Holdouts A and B are separate.
+
+Inputs: data/units.jsonl, data_src/unit_descriptions.json, data/sft/repairs.jsonl,
+rosetta Python/Go/Node sources for the port-to-llmlang pairs.
+Output: data/sft/{train,val}.jsonl, data/sft_mix.json
 """
 from __future__ import annotations
 
-import argparse
 import collections
-import glob
+import hashlib
 import json
 import random
-import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "eval"))
-sys.path.insert(0, str(ROOT / "lib"))
-from llmharness import load_tasks  # noqa: E402
+sys.path.insert(0, str(ROOT / "scripts"))
+from build_units import DOCS, blocks_of, holdout_functions, is_near_copy, ntok  # noqa: E402
+from describe_units import clean, key, load  # noqa: E402
+from run_holdout_b import RULES  # noqa: E402
 from run_llmlang_eval import FORMAT_RULES, SYSTEM_BASE  # noqa: E402
 
+MAX_SEQ = 2048
+MAX_HELPERS = 3        # more unnamed helpers than this and the prompt underspecifies the answer
+REPAIR_REPEAT = 2
+VAL_FRAC = 0.06
 
-def norm(code: str) -> str:
-    return re.sub(r"\s+", " ", re.sub(r"//.*", "", code)).strip()
 
-
-def chat(user: str, assistant: str, family: str, source: str) -> dict:
+def chat(user: str, code: str, family: str, source: str) -> dict:
     return {"family": family, "source": source,
             "messages": [{"role": "system", "content": SYSTEM_BASE},
                          {"role": "user", "content": user},
-                         {"role": "assistant", "content": assistant}]}
+                         {"role": "assistant", "content": f"```llm\n{code.strip()}\n```"}]}
+
+
+def clean_sig(sig: str) -> str:
+    return sig.strip()
+
+
+def module_prompt(u: dict, desc: str) -> str:
+    shapes = [s for s in u["shapes"]]
+    head = ""
+    if len(shapes) == 1:
+        head = f"Declare the shape `{shapes[0]}` exactly as written, then write "
+    elif shapes:
+        head = "Declare these shapes exactly as written: " + ", ".join(f"`{s}`" for s in shapes) + ". Then write "
+    else:
+        head = "Write "
+    out = f"{head}`{clean_sig(u['sig'])}`. {desc}"
+    if u["local_imports"]:
+        out += " Available from other project modules: " + ", ".join(f"`{i}`" for i in u["local_imports"]) + "."
+    return out + "\n" + FORMAT_RULES
+
+
+def function_prompt(u: dict, desc: str) -> str:
+    lines = ["Write llmlang functions for an existing module.", ""]
+    if u["prelude"].strip():
+        lines += ["Already declared above your code (do not repeat these):", "```llm", u["prelude"], "```", ""]
+    if u["helpers"]:
+        lines += ["Already defined below your code (do not define): "
+                  + ", ".join(f"`{h.strip()}`" for h in u["helpers"]) + ".", ""]
+    lines += ["Write these functions, using exactly these signature lines:", "",
+              f"`{clean_sig(u['sig'])}`", f"  {desc}"]
+    return "\n".join(lines) + "\n\n" + RULES["harness"]
+
+
+def program_prompt(desc: str) -> str:
+    desc = desc[:1].lower() + desc[1:]
+    return f"Write a complete llmlang program (including `: main:int`) that {desc}\n\n{RULES['program']}"
+
+
+def port_examples() -> list[dict]:
+    out = []
+    names, bodies = holdout_functions()
+    for svc in sorted((DOCS / "rosetta").glob("0[1-7]*")):
+        target = svc / "llmlang" / "main.llm"
+        if not target.exists():
+            continue
+        fns = [b for b in blocks_of(target.read_text()) if b["kind"] == "fn" and b["name"] != "main"]
+        if any(b["name"] in names or is_near_copy(b["text"], bodies) for b in fns):
+            continue  # contains a function that overlaps a holdout task
+        code = "\n".join(l for l in target.read_text().splitlines() if not l.startswith("//"))
+        for lang, glob, fence in (("Python", "python/*.py", "python"), ("Go", "go/*.go", "go"),
+                                  ("Node.js", "nodejs/*.js", "javascript")):
+            srcs = sorted(svc.glob(glob))
+            if len(srcs) == 1:
+                user = (f"Port this {lang} program to llmlang with identical behavior.\n\n"
+                        f"```{fence}\n{srcs[0].read_text().strip()}\n```\n\n{RULES['program']}")
+                out.append(chat(user, code, "port", str(target)))
+    return out
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--attempts", nargs="*", default=sorted(glob.glob(str(ROOT / "data/distill/*.jsonl"))))
-    ap.add_argument("--pool", default=str(ROOT / "data" / "task_pool.jsonl"))
-    ap.add_argument("--per-task", type=int, default=2)
-    ap.add_argument("--repair-ratio", type=float, default=0.35)
-    ap.add_argument("--upsample", default="translate=3,diagnose=2,program=2,continue=1,docs=1")
-    ap.add_argument("--val-frac", type=float, default=0.03)
-    ap.add_argument("--out", default=str(ROOT / "data" / "sft"))
-    args = ap.parse_args()
+    units = [json.loads(l) for l in open(ROOT / "data" / "units.jsonl")]
+    descs = {k: {**v, "text": v["text"] if v["reviewed"] else clean(v["text"])} for k, v in load().items()}
+    fn_desc = {(u["source"], u["name"]): descs.get(key(u), {}).get("text", "")
+               for u in units if u["kind"] == "function"}
+    rows, seen, skipped = [], set(), collections.Counter()
+    for u in units:
+        desc = descs.get(key(u), {}).get("text", "") if u["kind"] == "program" \
+            else fn_desc.get((u["source"], u["name"]), "")
+        if "PRIVATE KEY" in u["code"]:
+            skipped["embedded_key"] += 1
+            continue
+        if not desc:
+            skipped["no_description"] += 1
+            continue
+        dedupe = (u["kind"], hashlib.sha256(u["code"].encode()).hexdigest())
+        if dedupe in seen:
+            skipped["duplicate_code"] += 1
+            continue
+        seen.add(dedupe)
+        if u["kind"] == "module":
+            if u["code"].count("\n: ") > MAX_HELPERS:
+                skipped["too_many_helpers"] += 1
+                continue
+            rows.append(chat(module_prompt(u, desc), u["code"], "module", u["source"]))
+        elif u["kind"] == "function":
+            rows.append(chat(function_prompt(u, desc), u["code"], "function", u["source"]))
+        else:
+            rows.append(chat(program_prompt(desc), u["code"], "program", u["source"]))
+    rows += port_examples()
+    repairs = [json.loads(l) for l in open(ROOT / "data" / "sft" / "repairs.jsonl")]
 
-    eval_ids = {t["id"] for t in load_tasks()}
-    pool = {t["id"]: t for t in map(json.loads, open(args.pool))}
-    attempts = collections.defaultdict(list)
-    for path in args.attempts:
-        for row in map(json.loads, open(path)):
-            attempts[row["task"]].append(row)
+    fits = [r for r in rows + repairs
+            if sum(ntok(m["content"]) for m in r["messages"]) + 30 <= MAX_SEQ]
+    skipped["over_max_seq"] = len(rows) + len(repairs) - len(fits)
 
     rng = random.Random(0)
-    solutions, repairs = [], []
-    for tid, rows in attempts.items():
-        task = pool.get(tid)
-        if not task or task.get("fname") in eval_ids:
-            continue
-        passing, seen = [], set()
-        for r in rows:
-            if r["passed"] and norm(r["code"]) not in seen:
-                seen.add(norm(r["code"]))
-                passing.append(r)
-        if not passing:
-            continue
-        user = task["prompt"] + "\n" + FORMAT_RULES
-        for r in passing[: args.per_task]:
-            solutions.append(chat(user, f"```llm\n{r['code'].rstrip()}\n```", "solution", tid))
-        # Prefer real repair trajectories: the failed turn immediately before a
-        # passing turn of the same sample, paired with that pass. Fall back to
-        # any failed attempt paired with a passing solution.
-        bad, fix = None, passing[0]
-        for r in rows:
-            if r["passed"] and r.get("turn", 0) > 0:
-                prev = [x for x in rows if x["sample"] == r["sample"]
-                        and x.get("turn", 0) == r["turn"] - 1 and not x["passed"]]
-                if prev and prev[0]["error"]:
-                    bad, fix = prev[0], r
-                    break
-        failing = [r for r in rows if not r["passed"] and r["error"] and r["finish"] == "stop"]
-        if bad is None and failing:
-            bad = rng.choice(failing)
-        if bad is not None:
-            what = (f"fails to compile:\n{bad['error']}" if not bad["compiled"]
-                    else f"compiles but fails tests:\n{bad['error']}")
-            fix_user = (f"{task['prompt']}\n\nThis llmlang attempt {what}\n\n"
-                        f"```llm\n{bad['code'].rstrip()}\n```\n\nFix it. {FORMAT_RULES}")
-            repairs.append(chat(fix_user, f"```llm\n{fix['code'].rstrip()}\n```", "repair", tid))
-
-    rng.shuffle(repairs)
-    repairs = repairs[: int(len(solutions) * args.repair_ratio)]
-
-    ups = dict((k, int(v)) for k, v in (kv.split("=") for kv in args.upsample.split(",")))
-    corpus = []
-    for path in sorted(glob.glob(str(ROOT / "data/sft/corpus_*.jsonl"))):
-        for ex in map(json.loads, open(path)):
-            corpus.extend([ex] * ups.get(ex["family"], 1))
-
-    # Validation: held-out distinct sources so val loss is not memorization.
-    everything = solutions + repairs + corpus
-    sources = sorted({ex["source"] for ex in everything})
+    sources = sorted({r["source"] for r in fits})
     rng.shuffle(sources)
-    val_sources = set(sources[: max(1, int(len(sources) * args.val_frac))])
-    train = [ex for ex in everything if ex["source"] not in val_sources]
-    val_seen, val = set(), []
-    for ex in everything:
-        if ex["source"] in val_sources and (ex["source"], ex["family"]) not in val_seen:
-            val_seen.add((ex["source"], ex["family"]))
-            val.append(ex)
+    val_src = set(sources[: round(len(sources) * VAL_FRAC)])
+    val = [r for r in fits if r["source"] in val_src]
+    train = [r for r in fits if r["source"] not in val_src]
+    train += [r for r in train if r["family"] == "repair"] * (REPAIR_REPEAT - 1)
     rng.shuffle(train)
-
-    out = Path(args.out)
-    for name, rows in (("train", train), ("val", val)):
-        with open(out / f"{name}.jsonl", "w") as f:
-            for ex in rows:
-                f.write(json.dumps(ex) + "\n")
-    mix = collections.Counter(ex["family"] for ex in train)
-    report = {"train": len(train), "val": len(val), "mix": dict(mix.most_common()),
-              "tasks_solved": len({ex["source"] for ex in solutions}),
-              "attempt_files": args.attempts}
+    rng.shuffle(val)
+    for name, part in (("train", train), ("val", val)):
+        (ROOT / "data" / "sft" / f"{name}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in part))
+    report = {"train": len(train), "val": len(val),
+              "train_mix": dict(collections.Counter(r["family"] for r in train).most_common()),
+              "val_mix": dict(collections.Counter(r["family"] for r in val).most_common()),
+              "train_answer_tokens": sum(ntok(r["messages"][2]["content"]) for r in train),
+              "skipped": dict(skipped), "val_sources": sorted(val_src)}
     (ROOT / "data" / "sft_mix.json").write_text(json.dumps(report, indent=2))
     print(json.dumps(report, indent=2))
 
