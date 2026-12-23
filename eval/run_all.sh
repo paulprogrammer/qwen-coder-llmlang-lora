@@ -17,6 +17,7 @@ for a in "$@"; do
 done
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
+eval "$(scripts/build_compiler.sh)"
 mkdir -p runs "results/$RUN"
 scripts/provenance.sh "$RUN" "$GGUF"
 
@@ -30,6 +31,7 @@ scripts/wait_server.sh
 
 uv run python eval/run_llmlang_eval.py --run "$RUN" --samples 5 2>&1 | grep -v 'it/s' | tail -5
 uv run python eval/run_holdout_b.py --run "$RUN" 2>&1 | grep 'pass@1'
+uv run python eval/run_llmlang_eval.py --run "$RUN" --final --conditions zero --samples 5 2>&1 | grep -E 'pass@|compile_rate'
 if [ "$GENERAL" = 1 ]; then
   eval/run_evalplus.sh "$RUN" 2>&1 | tail -12
   uv run python eval/run_lcb.py --run "$RUN" 2>&1 | tail -12

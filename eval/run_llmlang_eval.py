@@ -24,9 +24,9 @@ from tqdm import tqdm
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "lib"))
-from llmharness import extract_code, load_tasks, run_task  # noqa: E402
+from llmharness import FINAL_PATH, TASKS_PATH, extract_code, load_tasks, run_task  # noqa: E402
 
-SPEC_PATH = Path("/home/paul/PROJ/llmlang-docs/LLM_SPEC.md")
+SPEC_PATH = ROOT / "work" / "llmlang" / "LLM_SPEC.md"
 
 SYSTEM_BASE = (
     "You are an expert programmer writing llmlang, a statically typed, "
@@ -74,10 +74,13 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--max-tokens", type=int, default=1024)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--final", action="store_true",
+                    help="score the sealed final set; prints totals only")
     args = ap.parse_args()
+    prefix = "final" if args.final else "llmlang"
 
     client = OpenAI(base_url=args.base_url, api_key="none", timeout=600)
-    tasks = load_tasks()
+    tasks = load_tasks(FINAL_PATH if args.final else TASKS_PATH)
     if args.limit:
         tasks = tasks[: args.limit]
     out_dir = ROOT / "results" / args.run
@@ -100,7 +103,7 @@ def main() -> None:
         with ThreadPoolExecutor(args.workers) as ex:
             rows = list(tqdm(ex.map(work, jobs), total=len(jobs), desc=f"{args.run}:{cond}"))
 
-        with open(out_dir / f"llmlang_{cond}.jsonl", "w") as f:
+        with open(out_dir / f"{prefix}_{cond}.jsonl", "w") as f:
             for r in rows:
                 f.write(json.dumps(r) + "\n")
 
@@ -134,9 +137,10 @@ def main() -> None:
                         pass_at_k(len(rs), sum(r["passed"] for r in rs), k)
                         for rs in sampled.values()) / n_tasks
         print(json.dumps({cond: {k: v for k, v in summary[cond].items()
-                                 if k != "passed_tasks_greedy"}}, indent=2))
+                                 if k not in (("passed_tasks_greedy", "per_category_greedy", "failure_diagnostics")
+                                               if args.final else ("passed_tasks_greedy",))}}, indent=2))
 
-    (out_dir / "llmlang_summary.json").write_text(json.dumps(summary, indent=2))
+    (out_dir / f"{prefix}_summary.json").write_text(json.dumps(summary, indent=2))
 
 
 if __name__ == "__main__":

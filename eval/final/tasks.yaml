@@ -1,0 +1,572 @@
+# Sealed final test set. Do not tune data, prompts, or hyperparameters against
+# it, and do not print per-task results before the final report. Holdout A has
+# been inspected and is a development set; this file replaces it for claims.
+- id: digital_root
+  category: scalar
+  prompt: |
+    Write `: digital_root:int n:int` that repeatedly adds the decimal digits of a non-negative integer until a single digit remains, and returns it.
+  solution: |
+    : digital_root:int n:int
+        ? lt $ n 10
+            $ n
+            @1 digital_root + / $ n 10 % $ n 10
+  cases:
+    - ["@1 digital_root 9875", "2"]
+    - ["@1 digital_root 0", "0"]
+    - ["@1 digital_root 38", "2"]
+    - ["@1 digital_root 999999", "9"]
+- id: trailing_zeros
+  category: scalar
+  prompt: |
+    Write `: trailing_zeros:int n:int` returning how many zeros the decimal form of the positive integer n ends with.
+  solution: |
+    : trailing_zeros:int n:int
+        ? = % $ n 10 0
+            + 1 @1 trailing_zeros / $ n 10
+            0
+  cases:
+    - ["@1 trailing_zeros 1200", "2"]
+    - ["@1 trailing_zeros 7", "0"]
+    - ["@1 trailing_zeros 100000", "5"]
+- id: is_perfect
+  category: scalar
+  prompt: |
+    Write `: is_perfect:bool n:int` returning 1 if the positive integer n equals the sum of its divisors smaller than itself, else 0.
+  solution: |
+    : is_perfect:bool n:int
+        ? lt $ n 2
+            0
+            = @3 pf_sum $ n 1 0 $ n
+
+    : pf_sum:int n:int d:int acc:int
+        ? = $ d $ n
+            $ acc
+            @3 pf_sum $ n + $ d 1 ? = % $ n $ d 0 + $ acc $ d $ acc
+  cases:
+    - ["@1 is_perfect 28", "1"]
+    - ["@1 is_perfect 6", "1"]
+    - ["@1 is_perfect 12", "0"]
+    - ["@1 is_perfect 1", "0"]
+- id: tribonacci
+  category: scalar
+  prompt: |
+    Write `: tribonacci:int n:int` for the sequence T(0)=0, T(1)=0, T(2)=1, T(n)=T(n-1)+T(n-2)+T(n-3). It must be fast for n = 60.
+  solution: |
+    : tribonacci:int n:int
+        @4 tri_go $ n 0 0 1
+
+    : tri_go:int n:int a:int b:int c:int
+        ? = $ n 0
+            $ a
+            @4 tri_go - $ n 1 $ b $ c + + $ a $ b $ c
+  cases:
+    - ["@1 tribonacci 0", "0"]
+    - ["@1 tribonacci 2", "1"]
+    - ["@1 tribonacci 7", "13"]
+    - ["@1 tribonacci 60", "1383410902447554"]
+- id: ceil_div
+  category: scalar
+  prompt: |
+    Write `: ceil_div:int a:int b:int` returning a divided by b rounded up, for non-negative a and positive b.
+  solution: |
+    : ceil_div:int a:int b:int
+        / + $ a - $ b 1 $ b
+  cases:
+    - ["@2 ceil_div 7 2", "4"]
+    - ["@2 ceil_div 8 2", "4"]
+    - ["@2 ceil_div 0 5", "0"]
+- id: median3
+  category: scalar
+  prompt: |
+    Write `: median3:int a:int b:int c:int` returning the middle value of three integers.
+  solution: |
+    : median3:int a:int b:int c:int
+        L lo ? lt $ a $ b $ a $ b
+        L hi ? lt $ a $ b $ b $ a
+        ? lt $ c $ lo
+            $ lo
+            ? gt $ c $ hi $ hi $ c
+  cases:
+    - ["@3 median3 5 1 3", "3"]
+    - ["@3 median3 1 2 3", "2"]
+    - ["@3 median3 4 4 1", "4"]
+    - ["@3 median3 -1 -9 -5", "-5"]
+- id: bit_length
+  category: scalar
+  prompt: |
+    Write `: bit_length:int n:int` returning the number of binary digits needed to represent the non-negative integer n (0 needs 0).
+  solution: |
+    : bit_length:int n:int
+        ? = $ n 0
+            0
+            + 1 @1 bit_length / $ n 2
+  cases:
+    - ["@1 bit_length 0", "0"]
+    - ["@1 bit_length 1", "1"]
+    - ["@1 bit_length 255", "8"]
+    - ["@1 bit_length 256", "9"]
+- id: digit_at
+  category: scalar
+  prompt: |
+    Write `: digit_at:int n:int k:int` returning the decimal digit of the non-negative integer n at position k, counting from the right starting at 0. Positions past the end return 0.
+  solution: |
+    : digit_at:int n:int k:int
+        ? = $ k 0
+            % $ n 10
+            @2 digit_at / $ n 10 - $ k 1
+  cases:
+    - ["@2 digit_at 5432 0", "2"]
+    - ["@2 digit_at 5432 3", "5"]
+    - ["@2 digit_at 5432 9", "0"]
+- id: to_binary
+  category: string
+  prompt: |
+    Write `: to_binary:str n:int` returning the binary form of a non-negative integer as text without leading zeros ("0" for 0).
+  solution: |
+    : to_binary:str n:int
+        ? lt $ n 2
+            str $ n
+            sc @1 to_binary / $ n 2 str % $ n 2
+  cases:
+    - ["@1 to_binary 10", '"1010"']
+    - ["@1 to_binary 0", '"0"']
+    - ["@1 to_binary 1", '"1"']
+- id: caesar_digits
+  category: string
+  prompt: |
+    Write `: caesar_digits:str s:str k:int` where s contains only digits: replace each digit d by (d + k) modulo 10, for non-negative k, and return the result.
+  solution: |
+    I num int
+
+    : caesar_digits:str s:str k:int
+        ? = sl $ s 0
+            ""
+            sc str % + @1 int ss $ s 0 1 $ k 10 @2 caesar_digits ss $ s 1 - sl $ s 1 $ k
+  cases:
+    - ['@2 caesar_digits "1290" 3', '"4523"']
+    - ['@2 caesar_digits "" 3', '""']
+    - ['@2 caesar_digits "99" 11', '"00"']
+- id: swap_halves
+  category: string
+  prompt: |
+    Write `: swap_halves:str s:str` for a string of even length, returning its second half followed by its first half.
+  solution: |
+    : swap_halves:str s:str
+        L h / sl $ s 2
+        sc ss $ s $ h $ h ss $ s 0 $ h
+  cases:
+    - ['@1 swap_halves "abcd"', '"cdab"']
+    - ['@1 swap_halves ""', '""']
+- id: common_prefix
+  category: string
+  prompt: |
+    Write `: common_prefix:int a:str b:str` returning the length of the longest common prefix of a and b.
+  solution: |
+    : common_prefix:int a:str b:str
+        @3 cp_from $ a $ b 0
+
+    : cp_from:int a:str b:str i:int
+        ? | = $ i sl $ a = $ i sl $ b
+            $ i
+            ? = ss $ a $ i 1 ss $ b $ i 1
+                @3 cp_from $ a $ b + $ i 1
+                $ i
+  cases:
+    - ['@2 common_prefix "flower" "flow"', "4"]
+    - ['@2 common_prefix "abc" "xbc"', "0"]
+    - ['@2 common_prefix "" "a"', "0"]
+    - ['@2 common_prefix "same" "same"', "4"]
+- id: dedupe_adjacent
+  category: string
+  prompt: |
+    Write `: dedupe_adjacent:str s:str` collapsing every run of the same character into one character ("aabccc" gives "abc").
+  solution: |
+    : dedupe_adjacent:str s:str
+        ? lt sl $ s 2
+            $ s
+            L rest @1 dedupe_adjacent ss $ s 1 - sl $ s 1
+            ? = ss $ s 0 1 ss $ s 1 1
+                $ rest
+                sc ss $ s 0 1 $ rest
+  cases:
+    - ['@1 dedupe_adjacent "aabccc"', '"abc"']
+    - ['@1 dedupe_adjacent "abab"', '"abab"']
+    - ['@1 dedupe_adjacent ""', '""']
+- id: rle_encode
+  category: string
+  prompt: |
+    Write `: rle_encode:str s:str` returning the run-length encoding of s: each run becomes the character followed by its count ("aaab" gives "a3b1").
+  solution: |
+    : rle_encode:str s:str
+        @3 rle_go $ s 0 0
+
+    : rle_go:str s:str i:int run:int
+        ? = $ i sl $ s
+            ""
+            L c ss $ s $ i 1
+            ? = $ c ss $ s + $ i 1 1
+                @3 rle_go $ s + $ i 1 + $ run 1
+                sc $ c sc str + $ run 1 @3 rle_go $ s + $ i 1 0
+  cases:
+    - ['@1 rle_encode "aaab"', '"a3b1"']
+    - ['@1 rle_encode "xyz"', '"x1y1z1"']
+    - ['@1 rle_encode ""', '""']
+- id: longest_field
+  category: string
+  prompt: |
+    Write `: longest_field:int row:str n:int` where row holds n semicolon-separated fields, returning the length of the longest field.
+  solution: |
+    : longest_field:int row:str n:int
+        @4 lf_go $ row $ n 0 0
+
+    : lf_go:int row:str n:int i:int best:int
+        ? = $ i $ n
+            $ best
+            L w sl sp $ row ";" $ i
+            @4 lf_go $ row $ n + $ i 1 ? gt $ w $ best $ w $ best
+  cases:
+    - ['@2 longest_field "a;bbbb;cc" 3', "4"]
+    - ['@2 longest_field ";;" 3', "0"]
+- id: quote_wrap
+  category: string
+  prompt: |
+    Write `: quote_wrap:str s:str` returning s surrounded by double quote characters, unless it already starts with one, in which case return s unchanged.
+  solution: |
+    : quote_wrap:str s:str
+        ? = ss $ s 0 1 "\""
+            $ s
+            sc "\"" sc $ s "\""
+  cases:
+    - ['@1 quote_wrap "hi"', '"\"hi\""']
+    - ['@1 quote_wrap "\"hi\""', '"\"hi\""']
+- id: is_hex_color
+  category: string
+  prompt: |
+    Write `: is_hex_color:bool s:str` returning 1 if s is a # followed by exactly six hexadecimal digits (upper or lower case), else 0.
+  solution: |
+    : is_hex_color:bool s:str
+        sr $ s "^#[0-9A-Fa-f]{6}$"
+  cases:
+    - ['@1 is_hex_color "#1aF09b"', "1"]
+    - ['@1 is_hex_color "1aF09b"', "0"]
+    - ['@1 is_hex_color "#12345"', "0"]
+    - ['@1 is_hex_color "#12345g"', "0"]
+- id: hex_length
+  category: stdlib
+  prompt: |
+    Write `: hex_length:int h:str` decoding the hexadecimal string h with the standard library and returning the number of bytes it represents.
+  solution: |
+    I bytes from_hex
+    I bytes len
+
+    : hex_length:int h:str
+        @1 len @1 from_hex $ h
+  cases:
+    - ['@1 hex_length "00ff10"', "3"]
+    - ['@1 hex_length "41"', "1"]
+- id: b64_decode_text
+  category: stdlib
+  prompt: |
+    Write `: b64_decode_text:str s:str` decoding standard base64 text into a string, using the standard library.
+  solution: |
+    I bytes from_b64
+    I bytes to_str
+
+    : b64_decode_text:str s:str
+        @1 to_str @1 from_b64 $ s
+  cases:
+    - ['@1 b64_decode_text "aGk="', '"hi"']
+    - ['@1 b64_decode_text "TmV0IDMw"', '"Net 30"']
+- id: last_slash
+  category: stdlib
+  prompt: |
+    Write `: last_slash:int path:str` returning the byte offset of the last "/" in path, or -1 if there is none, using the standard library.
+  solution: |
+    I bytes from_str
+    I bytes rfind
+
+    : last_slash:int path:str
+        @2 rfind @1 from_str $ path @1 from_str "/"
+  cases:
+    - ['@1 last_slash "/a/b/c"', "4"]
+    - ['@1 last_slash "abc"', "-1"]
+- id: sum_versions
+  category: stdlib
+  prompt: |
+    Write `: sum_versions:int v:str` for a version such as "1.20.3": return the sum of its three numbers, converting text to integers with the standard library.
+  solution: |
+    I num int
+
+    : sum_versions:int v:str
+        + @1 int sp $ v "." 0 + @1 int sp $ v "." 1 @1 int sp $ v "." 2
+  cases:
+    - ['@1 sum_versions "1.20.3"', "24"]
+    - ['@1 sum_versions "0.0.0"', "0"]
+- id: refund_net
+  category: money
+  prompt: |
+    Write `: refund_net:money paid:money fee:money` returning paid minus fee, but never less than 💰0.
+  solution: |
+    : refund_net:money paid:money fee:money
+        ? gt $ fee $ paid
+            💰0
+            💰- $ paid $ fee
+  cases:
+    - ["@2 refund_net 💰20.00 💰3.50", "💰16.50"]
+    - ["@2 refund_net 💰2.00 💰3.50", "💰0"]
+- id: bulk_price
+  category: money
+  prompt: |
+    Write `: bulk_price:money unit:money qty:int` returning unit times qty, reduced by 10% when qty is 100 or more. Use exact money arithmetic.
+  solution: |
+    : bulk_price:money unit:money qty:int
+        L gross * $ unit $ qty
+        ? lt $ qty 100
+            $ gross
+            💰* $ gross 💰0.90
+  cases:
+    - ["@2 bulk_price 💰2.50 10", "💰25.00"]
+    - ["@2 bulk_price 💰2.50 100", "💰225.00"]
+    - ["@2 bulk_price 💰1.00 0", "💰0"]
+- id: months_to_pay
+  category: money
+  prompt: |
+    Write `: months_to_pay:int bal:money payment:money` returning how many payments are needed to bring bal to zero or below. payment is positive; a balance of zero or less needs 0.
+  solution: |
+    : months_to_pay:int bal:money payment:money
+        ? gt $ bal 💰0
+            + 1 @2 months_to_pay 💰- $ bal $ payment $ payment
+            0
+  cases:
+    - ["@2 months_to_pay 💰100.00 💰30.00", "4"]
+    - ["@2 months_to_pay 💰90.00 💰30.00", "3"]
+    - ["@2 months_to_pay 💰0 💰5.00", "0"]
+- id: receipt_line
+  category: money
+  prompt: |
+    Write `: receipt_line:str item:str qty:int unit:money` returning text like "2 x tea = 5.0000": the quantity, " x ", the item, " = ", and qty times unit formatted with four decimals.
+  solution: |
+    : receipt_line:str item:str qty:int unit:money
+        sc str $ qty sc " x " sc $ item sc " = " 💰str * $ unit $ qty
+  cases:
+    - ['@3 receipt_line "tea" 2 💰2.50', '"2 x tea = 5.0000"']
+    - ['@3 receipt_line "nut" 0 💰1.00', '"0 x nut = 0.0000"']
+- id: http_family
+  category: control
+  prompt: |
+    Write `: http_family:str code:int` returning "success" for 200-299, "redirect" for 300-399, "client" for 400-499, "server" for 500-599, and "other" otherwise.
+  solution: |
+    : http_family:str code:int
+        match / $ code 100 4
+            2 "success"
+            3 "redirect"
+            4 "client"
+            5 "server"
+            "other"
+  cases:
+    - ["@1 http_family 204", '"success"']
+    - ["@1 http_family 301", '"redirect"']
+    - ["@1 http_family 599", '"server"']
+    - ["@1 http_family 700", '"other"']
+- id: rps_winner
+  category: control
+  prompt: |
+    Write `: rps_winner:int a:int b:int` for rock-paper-scissors with 0=rock, 1=paper, 2=scissors: return 0 for a tie, 1 if a wins, 2 if b wins.
+  solution: |
+    : rps_winner:int a:int b:int
+        % + - $ a $ b 3 3
+  cases:
+    - ["@2 rps_winner 1 0", "1"]
+    - ["@2 rps_winner 0 1", "2"]
+    - ["@2 rps_winner 2 2", "0"]
+    - ["@2 rps_winner 0 2", "1"]
+- id: retry_value
+  category: control
+  prompt: |
+    Write `: retry_value:int x:int` that evaluates 100 / x inside a trap and returns -1 if it panics (for example, when x is 0).
+  solution: |
+    : retry_value:int x:int
+        ^ / 100 $ x -1
+  cases:
+    - ["@1 retry_value 5", "20"]
+    - ["@1 retry_value 0", "-1"]
+- id: elevator_step
+  category: control
+  prompt: |
+    Write `: elevator_step:int floor:int target:int` returning the next floor when moving one floor toward target, or floor when already there.
+  solution: |
+    : elevator_step:int floor:int target:int
+        ? lt $ floor $ target
+            + $ floor 1
+            ? gt $ floor $ target
+                - $ floor 1
+                $ floor
+  cases:
+    - ["@2 elevator_step 3 7", "4"]
+    - ["@2 elevator_step 3 1", "2"]
+    - ["@2 elevator_step 3 3", "3"]
+- id: total_distance
+  category: shape
+  prompt: |
+    Declare the shape `# Leg city:str km:int` exactly as written, then write `: total_distance:int legs:Leg` returning the sum of km over all rows whose km is not negative.
+  solution: |
+    # Leg city:str km:int
+
+    : td_from:int legs:Leg i:int
+        ? = $ i sl $ legs
+            0
+            L k G $ legs km $ i
+            + ? lt $ k 0 0 $ k @2 td_from $ legs + $ i 1
+
+    : total_distance:int legs:Leg
+        @2 td_from $ legs 0
+  tests_raw: |
+    M "test" "sum" : zz_hidden_0:int
+        L l N Leg 3
+        . S $ l city 0 "a"
+        . S $ l km 0 10
+        . S $ l city 1 "b"
+        . S $ l km 1 -4
+        . S $ l city 2 "c"
+        . S $ l km 2 5
+        ? = @1 total_distance $ l 15
+            0
+            ! "expected 15"
+- id: is_sorted_col
+  category: shape
+  prompt: |
+    Declare the shape `# Reading at_ms:int` exactly as written, then write `: is_sorted_col:bool r:Reading` returning 1 if the at_ms column never decreases from one row to the next, else 0.
+  solution: |
+    # Reading at_ms:int
+
+    : is_from:bool r:Reading i:int
+        ? lt + $ i 1 sl $ r
+            ? gt G $ r at_ms $ i G $ r at_ms + $ i 1
+                0
+                @2 is_from $ r + $ i 1
+            1
+
+    : is_sorted_col:bool r:Reading
+        @2 is_from $ r 0
+  tests_raw: |
+    M "test" "sorted" : zz_hidden_0:int
+        L r N Reading 3
+        . S $ r at_ms 0 1
+        . S $ r at_ms 1 1
+        . S $ r at_ms 2 9
+        ? = @1 is_sorted_col $ r 1
+            0
+            ! "expected sorted"
+    M "test" "unsorted" : zz_hidden_1:int
+        L r N Reading 2
+        . S $ r at_ms 0 5
+        . S $ r at_ms 1 2
+        ? = @1 is_sorted_col $ r 0
+            0
+            ! "expected unsorted"
+- id: negate_deltas
+  category: shape
+  prompt: |
+    Declare the shape `# Move delta:int` exactly as written, then write `: negate_deltas:Move m:Move` returning an instance with the sign of every delta flipped.
+  solution: |
+    # Move delta:int
+
+    : nd_neg:int d:int
+        - 0 $ d
+
+    : negate_deltas:Move m:Move
+        map $ m "delta" nd_neg
+  tests_raw: |
+    M "test" "negated" : zz_hidden_0:int
+        L m N Move 2
+        . S $ m delta 0 5
+        . S $ m delta 1 -3
+        L o @1 negate_deltas $ m
+        ? & = G $ o delta 0 -5 = G $ o delta 1 3
+            0
+            ! "expected -5 3"
+- id: active_names
+  category: shape
+  prompt: |
+    Declare the shape `# User name:str active:int` exactly as written, then write `: active_names:str u:User` returning the names of the rows whose active is 1, in order, each followed by a single "/".
+  solution: |
+    # User name:str active:int
+
+    : an_from:str u:User i:int
+        ? = $ i sl $ u
+            ""
+            sc ? = G $ u active $ i 1 sc G $ u name $ i "/" "" @2 an_from $ u + $ i 1
+
+    : active_names:str u:User
+        @2 an_from $ u 0
+  tests_raw: |
+    M "test" "names" : zz_hidden_0:int
+        L u N User 3
+        . S $ u name 0 "ann"
+        . S $ u active 0 1
+        . S $ u name 1 "bob"
+        . S $ u active 1 0
+        . S $ u name 2 "cy"
+        . S $ u active 2 1
+        ? = @1 active_names $ u "ann/cy/"
+            0
+            ! "expected ann/cy/"
+- id: countdown_rows
+  category: shape
+  prompt: |
+    Declare the shape `# Tick left:int` exactly as written, then write `: countdown_rows:Tick n:int` returning a new instance with n rows where left counts down from n to 1.
+  solution: |
+    # Tick left:int
+
+    : cr_fill:Tick t:Tick i:int n:int
+        ? = $ i $ n
+            $ t
+            . S $ t left $ i - $ n $ i
+              @3 cr_fill $ t + $ i 1 $ n
+
+    : countdown_rows:Tick n:int
+        L t N Tick $ n
+        @3 cr_fill $ t 0 $ n
+  tests_raw: |
+    M "test" "rows" : zz_hidden_0:int
+        L t @1 countdown_rows 3
+        ? & = sl $ t 3 & = G $ t left 0 3 = G $ t left 2 1
+            0
+            ! "expected 3 2 1"
+- id: json_flag
+  category: json
+  prompt: |
+    Write `: json_flag:str js:str` for a JSON object with an integer field "retries": return "again" when it is above 0, else "stop". Use the standard library.
+  solution: |
+    I json parse
+    I json get_int
+
+    : json_flag:str js:str
+        L d @1 parse $ js
+        ? gt @2 get_int $ d "retries" 0
+            "again"
+            "stop"
+  cases:
+    - ['@1 json_flag "{\"retries\":2}"', '"again"']
+    - ['@1 json_flag "{\"retries\":0}"', '"stop"']
+- id: json_last_id
+  category: json
+  prompt: |
+    Write `: json_last_id:int js:str` for a JSON object whose "rows" array holds objects with an integer "id": return the id of the last element, or -1 when the array is empty. Use the standard library.
+  solution: |
+    I json parse
+    I json get_arr
+    I json arr_len
+    I json arr_get
+    I json get_int
+
+    : json_last_id:int js:str
+        L d @1 parse $ js
+        L a @2 get_arr $ d "rows"
+        L n @1 arr_len $ a
+        ? = $ n 0
+            -1
+            @2 get_int @2 arr_get $ a - $ n 1 "id"
+  cases:
+    - ['@1 json_last_id "{\"rows\":[{\"id\":4},{\"id\":9}]}"', "9"]
+    - ['@1 json_last_id "{\"rows\":[]}"', "-1"]
