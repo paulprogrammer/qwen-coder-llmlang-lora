@@ -43,6 +43,6 @@ mkdir -p data/external/lcb data/external/soi
   https://huggingface.co/datasets/bigcode/self-oss-instruct-sc2-exec-filter-50k/resolve/main/data/train-00000-of-00001.parquet
 
 echo "== Toolchain check"
-command -v llmlang >/dev/null || { echo "llmlang not on PATH (build ../llmlang)"; exit 1; }
+eval "$("$ROOT/scripts/build_compiler.sh")"   # pinned in data_src/llmlang.commit
 llmlang --help | head -1
 uv run python scripts/verify_tasks.py | tail -1

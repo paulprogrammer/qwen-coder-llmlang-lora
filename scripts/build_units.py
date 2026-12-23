@@ -29,10 +29,12 @@ from transformers import AutoTokenizer
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "lib"))
-from llmharness import load_tasks  # noqa: E402
+from llmharness import holdout_tasks  # noqa: E402
+from syntax import migrate  # noqa: E402
 
 PROJ = ROOT.parent
-LLMLANG, DOCS = PROJ / "llmlang", PROJ / "llmlang-docs"
+# The compiler repo is read from the pinned build, not the live checkout.
+LLMLANG, DOCS = (ROOT / "work" / "llmlang").resolve(), PROJ / "llmlang-docs"
 PEPPER = PROJ / "pepperminto-enhanced" / "services"
 PPL_HELDOUT = [PEPPER / "knowledge/knowledge.llm",
                DOCS / "rosetta/08-bounded-channel/llmlang/main.llm",
@@ -143,7 +145,7 @@ def join(blocks: list[dict]) -> str:
 
 def holdout_functions() -> tuple[set[str], list[list[str]]]:
     names, bodies = set(), []
-    for t in load_tasks():
+    for t in holdout_tasks():
         names.add(t["id"])
         code = t.get("reference") or t.get("solution") or ""
         bodies += [b["text"] for b in blocks_of(code) if b["kind"] == "fn"]
@@ -164,20 +166,25 @@ def is_near_copy(text: str, held: list[list[str]]) -> bool:
     return False
 
 
+def label(p: Path) -> str:
+    return f"llmlang/{p.relative_to(LLMLANG)}" if p.is_relative_to(LLMLANG) else str(p.relative_to(PROJ))
+
+
 def corpus_files() -> list[tuple[Path, str]]:
     held_paths = {str(p.relative_to(PROJ)) for p in PPL_HELDOUT}
-    held_hash = {norm_hash(p.read_text()) for p in PPL_HELDOUT}
+    held_hash = {norm_hash(migrate(p.read_text())) for p in PPL_HELDOUT}
     for t in json.loads((ROOT / "eval/programs/tasks.json").read_text()):
         if t["mode"] == "harness":
             p = LLMLANG / t["source"]
-            held_paths.add(str(p.relative_to(PROJ)))
-            held_hash.add(norm_hash(p.read_text()))
+            held_paths.add(f"llmlang/{t['source']}")
+            held_hash.add(norm_hash(migrate(p.read_text())))
     out, seen = [], set()
     for base in (LLMLANG, DOCS, PEPPER):
         for p in sorted(base.rglob("*.llm")):
-            if SKIP_DIRS & set(p.parts):
+            if SKIP_DIRS & set(p.relative_to(base).parts):
                 continue
-            src, rel = p.read_text(errors="replace"), str(p.relative_to(PROJ))
+            src = migrate(p.read_text(errors="replace"))
+            rel = label(p)
             h = norm_hash(src)
             if h in seen or rel in held_paths or h in held_hash:
                 continue
@@ -191,7 +198,7 @@ def main() -> None:
     held_names, held_bodies = holdout_functions()
     units, stats, dropped = [], collections.Counter(), []
     for path, src in corpus_files():
-        rel = str(path.relative_to(PROJ))
+        rel = label(path)
         if re.search(r"\^\d", src):  # de Bruijn-index style, not idiomatic
             stats["skip_file:debruijn"] += 1
             continue
@@ -242,7 +249,7 @@ def main() -> None:
     heldout_dir = ROOT / "data" / "heldout"
     heldout_dir.mkdir(parents=True, exist_ok=True)
     for p in PPL_HELDOUT:
-        (heldout_dir / f"{p.parent.parent.name}__{p.parent.name}__{p.name}").write_text(p.read_text())
+        (heldout_dir / f"{p.parent.parent.name}__{p.parent.name}__{p.name}").write_text(migrate(p.read_text()))
     (ROOT / "data" / "units.jsonl").write_text("".join(json.dumps(u) + "\n" for u in units))
     manifest = {"stats": dict(stats), "files": len({u["source"] for u in units}),
                 "code_tokens": sum(ntok(u["code"]) for u in units),

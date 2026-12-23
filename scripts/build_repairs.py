@@ -22,7 +22,7 @@ from llmharness import diagnostic_of  # noqa: E402
 from build_units import blocks_of, holdout_functions, is_near_copy  # noqa: E402
 from run_llmlang_eval import SYSTEM_BASE  # noqa: E402
 
-NEG = ROOT.parent / "llmlang" / "tests" / "lang" / "negative"
+NEG = ROOT / "work" / "llmlang" / "tests" / "lang" / "negative"
 ASK = "Fix it. Reply with exactly one ```llm fenced code block containing the corrected module."
 
 

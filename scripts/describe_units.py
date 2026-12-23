@@ -56,7 +56,7 @@ LEGEND = """llmlang is prefix notation: the operator comes first, then its opera
 - `? cond a b` is if/else. `match x N pat val ... default` is a switch.
 - `R x` returns early. `! "msg"` panics with msg. `^ expr fallback` evaluates expr and, if it panics, gives fallback.
 - `= a b` equality, `lt a b` is a < b, `gt a b` is a > b, `<` less than, `&` and, `|` or, `~` not.
-- `+ - * /` are arithmetic; `%+ %- %* %/` are money arithmetic; `%12.50` is a money literal; `%str` formats money.
+- `+ - * /` are arithmetic and `% a b` is the remainder; `💰+ 💰- 💰* 💰/` are money arithmetic; `💰12.50` is a money literal; `💰str` formats money.
 - Loops are written as recursion: an index parameter i and a limit n mean "for i up to but not including n"; acc is an accumulator.
 - `# Shape f:t g:t` declares a columnar table type. `N Shape n` allocates n rows.
   `G $ t f i` reads field f of row i. `S $ t f i v` sets field f of row i to v. `sl $ t` is the row count.
@@ -85,7 +85,7 @@ PROG_ASK = """Describe what this program does, so that a programmer could rewrit
 - Describe only what the code shows. Do not add advice.
 Reply with the description only, starting with a lowercase verb such as "prints" or "opens"."""
 
-LEAK = re.compile(r"```|@\d|\$ \w|\bllmlang\b|\bprefix\b|\bborrow|\bG \$|\bN [A-Z]\w+ \d|\bsc \"")
+LEAK = re.compile(r"```|💰|@\d|\$ \w|\bllmlang\b|\bprefix\b|\bborrow|\bG \$|\bN [A-Z]\w+ \d|\bsc \"")
 
 
 def key(u: dict) -> str:

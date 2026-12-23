@@ -12,7 +12,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LLMLANG = ROOT.parent / "llmlang"
+LLMLANG = ROOT / "work" / "llmlang"
 # Network, stdin, file I/O, wall-clock time, and Postgres are excluded.
 # In-memory SQLite and env reads are deterministic under a clean environment.
 NONDET = re.compile(r"(^|\s)(tn|tns|tz|tn\+|tn-|http|srv|rt|hdr|fo|\()(?=\s|$)|I io stdin|I http|"

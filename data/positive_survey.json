@@ -16,7 +16,7 @@
     "def_lines": 10,
     "main_lines": 20,
     "status": "build_failed",
-    "error": "E017 (/home/paul/PROJ/llmlang/tests/lang/ap_import_test.llm:8): module 'lib_ap' interface (lib_ap.llmi) not found in import paths; pass -I <path>\nError: llmlang failed to compile /home/paul/PROJ/llmlang/tests/lang/ap_import_test.llm\n"
+    "error": "E017 (/home/paul/PROJ/qwen-coder-lora/work/llmlang/tests/lang/ap_import_test.llm:8): module 'lib_ap' interface (lib_ap.llmi) not found in import paths; pass -I <path>\nError: llmlang failed to compile /home/paul/PROJ/qwen-coder-lora/work/llmlang/tests/lang/ap_import_test.llm\n"
   },
   {
     "path": "tests/lang/business.llm",
@@ -27,11 +27,7 @@
     "main_lines": 28,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 5,
-    "used": 2,
-    "mutants": 2,
-    "caught": 2
+    "silent": true
   },
   {
     "path": "tests/lang/bytes_test.llm",
@@ -51,11 +47,7 @@
     "main_lines": 7,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 1,
-    "used": 0,
-    "mutants": 0,
-    "caught": 0
+    "silent": true
   },
   {
     "path": "tests/lang/complex_ownership.llm",
@@ -66,11 +58,7 @@
     "main_lines": 7,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 3,
-    "used": 3,
-    "mutants": 3,
-    "caught": 3
+    "silent": true
   },
   {
     "path": "tests/lang/complex_soa_transform.llm",
@@ -81,11 +69,7 @@
     "main_lines": 25,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 3,
-    "used": 2,
-    "mutants": 2,
-    "caught": 2
+    "silent": true
   },
   {
     "path": "tests/lang/crypto_test.llm",
@@ -96,11 +80,7 @@
     "main_lines": 19,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 3,
-    "used": 0,
-    "mutants": 0,
-    "caught": 0
+    "silent": true
   },
   {
     "path": "tests/lang/db_helpers_test.llm",
@@ -111,11 +91,7 @@
     "main_lines": 18,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 0,
-    "used": 7,
-    "mutants": 9,
-    "caught": 4
+    "silent": true
   },
   {
     "path": "tests/lang/db_v2_sqlite_test.llm",
@@ -126,11 +102,7 @@
     "main_lines": 36,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 0,
-    "used": 0,
-    "mutants": 0,
-    "caught": 0
+    "silent": true
   },
   {
     "path": "tests/lang/early_return_match_test.llm",
@@ -159,11 +131,7 @@
     "main_lines": 7,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 4,
-    "used": 1,
-    "mutants": 1,
-    "caught": 0
+    "silent": true
   },
   {
     "path": "tests/lang/fetch_ssrf_test.llm",
@@ -192,11 +160,7 @@
     "main_lines": 104,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 0,
-    "used": 6,
-    "mutants": 6,
-    "caught": 5
+    "silent": true
   },
   {
     "path": "tests/lang/fn_result_shape_test.llm",
@@ -207,11 +171,7 @@
     "main_lines": 7,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 0,
-    "used": 1,
-    "mutants": 1,
-    "caught": 1
+    "silent": true
   },
   {
     "path": "tests/lang/http_db_test.llm",
@@ -311,7 +271,7 @@
     "def_lines": 7,
     "main_lines": 9,
     "status": "build_failed",
-    "error": "E017 (/home/paul/PROJ/llmlang/tests/lang/import_verify.llm:5): module 'lib_math' interface (lib_math.llmi) not found in import paths; pass -I <path>\nError: llmlang failed to compile /home/paul/PROJ/llmlang/tests/lang/import_verify.llm\n"
+    "error": "E017 (/home/paul/PROJ/qwen-coder-lora/work/llmlang/tests/lang/import_verify.llm:5): module 'lib_math' interface (lib_math.llmi) not found in import paths; pass -I <path>\nError: llmlang failed to compile /home/paul/PROJ/qwen-coder-lora/work/llmlang/tests/lang/import_verify.llm\n"
   },
   {
     "path": "tests/lang/json_row_pack_test.llm",
@@ -331,11 +291,7 @@
     "main_lines": 17,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 3,
-    "used": 0,
-    "mutants": 0,
-    "caught": 0
+    "silent": true
   },
   {
     "path": "tests/lang/json_test.llm",
@@ -346,11 +302,7 @@
     "main_lines": 46,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 8,
-    "used": 0,
-    "mutants": 0,
-    "caught": 0
+    "silent": true
   },
   {
     "path": "tests/lang/lib_ap.llm",
@@ -388,11 +340,7 @@
     "main_lines": 6,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 5,
-    "used": 0,
-    "mutants": 0,
-    "caught": 0
+    "silent": true
   },
   {
     "path": "tests/lang/multiline_raw_string_test.llm",
@@ -412,11 +360,7 @@
     "main_lines": 31,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 0,
-    "used": 4,
-    "mutants": 4,
-    "caught": 4
+    "silent": true
   },
   {
     "path": "tests/lang/negative_numbers_test.llm",
@@ -427,11 +371,7 @@
     "main_lines": 26,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 0,
-    "used": 2,
-    "mutants": 2,
-    "caught": 2
+    "silent": true
   },
   {
     "path": "tests/lang/otel_async_test.llm",
@@ -451,11 +391,7 @@
     "main_lines": 5,
     "status": "ok",
     "stdout": "Fib 20: 6765\n",
-    "silent": false,
-    "asserts": 0,
-    "used": 1,
-    "mutants": 1,
-    "caught": 1
+    "silent": false
   },
   {
     "path": "tests/lang/patch_test.llm",
@@ -464,7 +400,7 @@
     "n_shapes": 1,
     "def_lines": 1,
     "main_lines": 1,
-    "status": "exit_200"
+    "status": "exit_24"
   },
   {
     "path": "tests/lang/prune_concat_test.llm",
@@ -475,11 +411,18 @@
     "main_lines": 3,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 1,
-    "used": 1,
-    "mutants": 1,
-    "caught": 1
+    "silent": true
+  },
+  {
+    "path": "tests/lang/python_modulo_test.llm",
+    "lines": 33,
+    "n_defs": 2,
+    "n_shapes": 0,
+    "def_lines": 10,
+    "main_lines": 21,
+    "status": "ok",
+    "stdout": "",
+    "silent": true
   },
   {
     "path": "tests/lang/query_shape_infer_test.llm",
@@ -490,11 +433,7 @@
     "main_lines": 9,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 0,
-    "used": 0,
-    "mutants": 0,
-    "caught": 0
+    "silent": true
   },
   {
     "path": "tests/lang/query_shape_prune_test.llm",
@@ -505,11 +444,7 @@
     "main_lines": 9,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 0,
-    "used": 0,
-    "mutants": 0,
-    "caught": 0
+    "silent": true
   },
   {
     "path": "tests/lang/regex_cache_test.llm",
@@ -520,11 +455,7 @@
     "main_lines": 44,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 10,
-    "used": 1,
-    "mutants": 1,
-    "caught": 1
+    "silent": true
   },
   {
     "path": "tests/lang/remit_import_test.llm",
@@ -534,22 +465,18 @@
     "def_lines": 39,
     "main_lines": 3,
     "status": "build_failed",
-    "error": "E017 (/home/paul/PROJ/llmlang/tests/lang/remit_import_test.llm:5): module 'lib_remit' interface (lib_remit.llmi) not found in import paths; pass -I <path>\nError: llmlang failed to compile /home/paul/PROJ/llmlang/tests/lang/remit_import_test.llm\n"
+    "error": "E017 (/home/paul/PROJ/qwen-coder-lora/work/llmlang/tests/lang/remit_import_test.llm:5): module 'lib_remit' interface (lib_remit.llmi) not found in import paths; pass -I <path>\nError: llmlang failed to compile /home/paul/PROJ/qwen-coder-lora/work/llmlang/tests/lang/remit_import_test.llm\n"
   },
   {
     "path": "tests/lang/security_bounds_arith_test.llm",
-    "lines": 99,
-    "n_defs": 8,
+    "lines": 111,
+    "n_defs": 9,
     "n_shapes": 2,
-    "def_lines": 34,
-    "main_lines": 63,
+    "def_lines": 37,
+    "main_lines": 72,
     "status": "ok",
     "stdout": "security-test-span-1\n",
-    "silent": false,
-    "asserts": 24,
-    "used": 8,
-    "mutants": 8,
-    "caught": 8
+    "silent": false
   },
   {
     "path": "tests/lang/set_borrow_uaf_test.llm",
@@ -560,11 +487,7 @@
     "main_lines": 10,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 0,
-    "used": 0,
-    "mutants": 0,
-    "caught": 0
+    "silent": true
   },
   {
     "path": "tests/lang/simd_perf_test.llm",
@@ -575,11 +498,7 @@
     "main_lines": 23,
     "status": "ok",
     "stdout": "1",
-    "silent": false,
-    "asserts": 0,
-    "used": 2,
-    "mutants": 2,
-    "caught": 2
+    "silent": false
   },
   {
     "path": "tests/lang/simple.llm",
@@ -590,11 +509,7 @@
     "main_lines": 1,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 0,
-    "used": 0,
-    "mutants": 0,
-    "caught": 0
+    "silent": true
   },
   {
     "path": "tests/lang/stdin_multiline_test.llm",
@@ -614,11 +529,7 @@
     "main_lines": 46,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 13,
-    "used": 0,
-    "mutants": 0,
-    "caught": 0
+    "silent": true
   },
   {
     "path": "tests/lang/strings.llm",
@@ -629,11 +540,7 @@
     "main_lines": 29,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 16,
-    "used": 0,
-    "mutants": 0,
-    "caught": 0
+    "silent": true
   },
   {
     "path": "tests/lang/structured_fan_pmap_test.llm",
@@ -644,11 +551,7 @@
     "main_lines": 49,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 0,
-    "used": 4,
-    "mutants": 4,
-    "caught": 0
+    "silent": true
   },
   {
     "path": "tests/lang/structured_par_test.llm",
@@ -659,11 +562,7 @@
     "main_lines": 42,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 0,
-    "used": 4,
-    "mutants": 4,
-    "caught": 2
+    "silent": true
   },
   {
     "path": "tests/lang/temporal.llm",
@@ -674,11 +573,7 @@
     "main_lines": 4,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 3,
-    "used": 0,
-    "mutants": 0,
-    "caught": 0
+    "silent": true
   },
   {
     "path": "tests/lang/typed_channels_test.llm",
@@ -689,11 +584,7 @@
     "main_lines": 37,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 0,
-    "used": 4,
-    "mutants": 5,
-    "caught": 0
+    "silent": true
   },
   {
     "path": "tests/lang/typed_params_test.llm",
@@ -704,11 +595,7 @@
     "main_lines": 35,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 0,
-    "used": 10,
-    "mutants": 10,
-    "caught": 10
+    "silent": true
   },
   {
     "path": "tests/lang/typed_shapes_test.llm",
@@ -719,11 +606,7 @@
     "main_lines": 27,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 0,
-    "used": 2,
-    "mutants": 2,
-    "caught": 2
+    "silent": true
   },
   {
     "path": "tests/lang/leak/borrowed_to_owned_params.llm",
@@ -734,11 +617,7 @@
     "main_lines": 3,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 0,
-    "used": 1,
-    "mutants": 7,
-    "caught": 6
+    "silent": true
   },
   {
     "path": "tests/lang/leak/cell_ownership.llm",
@@ -749,11 +628,7 @@
     "main_lines": 3,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 0,
-    "used": 1,
-    "mutants": 3,
-    "caught": 3
+    "silent": true
   },
   {
     "path": "tests/lang/leak/db_rows_param.llm",
@@ -764,11 +639,7 @@
     "main_lines": 8,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 0,
-    "used": 1,
-    "mutants": 4,
-    "caught": 4
+    "silent": true
   },
   {
     "path": "tests/lang/leak/early_return_match_leak.llm",
@@ -779,11 +650,7 @@
     "main_lines": 3,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 1,
-    "used": 1,
-    "mutants": 2,
-    "caught": 2
+    "silent": true
   },
   {
     "path": "tests/lang/leak/join_shared_cells.llm",
@@ -794,11 +661,7 @@
     "main_lines": 10,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 0,
-    "used": 1,
-    "mutants": 1,
-    "caught": 1
+    "silent": true
   },
   {
     "path": "tests/lang/leak/json_children.llm",
@@ -809,11 +672,7 @@
     "main_lines": 3,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 0,
-    "used": 1,
-    "mutants": 4,
-    "caught": 4
+    "silent": true
   },
   {
     "path": "tests/lang/leak/json_row_pack.llm",
@@ -824,11 +683,7 @@
     "main_lines": 3,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 0,
-    "used": 1,
-    "mutants": 2,
-    "caught": 2
+    "silent": true
   },
   {
     "path": "tests/lang/leak/len_of_temporary.llm",
@@ -839,11 +694,7 @@
     "main_lines": 4,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 0,
-    "used": 1,
-    "mutants": 1,
-    "caught": 1
+    "silent": true
   },
   {
     "path": "tests/lang/leak/panic_unwind.llm",
@@ -854,11 +705,7 @@
     "main_lines": 4,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 0,
-    "used": 1,
-    "mutants": 14,
-    "caught": 13
+    "silent": true
   },
   {
     "path": "tests/lang/leak/regex_cache_leak.llm",
@@ -869,11 +716,7 @@
     "main_lines": 6,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 3,
-    "used": 1,
-    "mutants": 1,
-    "caught": 0
+    "silent": true
   },
   {
     "path": "tests/lang/leak/result_set_cells.llm",
@@ -884,11 +727,7 @@
     "main_lines": 30,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 0,
-    "used": 2,
-    "mutants": 2,
-    "caught": 2
+    "silent": true
   },
   {
     "path": "tests/lang/leak/returned_instance_param.llm",
@@ -899,26 +738,18 @@
     "main_lines": 3,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 0,
-    "used": 1,
-    "mutants": 4,
-    "caught": 3
+    "silent": true
   },
   {
     "path": "tests/lang/leak/security_unwind_and_emit.llm",
-    "lines": 32,
-    "n_defs": 2,
+    "lines": 41,
+    "n_defs": 3,
     "n_shapes": 1,
-    "def_lines": 14,
-    "main_lines": 16,
+    "def_lines": 19,
+    "main_lines": 20,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 2,
-    "used": 2,
-    "mutants": 2,
-    "caught": 2
+    "silent": true
   },
   {
     "path": "tests/lang/leak/soa_refcount_ops.llm",
@@ -929,11 +760,7 @@
     "main_lines": 3,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 0,
-    "used": 1,
-    "mutants": 5,
-    "caught": 4
+    "silent": true
   },
   {
     "path": "tests/lang/leak/str_eq_leak.llm",
@@ -944,11 +771,7 @@
     "main_lines": 3,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 1,
-    "used": 1,
-    "mutants": 2,
-    "caught": 2
+    "silent": true
   },
   {
     "path": "tests/lang/leak/structured_concurrency_leak.llm",
@@ -959,11 +782,7 @@
     "main_lines": 55,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 0,
-    "used": 5,
-    "mutants": 5,
-    "caught": 1
+    "silent": true
   },
   {
     "path": "tests/lang/leak/typed_params.llm",
@@ -974,11 +793,7 @@
     "main_lines": 5,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 0,
-    "used": 1,
-    "mutants": 6,
-    "caught": 6
+    "silent": true
   },
   {
     "path": "tests/lang/leak/unset_fields.llm",
@@ -989,11 +804,7 @@
     "main_lines": 17,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 0,
-    "used": 0,
-    "mutants": 0,
-    "caught": 0
+    "silent": true
   },
   {
     "path": "tests/lang/leak/user_fn_borrows.llm",
@@ -1004,11 +815,7 @@
     "main_lines": 6,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 0,
-    "used": 1,
-    "mutants": 4,
-    "caught": 3
+    "silent": true
   },
   {
     "path": "tests/lang/leak/user_fn_ownership.llm",
@@ -1019,10 +826,6 @@
     "main_lines": 10,
     "status": "ok",
     "stdout": "",
-    "silent": true,
-    "asserts": 0,
-    "used": 4,
-    "mutants": 4,
-    "caught": 4
+    "silent": true
   }
 ]

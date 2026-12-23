@@ -9,9 +9,19 @@
   "text": "Compute the total credit balance by iterating from index `i` up to but not including `n`, adding each invoice amount to a running total stored in `bal`. Return the final accumulated balance. Handle cases where `i` is less than `n` by recursively calling `credit_loop` with incremented `i`. Edge case: if `i` equals or exceeds `n`, return the current balance without further recursion.",
   "reviewed": false
  },
+ "cb59595a7120768a": {
+  "id": "llmlang-docs/examples/money_precision.llm#credit_loop:function",
+  "text": "Compute the total of a series of invoices by iterating from index `i` up to but not including `n`, adding each invoice amount to an initial balance `bal`. Return the final computed total. Handle cases where `i` is less than `n` by recursively calling itself with incremented `i`. Edge case: if `i` equals or exceeds `n`, return the current balance without further recursion.",
+  "reviewed": false
+ },
  "92ce2d6d45ac196d": {
   "id": "llmlang-docs/examples/money_precision.llm#debit_loop:function",
   "text": "Compute the total debit amount from a balance over a range of indices. Handle cases where the index is less than the limit. Insert the computed total into the `invoice_total` variable. Return the final balance after processing all indices.",
+  "reviewed": false
+ },
+ "37a91d940e43ab01": {
+  "id": "llmlang-docs/examples/money_precision.llm#debit_loop:function",
+  "text": "Compute the total debit amount from a balance over a range of indices. Handle the case where the index is less than the limit. Insert the computed debit into the invoice total. Return the updated balance.",
   "reviewed": false
  },
  "76066a024d8c3a0b": {
@@ -19,9 +29,19 @@
   "text": "Compute the total amount of an invoice by adding a fixed fee, a per-item charge, and tax based on the item price. The function takes no parameters and returns a monetary value. Constants include a 10% fee, a $19.90 item price, and an 8.50% tax rate. Edge cases involve negative item prices resulting in a zero total.",
   "reviewed": false
  },
+ "1bf49261c40453ff": {
+  "id": "llmlang-docs/examples/money_precision.llm#invoice_total:function",
+  "text": "Compute the total amount of an invoice by adding a fixed fee, a base item cost, and a tax calculated as 8.5% of the item cost. The function takes no parameters and returns a monetary value representing the total invoice amount.",
+  "reviewed": false
+ },
  "b108512e67f707fd": {
   "id": "llmlang-docs/examples/money_precision.llm#main:program",
   "text": "prints the result of a series of financial calculations for fees, credits, debits, and a final balance check. uses constants like `0.10`, `0.20`, `0.0850`, and `218915.00`. performs operations such as adding fees, calculating taxes on items, iterating through credit and debit loops, and checking if the final balance is zero. prints whether each calculation result matches expected values in a human-readable format.",
+  "reviewed": false
+ },
+ "2a030b94606a5fbc": {
+  "id": "llmlang-docs/examples/money_precision.llm#main:program",
+  "text": "prints the result of applying a series of operations to calculate fees, credits, and debits on an initial balance, verifying the accuracy of each step and printing the final results. uses constants for fee amounts and initial balance, performs calculations iteratively using loops, and compares results with expected values. outputs whether each operation was performed correctly as \"true\" or \"false\".",
   "reviewed": false
  },
  "cede23097eafe2cb": {
@@ -144,6 +164,16 @@
   "text": "Compute the fee for a quantity of items based on a discounted price. If the quantity is less than 5, apply a 25% discount; otherwise, apply a 50% discount. The function takes three parameters: `discounted` (the discounted price), `qty` (the quantity of items). Constants include 3 and 100 for the first discount calculation, and 2 and 100 for the second discount calculation. Edge cases include when `qty` is less than 5.",
   "reviewed": false
  },
+ "2e841f17c23ff653": {
+  "id": "llmlang-docs/rosetta/02-sqlite-ledger/llmlang/main.llm#fill_accounts:function",
+  "text": "Return a table of accounts filled with data based on the provided index and count. Each account's ID is set to the current index value, region is determined by calling `region_for` with the ID, tier is determined by calling `tier_for` with the ID, and balance_cents is calculated using a formula involving the ID. If the index is less than the count, recursively call `fill_accounts` with the next index until all accounts are filled.",
+  "reviewed": false
+ },
+ "1c27ec7733644fc1": {
+  "id": "llmlang-docs/rosetta/02-sqlite-ledger/llmlang/main.llm#fill_orders_batch:function",
+  "text": "Return a batch of filled orders based on given parameters. Compute order details such as account ID, SKU, quantity, unit cents, status, and created day using provided base ID and index. Handle cases where index is less than count by recursively calling itself until all indices are processed. Insert each computed order into the batch table.",
+  "reviewed": false
+ },
  "4dbbd6981122211c": {
   "id": "llmlang-docs/rosetta/02-sqlite-ledger/llmlang/main.llm#flag_order:function",
   "text": "Handle an order by setting its status to 'flagged' in the database using the provided order ID. The function takes two parameters: `db` (a database handle) and `oid` (the order ID). It updates the 'orders' table, specifically targeting the row where the 'id' column matches the given `oid`, by setting the 'status' column to 'flagged'. If successful, it returns without any additional output.",
@@ -189,6 +219,11 @@
   "text": "Return a status code indicating success after executing SQL commands to delete cancelled orders from the `orders` table in the database. The function takes a database handle as a parameter and performs the following steps: begin a transaction, delete rows where the order status is 'cancelled', commit the transaction, and return 0 to indicate successful execution.",
   "reviewed": false
  },
+ "11bb2e8f1b6d97fa": {
+  "id": "llmlang-docs/rosetta/02-sqlite-ledger/llmlang/main.llm#region_for:function",
+  "text": "Return a string representing the region based on an integer ID. Handle IDs 0 through 3 by returning \"us-east\", \"us-west\", \"eu-west\", and \"ap-south\" respectively. If the ID is outside this range, return \"ap-south\".",
+  "reviewed": false
+ },
  "b52c43c576312333": {
   "id": "llmlang-docs/rosetta/02-sqlite-ledger/llmlang/main.llm#resolve_db_path:function",
   "text": "Return the value of the environment variable \"DB_PATH\" if it is set and not empty. If \"DB_PATH\" is not set or is an empty string, return \"ledger.db\".",
@@ -199,6 +234,16 @@
   "text": "Run a DDL (Data Definition Language) command using the provided database handle and SQL string. Initialize a temporary table `Ddl` with one row, set its `unused` column to 0, and execute the given SQL command on the database. Handle any errors that occur during execution.",
   "reviewed": false
  },
+ "5b1933383e26228a": {
+  "id": "llmlang-docs/rosetta/02-sqlite-ledger/llmlang/main.llm#seed_accounts:function",
+  "text": "Return a status code indicating success after seeding accounts into a database. Compute 200 new Account instances. Handle inserting these accounts into an \"accounts\" table in the database. Insert data using transactions to ensure atomicity. Edge cases include handling potential errors during transaction or insertion processes.",
+  "reviewed": false
+ },
+ "e594a2288dcfbe47": {
+  "id": "llmlang-docs/rosetta/02-sqlite-ledger/llmlang/main.llm#seed_order_batches:function",
+  "text": "Return a batch of orders to the database. Compute the base ID for the current batch. Insert the batch into the \"orders\" table. Handle the transaction by beginning, inserting, and committing. Repeat until all batches are processed. Edge case: if batch index is less than total batches, proceed with insertion and transaction handling.",
+  "reviewed": false
+ },
  "aee0e7a2ea61a337": {
   "id": "llmlang-docs/rosetta/02-sqlite-ledger/llmlang/main.llm#settle_loop:function",
   "text": "Return the result of processing each row in a table of open orders using the `process_row` function until all rows have been processed. Handle the case where the index is less than the count, calling `process_row` for each row and then recursively calling `settle_loop` with the next index. If the index is not less than the count, return 0 indicating completion.",
@@ -207,6 +252,21 @@
  "f8eaceaf613b2037": {
   "id": "llmlang-docs/rosetta/02-sqlite-ledger/llmlang/main.llm#settle_one:function",
   "text": "Insert a settlement record into the database using provided order ID, net amount, fee, and settled day. Update the status of the corresponding order to 'settled'. Adjust the balance of the associated account by adding the net amount. Handle edge cases where the order or account might not exist.",
+  "reviewed": false
+ },
+ "cac07aaaab1709f2": {
+  "id": "llmlang-docs/rosetta/02-sqlite-ledger/llmlang/main.llm#sku_for:function",
+  "text": "Return a SKU based on an ID. If the ID is 0, return \"SKU-ALPHA\". If the ID is 1, return \"SKU-BETA\". If the ID is 2, return \"SKU-GAMMA\". If the ID is 3, return \"SKU-DELTA\". For any other ID, return \"SKU-OMEGA\".",
+  "reviewed": false
+ },
+ "eb63f9a90f2dd7f3": {
+  "id": "llmlang-docs/rosetta/02-sqlite-ledger/llmlang/main.llm#status_for:function",
+  "text": "Return a status string based on an integer ID. If the ID is 10, return \"cancelled\". If the ID is 3, return \"pending\". Otherwise, return \"open\". Handle edge cases where the ID is neither 10 nor 3 by returning \"open\".",
+  "reviewed": false
+ },
+ "92ac8b09a39370c7": {
+  "id": "llmlang-docs/rosetta/02-sqlite-ledger/llmlang/main.llm#tier_for:function",
+  "text": "Return a string indicating the tier based on an integer ID. Handle IDs 0 and 1 as \"gold\" and \"silver\", respectively. For any other ID, return \"bronze\". The function takes two parameters: `id` (an integer). Edge cases include negative IDs, which also result in \"bronze\".",
   "reviewed": false
  },
  "860543fc3898e448": {
@@ -364,6 +424,11 @@
   "text": "Handle an order state transition based on the current state and event. Increment ignored count if the state is invalid.",
   "reviewed": false
  },
+ "a23df831a06edb0e": {
+  "id": "llmlang-docs/rosetta/05-order-fsm/llmlang/main.llm#event_for:function",
+  "text": "Return a value based on the input `i` modulo 12. The function handles specific cases for values of `k` equal to 0, 1, 2, and 3, returning different results depending on whether `i` is within certain ranges. For other values of `k`, it returns a constant value. If `k` is not one of the specified values, it returns 4.",
+  "reviewed": false
+ },
  "b9f437e7bc265c4c": {
   "id": "llmlang-docs/rosetta/05-order-fsm/llmlang/main.llm#inc_ign:function",
   "text": "Increment the `ignored` field of an `OrderFsm` object by 1 for a given index.",
@@ -372,6 +437,21 @@
  "3b770c2bdba15c38": {
   "id": "llmlang-docs/rosetta/05-order-fsm/llmlang/main.llm#inc_trans:function",
   "text": "Increment the `transitions` field of an `OrderFsm` object by 1 for a given index.",
+  "reviewed": false
+ },
+ "c5f466be1a246b8f": {
+  "id": "llmlang-docs/rosetta/05-order-fsm/llmlang/main.llm#init_orders:function",
+  "text": "Return a table of OrderFsm records initialized with specific values based on the input index `i` and total count `n`. Each record has an ID, state, amount in cents, risk score, retries, transitions, ignored flag, and ledger amount in cents. The function iterates from 0 to n-1, setting each field of the OrderFsm record accordingly before moving on to the next index. If the input index `i` is less than the total count `n`, it continues initializing the records; otherwise, it returns 0.",
+  "reviewed": false
+ },
+ "98cffdc90dd0cb6f": {
+  "id": "llmlang-docs/rosetta/05-order-fsm/llmlang/main.llm#run_all:function",
+  "text": "Return the result of running all events for an order FSM from index `i` up to but not including `n`. Handle the case where `i` is less than `n` by calling `run_events` and then recursively calling `run_all` with incremented `i`. If `i` is not less than `n`, return 0.",
+  "reviewed": false
+ },
+ "57cc1f95f8fd536e": {
+  "id": "llmlang-docs/rosetta/05-order-fsm/llmlang/main.llm#run_events:function",
+  "text": "Return the result of running events for an order FSM up to a maximum of 12 iterations. Handle the current event by calling `dispatch` with the order, index, and event. Increment the index after handling each event. If the index is less than 12, recursively call `run_events` with the updated index. Otherwise, return 0.",
   "reviewed": false
  },
  "0ed6366fbd6e388e": {
@@ -409,9 +489,34 @@
   "text": "Compute the total statistics for each state in an order FSM by iterating through a range of indices. Handle the current state's transitions, ignored events, retries, and ledger cents. Insert these totals into the Totals table. Return 0 after processing all indices.",
   "reviewed": false
  },
+ "6fa997ca859b9685": {
+  "id": "llmlang-docs/rosetta/06-parallel-shards/llmlang/main.llm#main:program",
+  "text": "prints a summary of the total net value calculated by running multiple shards in parallel. uses constants: 800000 for the number of items and 100000 for the shard size. reads an environment variable, but it is not used in the provided code. calls functions: `run_shard` to calculate net values for different shards. performs arithmetic operations to calculate base, risk, discount, and final net value. uses a loop to iterate over shards and accumulate total net value. prints the number of shards, items processed, and the total net value.",
+  "reviewed": false
+ },
+ "5475324fa16aa40f": {
+  "id": "llmlang-docs/rosetta/06-parallel-shards/llmlang/main.llm#run_shard:function",
+  "text": "The function `run_shard` processes a shard of data by invoking `shard_loop` for each value from 100000 to 0, inclusive. It passes the current value and other parameters to `shard_loop`. The result of `shard_loop` is not used.",
+  "reviewed": false
+ },
+ "742967f9ac7ace37": {
+  "id": "llmlang-docs/rosetta/06-parallel-shards/llmlang/main.llm#shard_loop:function",
+  "text": "Compute the sum of a range of transaction IDs for a shard loop. Handle the base transaction ID, current index, limit, and accumulator. Return the accumulated sum when the index reaches the limit. Edge case: if the index is less than the limit, recursively call `shard_loop` with incremented index and updated accumulator.",
+  "reviewed": false
+ },
+ "8486e7d4b5d95b16": {
+  "id": "llmlang-docs/rosetta/06-parallel-shards/llmlang/main.llm#tx_net:function",
+  "text": "Compute the net transaction amount based on the transaction value (`tx`) and risk level (`risk`). The base calculation involves adding 100 to the product of `tx` and 73, then multiplying by 19 and 9900. The risk factor is calculated similarly but with different multipliers. A discount is applied based on the risk level: if risk is less than 50, no discount; if between 50 and 80, a 5% discount; otherwise, a 10% discount. If the risk is less than 50, subtract 2 from the discounted amount. If the risk is between 50 and 80, add an additional 4% of the discounted amount to it. If the risk is 80 or above, add an additional 6% of the discounted amount to it.",
+  "reviewed": false
+ },
  "4cc0fdcc006d42c5": {
   "id": "llmlang-docs/rosetta/07-quantum-sim/llmlang/main.llm#fmt4:function",
   "text": "Return a formatted string representation of a floating-point number `x` as money, using the currency format specified by the environment variable \"K\". If the environment variable is not set, use the default currency format. Handle cases where `x` is negative or zero by returning an empty string.",
+  "reviewed": false
+ },
+ "8f0c00205cc3846c": {
+  "id": "llmlang-docs/rosetta/07-quantum-sim/llmlang/main.llm#fmt4:function",
+  "text": "Return a string representation of a floating-point number formatted as money. The function takes one parameter: `x`, which is a floating-point number to be formatted. It uses an environment variable \"to_money\" for formatting, and returns the result as a string. If the input number is negative or zero, it will return a formatted string representing that value in a monetary format.",
   "reviewed": false
  },
  "bdb53e0848d3ee68": {
@@ -508,6 +613,11 @@
  "c33859b2cbd4b754": {
   "id": "llmlang/examples/functional_test.llm#main:program",
   "text": "The program defines and uses functions to manipulate data and perform operations. It creates a table of users with IDs and ages, applies a function to double each age, filters users based on age, performs arithmetic operations with money literals, retrieves the current time, and prints formatted output. The exact text it prints includes messages about mapped ages, filtered counts, money calculations, and date comparisons.",
+  "reviewed": false
+ },
+ "a6c1415b3d2893f2": {
+  "id": "llmlang/examples/functional_test.llm#main:program",
+  "text": "The program defines and uses functions to manipulate data and perform operations. It creates a table of users with IDs and ages, applies a function to double each age, filters users based on age, performs money arithmetic, and handles time-related operations. The program outputs specific formatted strings representing the results of these operations, such as doubled ages, filtered counts, and money sums, along with current and future years.",
   "reviewed": false
  },
  "415df28eca16ada9": {
@@ -1317,6 +1427,21 @@
   "id": "llmlang/tests/lang/patch_test.llm#main:program",
   "text": "",
   "rejected": "Writes a complete llmlang program that multiplies two integers. Uses data type Point for x and y. Multiplies values of x and y. Prints the result of the multiplication. Does not use any external variables or constants other than input parameters.",
+  "reviewed": false
+ },
+ "f7592587774f28c9": {
+  "id": "llmlang/tests/lang/python_modulo_test.llm#main:program",
+  "text": "The program defines two functions, `py_mod` and `py_floordiv`, which perform modulo and floor division respectively, considering the sign of the divisor. It then tests these functions with various integer pairs, printing the results for each test case. The tests include positive and negative divisors, zero divisors, and edge cases near the limits of integer representation.",
+  "reviewed": false
+ },
+ "d950a0b1fa0ddd15": {
+  "id": "llmlang/tests/lang/python_modulo_test.llm#py_floordiv:function",
+  "text": "Compute the floor division of two integers `a` and `b`. Handle cases where `b` is zero by returning an appropriate value. Return the result as an integer.",
+  "reviewed": false
+ },
+ "acbc2647cbeceb4d": {
+  "id": "llmlang/tests/lang/python_modulo_test.llm#py_mod:function",
+  "text": "Compute the remainder of `a` divided by `b`. If `b` is 0, return 0. Otherwise, if `m` (the remainder) is less than 0, return `xor(m, b) + m`. If `m` is greater than or equal to 0, return `m`.",
   "reviewed": false
  },
  "c73e427ced9e765f": {

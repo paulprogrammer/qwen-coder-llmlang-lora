@@ -1,17 +1,17 @@
 {
   "stats": {
-    "unit:module": 383,
-    "unit:function": 392,
-    "unit:program": 67,
-    "dropped:holdout_overlap": 44,
+    "unit:module": 398,
+    "unit:function": 409,
+    "unit:program": 69,
+    "dropped:holdout_overlap": 26,
     "skip_file:no_compile": 1,
     "skip_file:debruijn": 7,
-    "too_long:program": 15,
-    "too_long:module": 11,
+    "too_long:program": 17,
+    "too_long:module": 13,
     "too_long:function": 2
   },
-  "files": 93,
-  "code_tokens": 191196,
+  "files": 95,
+  "code_tokens": 196928,
   "dropped_for_holdout_overlap": [
     "llmlang/benchmarks/03_recursion/fib.llm:fib",
     "llmlang/tests/integration/guards/expense_api.llm:same",
@@ -22,9 +22,6 @@
     "llmlang/tests/lang/early_return_match_test.llm:take_owned",
     "llmlang/tests/lang/lib_ap.llm:sum_from",
     "llmlang/tests/lang/lib_math.llm:greet",
-    "llmlang/tests/lang/remit_import_test.llm:same",
-    "llmlang-docs/rosetta/02-sqlite-ledger/llmlang/main.llm:mod",
-    "llmlang-docs/rosetta/05-order-fsm/llmlang/main.llm:mod",
-    "llmlang-docs/rosetta/06-parallel-shards/llmlang/main.llm:mod"
+    "llmlang/tests/lang/remit_import_test.llm:same"
   ]
 }

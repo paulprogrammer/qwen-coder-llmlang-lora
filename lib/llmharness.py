@@ -30,6 +30,14 @@ def load_tasks(path: Path = TASKS_PATH) -> list[dict]:
         return yaml.safe_load(f)
 
 
+FINAL_PATH = ROOT / "eval" / "final" / "tasks.yaml"
+
+
+def holdout_tasks() -> list[dict]:
+    """Development (Holdout A) plus sealed final tasks: everything training must avoid."""
+    return load_tasks() + load_tasks(FINAL_PATH)
+
+
 def build_tests(task: dict) -> str:
     """Render the hidden test block for a task."""
     parts = []
@@ -177,7 +185,7 @@ def run_program(code: str, task: dict, timeout: int = RUN_TIMEOUT_S) -> RunResul
         source = f"{task['prelude']}\n\n{code}\n\n{task['postlude']}\n"
     else:
         source = code
-    lib = Path(os.environ.get("LLMLANG_LIB", ROOT.parent / "llmlang" / "lib"))
+    lib = Path(os.environ.get("LLMLANG_LIB", ROOT / "work" / "llmlang" / "lib"))
     with tempfile.TemporaryDirectory(prefix="llmprog-") as td:
         src, binary = Path(td) / "prog.llm", Path(td) / "prog"
         src.write_text(source)

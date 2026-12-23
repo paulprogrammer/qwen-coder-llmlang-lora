@@ -30,6 +30,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from llmharness import run_program  # noqa: E402
 from mutation_score import stub_body  # noqa: E402
 from survey_positive_tests import LLMLANG  # noqa: E402
+from syntax import migrate  # noqa: E402
 
 DOCS = ROOT.parent / "llmlang-docs"
 HERE = ROOT / "eval" / "programs"
@@ -133,7 +134,7 @@ def main() -> None:
 
     for prog in sel.get("program", []):
         svc = DOCS / prog
-        ref_code = (svc / "llmlang" / "main.llm").read_text()
+        ref_code = migrate((svc / "llmlang" / "main.llm").read_text())
         task = {"id": "prog-" + svc.name, "mode": "program", "source": f"llmlang-docs/{prog}",
                 "prompt": program_prompt_08(), "prelude": "", "postlude": "",
                 "golden_stdout": (svc / "spec" / "expected_stdout.txt").read_text(),
