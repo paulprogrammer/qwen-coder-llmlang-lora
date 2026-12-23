@@ -1,0 +1,100 @@
+{
+  "zero": {
+    "tasks": 55,
+    "greedy_pass@1": 0.45454545454545453,
+    "greedy_compile_rate": 0.7090909090909091,
+    "sampled_compile_rate": 0.5818181818181818,
+    "per_category_greedy": {
+      "control": "4/6",
+      "json": "1/2",
+      "money": "4/6",
+      "scalar": "5/17",
+      "shape": "4/7",
+      "stdlib": "2/4",
+      "string": "5/13"
+    },
+    "failure_diagnostics": {
+      "runtime/test": 76,
+      "E001": 41,
+      "E024": 37,
+      "E018": 17,
+      "E002": 15,
+      "E013": 9,
+      "E017": 4,
+      "E010": 3,
+      "E022": 2,
+      "E006": 2,
+      "E009": 1
+    },
+    "passed_tasks_greedy": [
+      "add_tax",
+      "clamp",
+      "count_char",
+      "count_divisors",
+      "count_expensive",
+      "day_name",
+      "fizzbuzz",
+      "is_palindrome",
+      "is_prime",
+      "json_name",
+      "line_total",
+      "max_price",
+      "pairs_json",
+      "parse_or_default",
+      "price_sum",
+      "replace_char",
+      "safe_div",
+      "same_ci",
+      "sign",
+      "split_bill",
+      "starts_with",
+      "status_text",
+      "sum_digits",
+      "sum_range",
+      "total_value"
+    ],
+    "pass@1": 0.3563636363636364,
+    "pass@5": 0.5454545454545454
+  },
+  "spec": {
+    "tasks": 55,
+    "greedy_pass@1": 0.16363636363636364,
+    "greedy_compile_rate": 0.45454545454545453,
+    "sampled_compile_rate": 0.41818181818181815,
+    "per_category_greedy": {
+      "control": "2/6",
+      "json": "1/2",
+      "money": "2/6",
+      "scalar": "4/17",
+      "shape": "0/7",
+      "stdlib": "0/4",
+      "string": "0/13"
+    },
+    "failure_diagnostics": {
+      "runtime/test": 94,
+      "E001": 63,
+      "E024": 44,
+      "E010": 28,
+      "E018": 21,
+      "E002": 18,
+      "E009": 8,
+      "E026": 4,
+      "E013": 2,
+      "E005": 1,
+      "E022": 1
+    },
+    "passed_tasks_greedy": [
+      "add_tax",
+      "clamp",
+      "day_name",
+      "gcd",
+      "json_name",
+      "money_label",
+      "popcount",
+      "safe_div",
+      "sum_digits"
+    ],
+    "pass@1": 0.13454545454545452,
+    "pass@5": 0.2909090909090909
+  }
+}

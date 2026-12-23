@@ -1,0 +1,17 @@
+{
+  "model": "models/Qwen2.5-Coder-1.5B-Instruct",
+  "out": "runs/lora-1.5b-v3-order",
+  "train": "data/sft_order/train.jsonl",
+  "val": "data/sft_order/val.jsonl",
+  "max_seq": 2048,
+  "rank": 32,
+  "alpha": 32,
+  "dropout": 0.0,
+  "epochs": 2.0,
+  "lr": 0.0002,
+  "batch": 1,
+  "grad_accum": 16,
+  "seed": 3407,
+  "eval_steps": 20,
+  "no_merge": false
+}

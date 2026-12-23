@@ -1,7 +1,7 @@
 {
   "zero": {
     "tasks": 30,
-    "compile_pass@1": 0.5333333333333333,
+    "compile_pass@1": 0.4666666666666667,
     "test_pass@1": 0.3,
     "passed": [
       "prog-borrowed_to_owned_params",
@@ -15,13 +15,12 @@
       "prog-user_fn_borrows"
     ],
     "failure_diagnostics": {
-      "runtime/test": 7,
       "E001": 7,
+      "runtime/test": 5,
+      "E024": 4,
       "E025": 2,
       "E002": 2,
-      "E024": 1,
-      "E013": 1,
-      "other": 1
+      "E013": 1
     }
   },
   "spec": {
@@ -38,13 +37,12 @@
       "prog-user_fn_borrows"
     ],
     "failure_diagnostics": {
-      "E024": 6,
+      "E024": 7,
       "E001": 6,
       "E002": 4,
       "E005": 2,
       "runtime/test": 2,
-      "E010": 2,
-      "other": 1
+      "E010": 2
     }
   }
 }

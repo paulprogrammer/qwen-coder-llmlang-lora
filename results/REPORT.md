@@ -11,8 +11,10 @@ Holdout A: 55 single functions, hidden tests. Holdout B: 30 programs, golden std
 | qwen1.5b-base | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 16.4 | 0.0 | 3.3 | 0.0 | 4.076 |
 | qwen1.5b-base-v2 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 16.4 | 0.0 | 10.0 | 0.0 | 4.054 |
 | qwen1.5b-lora-v1 | 27.3 | 10.9 | 14.5 | 26.7 | 20.0 | 32.7 | 1.8 | 36.7 | 13.3 | 2.258 |
-| qwen1.5b-lora-v2-corpus | 25.5 | 7.3 | 12.7 | 30.0 | 23.3 | 49.1 | 9.1 | 20.0 | 10.0 | 2.178 |
-| qwen1.5b-lora-v2-full | 56.4 | 32.7 | 45.5 | 53.3 | 30.0 | 36.4 | 16.4 | 30.0 | 23.3 | 2.177 |
+| qwen1.5b-lora-v2-corpus | 20.0 | 7.3 | 12.7 | 26.7 | 23.3 | 34.5 | 9.1 | 16.7 | 10.0 | 2.178 |
+| qwen1.5b-lora-v2-full | 50.9 | 32.7 | 45.5 | 46.7 | 30.0 | 29.1 | 16.4 | 30.0 | 23.3 | 2.177 |
+| qwen1.5b-lora-v3-loops | 70.9 | 45.5 | 54.5 | 46.7 | 30.0 | 45.5 | 16.4 | 33.3 | 20.0 | 2.197 |
+| qwen1.5b-lora-v3-order | 60.0 | 38.2 | 49.1 | 50.0 | 26.7 | 41.8 | 18.2 | 33.3 | 16.7 | 2.167 |
 | qwen7b-base | 0.0 | 0.0 | 0.0 | - | - | 7.3 | 3.6 | - | - | 3.469 |
 
 ## Forgetting check (Python, percent)
@@ -24,6 +26,8 @@ Holdout A: 55 single functions, hidden tests. Holdout B: 30 programs, golden std
 | qwen1.5b-lora-v1 | 57.9 | 57.7 | 16.8 |
 | qwen1.5b-lora-v2-corpus | - | - | - |
 | qwen1.5b-lora-v2-full | 63.4 | 57.9 | 15.8 |
+| qwen1.5b-lora-v3-loops | 63.4 | 59.8 | 16.8 |
+| qwen1.5b-lora-v3-order | - | - | - |
 | qwen7b-base | 83.5 | 67.7 | 36.8 |
 
 ## Failure detail
@@ -31,12 +35,16 @@ Holdout A: 55 single functions, hidden tests. Holdout B: 30 programs, golden std
 - qwen1.5b-base / A zero: per-category greedy control 0/6, json 0/2, money 0/6, scalar 0/17, shape 0/7, stdlib 0/4, string 0/13; top diagnostics E001×197, E002×100, E022×32, E013×1
 - qwen1.5b-base / A spec: per-category greedy control 0/6, json 0/2, money 0/6, scalar 0/17, shape 0/7, stdlib 0/4, string 0/13; top diagnostics E022×170, E002×69, E001×36, runtime/test×18, E010×13
 - qwen1.5b-base-v2 / A zero: per-category greedy control 0/6, json 0/2, money 0/6, scalar 0/17, shape 0/7, stdlib 0/4, string 0/13; top diagnostics E001×197, E002×99, E022×32, E010×1, E033×1
-- qwen1.5b-base-v2 / A spec: per-category greedy control 0/6, json 0/2, money 0/6, scalar 0/17, shape 0/7, stdlib 0/4, string 0/13; top diagnostics E022×162, E002×75, E001×34, runtime/test×20, E010×15
+- qwen1.5b-base-v2 / A spec: per-category greedy control 0/6, json 0/2, money 0/6, scalar 0/17, shape 0/7, stdlib 0/4, string 0/13; top diagnostics E022×162, E002×75, E001×34, runtime/test×19, E010×15
 - qwen1.5b-lora-v1 / A zero: per-category greedy control 4/6, json 0/2, money 0/6, scalar 1/17, shape 1/7, stdlib 0/4, string 0/13; top diagnostics E002×67, E001×65, runtime/test×59, E018×33, E024×27
 - qwen1.5b-lora-v1 / A spec: per-category greedy control 0/6, json 0/2, money 0/6, scalar 1/17, shape 0/7, stdlib 0/4, string 0/13; top diagnostics runtime/test×85, E002×71, E024×55, E001×41, E018×25
-- qwen1.5b-lora-v2-corpus / A zero: per-category greedy control 3/6, json 0/2, money 1/6, scalar 0/17, shape 0/7, stdlib 0/4, string 0/13; top diagnostics runtime/test×66, E001×65, E018×59, E002×44, E017×38
-- qwen1.5b-lora-v2-corpus / A spec: per-category greedy control 0/6, json 0/2, money 1/6, scalar 1/17, shape 0/7, stdlib 2/4, string 1/13; top diagnostics runtime/test×96, E001×71, E002×45, E024×35, E018×19
-- qwen1.5b-lora-v2-full / A zero: per-category greedy control 4/6, json 1/2, money 3/6, scalar 1/17, shape 4/7, stdlib 2/4, string 3/13; top diagnostics runtime/test×84, E001×58, E024×34, E018×23, E013×15
-- qwen1.5b-lora-v2-full / A spec: per-category greedy control 3/6, json 0/2, money 2/6, scalar 1/17, shape 0/7, stdlib 2/4, string 1/13; top diagnostics E001×98, runtime/test×77, E024×38, E010×29, E002×17
+- qwen1.5b-lora-v2-corpus / A zero: per-category greedy control 3/6, json 0/2, money 1/6, scalar 0/17, shape 0/7, stdlib 0/4, string 0/13; top diagnostics E001×65, E018×59, runtime/test×57, E002×44, E017×38
+- qwen1.5b-lora-v2-corpus / A spec: per-category greedy control 0/6, json 0/2, money 1/6, scalar 1/17, shape 0/7, stdlib 2/4, string 1/13; top diagnostics E001×71, runtime/test×71, E024×63, E002×45, E018×19
+- qwen1.5b-lora-v2-full / A zero: per-category greedy control 4/6, json 1/2, money 3/6, scalar 1/17, shape 4/7, stdlib 2/4, string 3/13; top diagnostics runtime/test×63, E024×63, E001×58, E018×23, E002×14
+- qwen1.5b-lora-v2-full / A spec: per-category greedy control 3/6, json 0/2, money 2/6, scalar 1/17, shape 0/7, stdlib 2/4, string 1/13; top diagnostics E001×98, E024×71, runtime/test×51, E010×27, E002×17
+- qwen1.5b-lora-v3-loops / A zero: per-category greedy control 4/6, json 1/2, money 4/6, scalar 5/17, shape 4/7, stdlib 2/4, string 5/13; top diagnostics runtime/test×76, E001×41, E024×37, E018×17, E002×15
+- qwen1.5b-lora-v3-loops / A spec: per-category greedy control 2/6, json 1/2, money 2/6, scalar 4/17, shape 0/7, stdlib 0/4, string 0/13; top diagnostics runtime/test×94, E001×63, E024×44, E010×28, E018×21
+- qwen1.5b-lora-v3-order / A zero: per-category greedy control 4/6, json 1/2, money 4/6, scalar 3/17, shape 5/7, stdlib 2/4, string 2/13; top diagnostics runtime/test×64, E001×53, E024×52, E018×27, E010×8
+- qwen1.5b-lora-v3-order / A spec: per-category greedy control 2/6, json 1/2, money 2/6, scalar 2/17, shape 0/7, stdlib 2/4, string 1/13; top diagnostics E024×69, E001×69, runtime/test×68, E002×31, E018×28
 - qwen7b-base / A zero: per-category greedy control 0/6, json 0/2, money 0/6, scalar 0/17, shape 0/7, stdlib 0/4, string 0/13; top diagnostics E001×118, E022×106, E002×103, E013×3
 - qwen7b-base / A spec: per-category greedy control 1/6, json 0/2, money 0/6, scalar 0/17, shape 0/7, stdlib 1/4, string 0/13; top diagnostics E022×179, E018×43, E002×39, E001×31, E010×14
