@@ -4,12 +4,13 @@
   "harness_commit": "414561adac5d7f0fdf70f0d9ede58ce6bbce6e34",
   "harness_dirty": true,
   "llmlang_version": "llmlang v2.0.3",
-  "llmlang_commit": "edec65a82833c92502cbeeb0447303b7ddc7d378",
+  "llmlang_commit": "92a7e9e4763c1840677735e31b4fdfe9d76382ff",
   "llmlang_docs_commit": "cec84a284bfd2a9e2417819c5a0df51d1386eac7",
   "pepperminto_commit": "5ff808b60771c2a28ec5597d23432b2695efc708",
   "gguf": "qwen7b-lora-v1.Q4_K_M.gguf",
   "gguf_sha256": "ca481f81915fb868dd9672347f290394ac989cd4ba0f22d1ec3edae81766d78c",
   "serve_image": "sha256:f3feddbffb9b4965fd177ab8ac7d979edf5e27fa0b772da15046bec34f50d384",
   "tasks_sha256": "c222f92c25d6da6e327149e3c21055927541c837225153bcf636ddecc5d60548",
-  "spec_sha256": "25a23061bc6f3f8766b7ed1fa809639cc8540ad7e7bc90641e8de1a42598ad3a"
+  "spec_sha256": "25a23061bc6f3f8766b7ed1fa809639cc8540ad7e7bc90641e8de1a42598ad3a",
+  "generated_with_llmlang_commit": "edec65a82833c92502cbeeb0447303b7ddc7d378"
 }

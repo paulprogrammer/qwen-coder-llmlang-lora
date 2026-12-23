@@ -4,7 +4,7 @@
   "harness_commit": "9736a089d5d5c2f66b576cffb6f24ba09234f900",
   "harness_dirty": true,
   "llmlang_version": "llmlang v2.0.3",
-  "llmlang_commit": "edec65a82833c92502cbeeb0447303b7ddc7d378",
+  "llmlang_commit": "92a7e9e4763c1840677735e31b4fdfe9d76382ff",
   "llmlang_docs_commit": "cec84a284bfd2a9e2417819c5a0df51d1386eac7",
   "pepperminto_commit": "3eb28ff255398020e28298a56ed04e7f4ab0db39",
   "gguf": "qwen1.5b-lora-v3-loops.Q8_0.gguf",
