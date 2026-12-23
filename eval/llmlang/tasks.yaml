@@ -1,0 +1,1038 @@
+# Held-out llmlang evaluation suite.
+#
+# Each task: the model sees `prompt` only. Its answer is concatenated with the
+# hidden tests (generated from `cases`, plus any `tests_raw`) and run through
+# `llmlang test`. A task passes when every hidden test passes.
+#
+# `cases` entries are [call_expr, expected_expr]; they expand to
+#   M "test" "case N" : zz_hidden_N:int
+#       ? = <call_expr> <expected_expr>
+#           0
+#           ! "case N failed"
+# `solution` is the reference implementation; scripts/verify_tasks.py proves
+# every reference passes its own hidden tests before any model is scored.
+#
+# NONE of these tasks, names, or solutions may appear in training data.
+# build_dataset.py dedupes the training set against this file.
+
+- id: gcd
+  category: scalar
+  prompt: |
+    Write `: gcd:int a:int b:int` returning the greatest common divisor of two non-negative integers (gcd(x, 0) = x).
+  solution: |
+    : gcd:int a:int b:int
+        ? = $ b 0
+            $ a
+            @2 gcd $ b - $ a * / $ a $ b $ b
+  cases:
+    - ["@2 gcd 12 18", "6"]
+    - ["@2 gcd 17 5", "1"]
+    - ["@2 gcd 0 9", "9"]
+    - ["@2 gcd 100 75", "25"]
+
+- id: fib
+  category: scalar
+  prompt: |
+    Write `: fib:int n:int` returning the n-th Fibonacci number with fib(0) = 0 and fib(1) = 1. It must handle n up to 80 quickly.
+  solution: |
+    : fib_iter:int a:int b:int n:int
+        ? = $ n 0
+            $ a
+            @3 fib_iter $ b + $ a $ b - $ n 1
+
+    : fib:int n:int
+        @3 fib_iter 0 1 $ n
+  cases:
+    - ["@1 fib 0", "0"]
+    - ["@1 fib 1", "1"]
+    - ["@1 fib 10", "55"]
+    - ["@1 fib 50", "12586269025"]
+
+- id: sum_digits
+  category: scalar
+  prompt: |
+    Write `: sum_digits:int n:int` returning the sum of the decimal digits of a non-negative integer n.
+  solution: |
+    : sum_digits:int n:int
+        ? lt $ n 10
+            $ n
+            + - $ n * / $ n 10 10 @1 sum_digits / $ n 10
+  cases:
+    - ["@1 sum_digits 0", "0"]
+    - ["@1 sum_digits 7", "7"]
+    - ["@1 sum_digits 12345", "15"]
+    - ["@1 sum_digits 9999", "36"]
+
+- id: is_prime
+  category: scalar
+  prompt: |
+    Write `: is_prime:bool n:int` returning 1 if n is prime and 0 otherwise. Numbers below 2 are not prime.
+  solution: |
+    : prime_from:bool n:int d:int
+        ? gt * $ d $ d $ n
+            1
+            ? = - $ n * / $ n $ d $ d 0
+                0
+                @2 prime_from $ n + $ d 1
+
+    : is_prime:bool n:int
+        ? lt $ n 2
+            0
+            @2 prime_from $ n 2
+  cases:
+    - ["@1 is_prime 1", "0"]
+    - ["@1 is_prime 2", "1"]
+    - ["@1 is_prime 97", "1"]
+    - ["@1 is_prime 91", "0"]
+    - ["@1 is_prime 7919", "1"]
+
+- id: ipow
+  category: scalar
+  prompt: |
+    Write `: ipow:int base:int exp:int` returning base raised to the non-negative integer power exp. ipow(x, 0) = 1.
+  solution: |
+    : ipow:int base:int exp:int
+        ? = $ exp 0
+            1
+            * $ base @2 ipow $ base - $ exp 1
+  cases:
+    - ["@2 ipow 2 10", "1024"]
+    - ["@2 ipow 5 0", "1"]
+    - ["@2 ipow -3 3", "-27"]
+    - ["@2 ipow 7 2", "49"]
+
+- id: popcount
+  category: scalar
+  prompt: |
+    Write `: popcount:int n:int` returning the number of 1 bits in the binary representation of a non-negative integer n.
+  solution: |
+    : popcount:int n:int
+        ? = $ n 0
+            0
+            + & $ n 1 @1 popcount / $ n 2
+  cases:
+    - ["@1 popcount 0", "0"]
+    - ["@1 popcount 1", "1"]
+    - ["@1 popcount 255", "8"]
+    - ["@1 popcount 1024", "1"]
+    - ["@1 popcount 1023", "10"]
+
+- id: collatz_steps
+  category: scalar
+  prompt: |
+    Write `: collatz_steps:int n:int` returning how many Collatz steps it takes for a positive integer n to reach 1 (even: n/2, odd: 3n+1). collatz_steps(1) = 0.
+  solution: |
+    : collatz_steps:int n:int
+        ? = $ n 1
+            0
+            + 1 ? = & $ n 1 0
+                @1 collatz_steps / $ n 2
+                @1 collatz_steps + * 3 $ n 1
+  cases:
+    - ["@1 collatz_steps 1", "0"]
+    - ["@1 collatz_steps 6", "8"]
+    - ["@1 collatz_steps 27", "111"]
+
+- id: reverse_num
+  category: scalar
+  prompt: |
+    Write `: reverse_num:int n:int` returning the decimal digits of a non-negative integer reversed (1200 becomes 21).
+  solution: |
+    : rev_acc:int n:int acc:int
+        ? = $ n 0
+            $ acc
+            @2 rev_acc / $ n 10 + * $ acc 10 - $ n * / $ n 10 10
+
+    : reverse_num:int n:int
+        @2 rev_acc $ n 0
+  cases:
+    - ["@1 reverse_num 0", "0"]
+    - ["@1 reverse_num 123", "321"]
+    - ["@1 reverse_num 1200", "21"]
+    - ["@1 reverse_num 90817", "71809"]
+
+- id: binom
+  category: scalar
+  prompt: |
+    Write `: binom:int n:int k:int` returning the binomial coefficient C(n, k) for 0 <= k <= n <= 60.
+  solution: |
+    : binom:int n:int k:int
+        ? = $ k 0
+            1
+            / * @2 binom - $ n 1 - $ k 1 $ n $ k
+  cases:
+    - ["@2 binom 5 2", "10"]
+    - ["@2 binom 10 0", "1"]
+    - ["@2 binom 10 10", "1"]
+    - ["@2 binom 30 15", "155117520"]
+
+- id: isqrt
+  category: scalar
+  prompt: |
+    Write `: isqrt:int n:int` returning the floor of the square root of a non-negative integer n (n <= 1000000).
+  solution: |
+    : isqrt_from:int n:int r:int
+        ? gt * + $ r 1 + $ r 1 $ n
+            $ r
+            @2 isqrt_from $ n + $ r 1
+
+    : isqrt:int n:int
+        @2 isqrt_from $ n 0
+  cases:
+    - ["@1 isqrt 0", "0"]
+    - ["@1 isqrt 15", "3"]
+    - ["@1 isqrt 16", "4"]
+    - ["@1 isqrt 999999", "999"]
+
+- id: is_pal_num
+  category: scalar
+  prompt: |
+    Write `: is_pal_num:bool n:int` returning 1 if the non-negative integer n reads the same forwards and backwards in decimal, else 0.
+  solution: |
+    : rev_acc:int n:int acc:int
+        ? = $ n 0
+            $ acc
+            @2 rev_acc / $ n 10 + * $ acc 10 - $ n * / $ n 10 10
+
+    : is_pal_num:bool n:int
+        = $ n @2 rev_acc $ n 0
+  cases:
+    - ["@1 is_pal_num 0", "1"]
+    - ["@1 is_pal_num 121", "1"]
+    - ["@1 is_pal_num 123", "0"]
+    - ["@1 is_pal_num 1221", "1"]
+    - ["@1 is_pal_num 10", "0"]
+
+- id: lcm
+  category: scalar
+  prompt: |
+    Write `: lcm:int a:int b:int` returning the least common multiple of two positive integers.
+  solution: |
+    : gcd2:int a:int b:int
+        ? = $ b 0
+            $ a
+            @2 gcd2 $ b - $ a * / $ a $ b $ b
+
+    : lcm:int a:int b:int
+        / * $ a $ b @2 gcd2 $ a $ b
+  cases:
+    - ["@2 lcm 4 6", "12"]
+    - ["@2 lcm 7 3", "21"]
+    - ["@2 lcm 10 10", "10"]
+    - ["@2 lcm 21 6", "42"]
+
+- id: count_divisors
+  category: scalar
+  prompt: |
+    Write `: count_divisors:int n:int` returning how many positive integers divide the positive integer n evenly.
+  solution: |
+    : cd_from:int n:int d:int
+        ? gt $ d $ n
+            0
+            + ? = - $ n * / $ n $ d $ d 0 1 0 @2 cd_from $ n + $ d 1
+
+    : count_divisors:int n:int
+        @2 cd_from $ n 1
+  cases:
+    - ["@1 count_divisors 1", "1"]
+    - ["@1 count_divisors 12", "6"]
+    - ["@1 count_divisors 13", "2"]
+    - ["@1 count_divisors 36", "9"]
+
+- id: sum_range
+  category: scalar
+  prompt: |
+    Write `: sum_range:int a:int b:int` returning the sum of all integers from a to b inclusive, or 0 when a > b.
+  solution: |
+    : sum_range:int a:int b:int
+        ? gt $ a $ b
+            0
+            + $ a @2 sum_range + $ a 1 $ b
+  cases:
+    - ["@2 sum_range 1 10", "55"]
+    - ["@2 sum_range 5 5", "5"]
+    - ["@2 sum_range 6 2", "0"]
+    - ["@2 sum_range -3 3", "0"]
+
+- id: clamp
+  category: scalar
+  prompt: |
+    Write `: clamp:int x:int lo:int hi:int` returning x limited to the range [lo, hi] (lo <= hi).
+  solution: |
+    : clamp:int x:int lo:int hi:int
+        ? lt $ x $ lo
+            $ lo
+            ? gt $ x $ hi
+                $ hi
+                $ x
+  cases:
+    - ["@3 clamp 5 0 10", "5"]
+    - ["@3 clamp -5 0 10", "0"]
+    - ["@3 clamp 50 0 10", "10"]
+    - ["@3 clamp 10 0 10", "10"]
+
+- id: abs_diff
+  category: scalar
+  prompt: |
+    Write `: abs_diff:int a:int b:int` returning the absolute difference |a - b|.
+  solution: |
+    : abs_diff:int a:int b:int
+        ? gt $ a $ b
+            - $ a $ b
+            - $ b $ a
+  cases:
+    - ["@2 abs_diff 3 10", "7"]
+    - ["@2 abs_diff 10 3", "7"]
+    - ["@2 abs_diff -4 4", "8"]
+    - ["@2 abs_diff 6 6", "0"]
+
+- id: modpow
+  category: scalar
+  prompt: |
+    Write `: modpow:int b:int e:int m:int` returning (b^e) mod m for non-negative b, e and m > 1, using fast exponentiation so e up to 1000000000 finishes instantly. Note: llmlang has no modulo operator.
+  solution: |
+    : imod:int a:int m:int
+        - $ a * / $ a $ m $ m
+
+    : modpow:int b:int e:int m:int
+        ? = $ e 0
+            1
+            L half @3 modpow $ b / $ e 2 $ m
+            L sq @2 imod * $ half $ half $ m
+            ? = & $ e 1 0
+                $ sq
+                @2 imod * $ sq @2 imod $ b $ m $ m
+  cases:
+    - ["@3 modpow 2 10 1000", "24"]
+    - ["@3 modpow 3 0 7", "1"]
+    - ["@3 modpow 7 1000000000 13", "9"]
+    - ["@3 modpow 10 9 6", "4"]
+
+- id: rev_str
+  category: string
+  prompt: |
+    Write `: rev_str:str s:str` returning the ASCII string s reversed.
+  solution: |
+    : rev_str:str s:str
+        ? = sl $ s 0
+            ""
+            sc @1 rev_str ss $ s 1 - sl $ s 1 ss $ s 0 1
+  cases:
+    - ['@1 rev_str "abc"', '"cba"']
+    - ['@1 rev_str ""', '""']
+    - ['@1 rev_str "racecar"', '"racecar"']
+    - ['@1 rev_str "ab cd"', '"dc ba"']
+
+- id: count_char
+  category: string
+  prompt: |
+    Write `: count_char:int s:str c:str` returning how many times the single-character string c occurs in the ASCII string s.
+  solution: |
+    : count_char:int s:str c:str
+        ? = sl $ s 0
+            0
+            + ? = ss $ s 0 1 $ c 1 0 @2 count_char ss $ s 1 - sl $ s 1 $ c
+  cases:
+    - ['@2 count_char "banana" "a"', "3"]
+    - ['@2 count_char "banana" "z"', "0"]
+    - ['@2 count_char "" "a"', "0"]
+    - ['@2 count_char "a,b,,c" ","', "3"]
+
+- id: is_palindrome
+  category: string
+  prompt: |
+    Write `: is_palindrome:bool s:str` returning 1 if the ASCII string s equals its reverse (case-sensitive), else 0. The empty string is a palindrome.
+  solution: |
+    : rv:str s:str
+        ? = sl $ s 0
+            ""
+            sc @1 rv ss $ s 1 - sl $ s 1 ss $ s 0 1
+
+    : is_palindrome:bool s:str
+        = $ s @1 rv $ s
+  cases:
+    - ['@1 is_palindrome "level"', "1"]
+    - ['@1 is_palindrome "Level"', "0"]
+    - ['@1 is_palindrome ""', "1"]
+    - ['@1 is_palindrome "abca"', "0"]
+
+- id: repeat_str
+  category: string
+  prompt: |
+    Write `: repeat_str:str s:str n:int` returning s concatenated with itself n times. n <= 0 gives "".
+  solution: |
+    : repeat_str:str s:str n:int
+        ? lt $ n 1
+            ""
+            sc $ s @2 repeat_str $ s - $ n 1
+  cases:
+    - ['@2 repeat_str "ab" 3', '"ababab"']
+    - ['@2 repeat_str "x" 0', '""']
+    - ['@2 repeat_str "x" -2', '""']
+    - ['@2 repeat_str "-" 5', '"-----"']
+
+- id: count_vowels
+  category: string
+  prompt: |
+    Write `: count_vowels:int s:str` returning how many of the characters a, e, i, o, u (lowercase only) appear in s.
+  solution: |
+    : is_vowel:bool c:str
+        | | | | = $ c "a" = $ c "e" = $ c "i" = $ c "o" = $ c "u"
+
+    : count_vowels:int s:str
+        ? = sl $ s 0
+            0
+            + ? @1 is_vowel ss $ s 0 1 1 0 @1 count_vowels ss $ s 1 - sl $ s 1
+  cases:
+    - ['@1 count_vowels "hello world"', "3"]
+    - ['@1 count_vowels "rhythm"', "0"]
+    - ['@1 count_vowels "AEIOU aeiou"', "5"]
+    - ['@1 count_vowels ""', "0"]
+
+- id: csv_field
+  category: string
+  prompt: |
+    Write `: csv_field:str line:str idx:int` returning the zero-based field idx of a comma-separated line (no quoting). Empty fields are preserved; an index past the end returns "".
+  solution: |
+    : csv_field:str line:str idx:int
+        sp $ line "," $ idx
+  cases:
+    - ['@2 csv_field "a,b,c" 1', '"b"']
+    - ['@2 csv_field "a,,c" 1', '""']
+    - ['@2 csv_field "a,b,c" 2', '"c"']
+    - ['@2 csv_field "a,b,c" 7', '""']
+
+- id: strip_leading
+  category: string
+  prompt: |
+    Write `: strip_leading:str s:str` returning s with all leading space characters removed.
+  solution: |
+    : strip_leading:str s:str
+        ? = sl $ s 0
+            ""
+            ? = ss $ s 0 1 " "
+                @1 strip_leading ss $ s 1 - sl $ s 1
+                $ s
+  cases:
+    - ['@1 strip_leading "   hi"', '"hi"']
+    - ['@1 strip_leading "hi  "', '"hi  "']
+    - ['@1 strip_leading "    "', '""']
+    - ['@1 strip_leading " a b"', '"a b"']
+
+- id: word_count
+  category: string
+  prompt: |
+    Write `: word_count:int s:str` returning the number of words in s, where words are separated by exactly one space and s has no leading or trailing spaces. The empty string has 0 words.
+  solution: |
+    : spaces:int s:str
+        ? = sl $ s 0
+            0
+            + ? = ss $ s 0 1 " " 1 0 @1 spaces ss $ s 1 - sl $ s 1
+
+    : word_count:int s:str
+        ? = sl $ s 0
+            0
+            + 1 @1 spaces $ s
+  cases:
+    - ['@1 word_count "the quick brown fox"', "4"]
+    - ['@1 word_count "hello"', "1"]
+    - ['@1 word_count ""', "0"]
+
+- id: replace_char
+  category: string
+  prompt: |
+    Write `: replace_char:str s:str from:str to:str` returning s with every occurrence of the single character `from` replaced by the string `to`.
+  solution: |
+    : replace_char:str s:str from:str to:str
+        ? = sl $ s 0
+            ""
+            sc ? = ss $ s 0 1 $ from $ to ss $ s 0 1 @3 replace_char ss $ s 1 - sl $ s 1 $ from $ to
+  cases:
+    - ['@3 replace_char "a-b-c" "-" "+"', '"a+b+c"']
+    - ['@3 replace_char "hello" "l" "L"', '"heLLo"']
+    - ['@3 replace_char "abc" "x" "y"', '"abc"']
+    - ['@3 replace_char "a b" " " "%20"', '"a%20b"']
+
+- id: starts_with
+  category: string
+  prompt: |
+    Write `: starts_with:bool s:str prefix:str` returning 1 if s begins with prefix, else 0. Every string starts with "".
+  solution: |
+    : starts_with:bool s:str prefix:str
+        ? gt sl $ prefix sl $ s
+            0
+            = ss $ s 0 sl $ prefix $ prefix
+  cases:
+    - ['@2 starts_with "hello" "he"', "1"]
+    - ['@2 starts_with "hello" "lo"', "0"]
+    - ['@2 starts_with "he" "hello"', "0"]
+    - ['@2 starts_with "abc" ""', "1"]
+
+- id: pad_left
+  category: string
+  prompt: |
+    Write `: pad_left:str s:str width:int ch:str` returning s left-padded with the single character ch until it is at least width characters long.
+  solution: |
+    : pad_left:str s:str width:int ch:str
+        ? lt sl $ s $ width
+            @3 pad_left sc $ ch $ s $ width $ ch
+            $ s
+  cases:
+    - ['@3 pad_left "42" 5 "0"', '"00042"']
+    - ['@3 pad_left "hello" 3 "*"', '"hello"']
+    - ['@3 pad_left "" 2 "x"', '"xx"']
+
+- id: join_range
+  category: string
+  prompt: |
+    Write `: join_range:str n:int` returning the integers 1..n joined by commas ("1,2,3" for n = 3). n <= 0 gives "".
+  solution: |
+    : join_from:str i:int n:int
+        ? = $ i $ n
+            str $ i
+            sc str $ i sc "," @2 join_from + $ i 1 $ n
+
+    : join_range:str n:int
+        ? lt $ n 1
+            ""
+            @2 join_from 1 $ n
+  cases:
+    - ['@1 join_range 3', '"1,2,3"']
+    - ['@1 join_range 1', '"1"']
+    - ['@1 join_range 0', '""']
+    - ['@1 join_range 11', '"1,2,3,4,5,6,7,8,9,10,11"']
+
+- id: fizzbuzz
+  category: string
+  prompt: |
+    Write `: fizzbuzz:str n:int` returning "FizzBuzz" if n is divisible by 15, "Fizz" if divisible by 3, "Buzz" if divisible by 5, otherwise n as a decimal string.
+  solution: |
+    : fizzbuzz:str n:int
+        L m3 = - $ n * / $ n 3 3 0
+        L m5 = - $ n * / $ n 5 5 0
+        ? & $ m3 $ m5
+            "FizzBuzz"
+            ? $ m3
+                "Fizz"
+                ? $ m5
+                    "Buzz"
+                    str $ n
+  cases:
+    - ['@1 fizzbuzz 15', '"FizzBuzz"']
+    - ['@1 fizzbuzz 9', '"Fizz"']
+    - ['@1 fizzbuzz 10', '"Buzz"']
+    - ['@1 fizzbuzz 7', '"7"']
+
+- id: same_ci
+  category: stdlib
+  prompt: |
+    Write `: same_ci:bool a:str b:str` returning 1 if a and b are equal ignoring Unicode case (so "Straße" equals "STRASSE"), else 0. Use the standard library.
+  solution: |
+    I str eq_ci
+
+    : same_ci:bool a:str b:str
+        @2 eq_ci $ a $ b
+  cases:
+    - ['@2 same_ci "Hello" "hELLO"', "1"]
+    - ['@2 same_ci "Straße" "STRASSE"', "1"]
+    - ['@2 same_ci "abc" "abd"', "0"]
+
+- id: parse_sum
+  category: stdlib
+  prompt: |
+    Write `: parse_sum:int s:str` that evaluates a string of non-negative integers joined by "+" (for example "3+4+10" gives 17; "8" gives 8).
+  solution: |
+    I num int
+
+    : parse_sum:int s:str
+        L p sf $ s "+"
+        ? lt $ p 0
+            @1 int $ s
+            + @1 int ss $ s 0 $ p @1 parse_sum ss $ s + $ p 1 - - sl $ s $ p 1
+  cases:
+    - ['@1 parse_sum "3+4+10"', "17"]
+    - ['@1 parse_sum "8"', "8"]
+    - ['@1 parse_sum "100+200"', "300"]
+
+- id: sum_csv
+  category: stdlib
+  prompt: |
+    Write `: sum_csv:int line:str` returning the sum of the comma-separated non-negative integers in line ("1,2,3" gives 6). The empty string gives 0.
+  solution: |
+    I num int
+
+    : sum_from:int line:str i:int
+        L f sp $ line "," $ i
+        ? = sl $ f 0
+            0
+            + @1 int $ f @2 sum_from $ line + $ i 1
+
+    : sum_csv:int line:str
+        @2 sum_from $ line 0
+  cases:
+    - ['@1 sum_csv "1,2,3"', "6"]
+    - ['@1 sum_csv ""', "0"]
+    - ['@1 sum_csv "40"', "40"]
+    - ['@1 sum_csv "10,20,30,40"', "100"]
+
+- id: parse_or_default
+  category: stdlib
+  prompt: |
+    Write `: parse_or_default:int s:str d:int` that parses s as a decimal integer and returns it, or returns d when s is not a valid integer. Use the standard library's numeric parsing and its last-error code.
+  solution: |
+    I num int
+    I err code
+
+    : parse_or_default:int s:str d:int
+        L v @1 int $ s
+        ? = @0 code 0
+            $ v
+            $ d
+  cases:
+    - ['@2 parse_or_default "42" 0', "42"]
+    - ['@2 parse_or_default "abc" -1', "-1"]
+    - ['@2 parse_or_default "-7" 0', "-7"]
+
+- id: add_tax
+  category: money
+  prompt: |
+    Write `: add_tax:money amount:money rate:money` returning amount plus amount multiplied by rate, using exact fixed-point money arithmetic (rate %0.0850 means 8.5%).
+  solution: |
+    : add_tax:money amount:money rate:money
+        %+ $ amount %* $ amount $ rate
+  cases:
+    - ["@2 add_tax %100.00 %0.0850", "%108.50"]
+    - ["@2 add_tax %19.90 %0.0850", "%21.5915"]
+    - ["@2 add_tax %50.00 %0", "%50.00"]
+
+- id: line_total
+  category: money
+  prompt: |
+    Write `: line_total:money unit:money qty:int` returning unit price times an integer quantity as exact money (unit %2.50 with qty 3 gives %7.50).
+  solution: |
+    : line_total:money unit:money qty:int
+        %* $ unit * $ qty 10000
+  cases:
+    - ["@2 line_total %2.50 3", "%7.50"]
+    - ["@2 line_total %19.99 0", "%0"]
+    - ["@2 line_total %0.0001 10000", "%1.00"]
+
+- id: money_label
+  category: money
+  prompt: |
+    Write `: money_label:str m:money` returning the string "USD " followed by the money value formatted with four decimals (for %12.5 return "USD 12.5000").
+  solution: |
+    : money_label:str m:money
+        sc "USD " %str $ m
+  cases:
+    - ['@1 money_label %12.5', '"USD 12.5000"']
+    - ['@1 money_label %0', '"USD 0.0000"']
+    - ['@1 money_label %-3.25', '"USD -3.2500"']
+
+- id: split_bill
+  category: money
+  prompt: |
+    Write `: split_bill:money total:money people:int` returning total divided evenly among an integer number of people as money (%90.00 among 3 gives %30.00).
+  solution: |
+    : split_bill:money total:money people:int
+        %/ $ total * $ people 10000
+  cases:
+    - ["@2 split_bill %90.00 3", "%30.00"]
+    - ["@2 split_bill %10.00 4", "%2.50"]
+    - ["@2 split_bill %7.00 1", "%7.00"]
+
+- id: apply_discount
+  category: money
+  prompt: |
+    Write `: apply_discount:money price:money pct:int` returning price reduced by an integer percentage pct (price %80.00 with pct 25 gives %60.00).
+  solution: |
+    : apply_discount:money price:money pct:int
+        %- $ price %/ %* $ price * $ pct 10000 %100
+  cases:
+    - ["@2 apply_discount %80.00 25", "%60.00"]
+    - ["@2 apply_discount %19.99 0", "%19.99"]
+    - ["@2 apply_discount %50.00 100", "%0"]
+    - ["@2 apply_discount %10.00 15", "%8.50"]
+
+- id: status_text
+  category: control
+  prompt: |
+    Write `: status_text:str code:int` mapping 200 to "OK", 201 to "Created", 404 to "Not Found", 500 to "Internal Server Error", and anything else to "Unknown". Use a multi-way match.
+  solution: |
+    : status_text:str code:int
+        match $ code 4
+            200 "OK"
+            201 "Created"
+            404 "Not Found"
+            500 "Internal Server Error"
+            "Unknown"
+  cases:
+    - ['@1 status_text 200', '"OK"']
+    - ['@1 status_text 404', '"Not Found"']
+    - ['@1 status_text 500', '"Internal Server Error"']
+    - ['@1 status_text 418', '"Unknown"']
+
+- id: grade
+  category: control
+  prompt: |
+    Write `: grade:str score:int` returning "A" for 90 and above, "B" for 80-89, "C" for 70-79, "D" for 60-69, and "F" otherwise.
+  solution: |
+    : grade:str score:int
+        ? gt $ score 89
+            "A"
+            ? gt $ score 79
+                "B"
+                ? gt $ score 69
+                    "C"
+                    ? gt $ score 59
+                        "D"
+                        "F"
+  cases:
+    - ['@1 grade 95', '"A"']
+    - ['@1 grade 90', '"A"']
+    - ['@1 grade 85', '"B"']
+    - ['@1 grade 60', '"D"']
+    - ['@1 grade 12', '"F"']
+
+- id: day_name
+  category: control
+  prompt: |
+    Write `: day_name:str d:int` returning "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat" for d = 0..6, and "invalid" for anything else.
+  solution: |
+    : day_name:str d:int
+        match $ d 7
+            0 "Sun"
+            1 "Mon"
+            2 "Tue"
+            3 "Wed"
+            4 "Thu"
+            5 "Fri"
+            6 "Sat"
+            "invalid"
+  cases:
+    - ['@1 day_name 0', '"Sun"']
+    - ['@1 day_name 3', '"Wed"']
+    - ['@1 day_name 6', '"Sat"']
+    - ['@1 day_name 7', '"invalid"']
+
+- id: sign
+  category: control
+  prompt: |
+    Write `: sign:int x:int` returning -1 for negative x, 0 for zero, and 1 for positive x.
+  solution: |
+    : sign:int x:int
+        ? lt $ x 0
+            -1
+            ? = $ x 0
+                0
+                1
+  cases:
+    - ['@1 sign -42', "-1"]
+    - ['@1 sign 0', "0"]
+    - ['@1 sign 9', "1"]
+
+- id: safe_div
+  category: control
+  prompt: |
+    Write `: safe_div:int a:int b:int` returning the integer quotient a / b, but returning -1 immediately when b is 0. Use an early return for the zero check.
+  solution: |
+    : safe_div:int a:int b:int
+        . ? = $ b 0
+            R -1
+            0
+        / $ a $ b
+  cases:
+    - ['@2 safe_div 10 2', "5"]
+    - ['@2 safe_div 7 0', "-1"]
+    - ['@2 safe_div 9 4', "2"]
+
+- id: trap_risky
+  category: control
+  prompt: |
+    Your module must include this helper exactly as written:
+
+        : risky:int x:int
+            ? lt $ x 0
+                ! "negative input"
+                * $ x 2
+
+    Then write `: guarded:int x:int` that returns risky(x), or 0 if risky panics. Use a trap to recover from the panic.
+  solution: |
+    : risky:int x:int
+        ? lt $ x 0
+            ! "negative input"
+            * $ x 2
+
+    : guarded:int x:int
+        ^
+            @1 risky $ x
+            0
+  cases:
+    - ['@1 guarded 5', "10"]
+    - ['@1 guarded -1', "0"]
+    - ['@1 guarded 0', "0"]
+
+- id: total_value
+  category: shape
+  prompt: |
+    Declare the shape `# Item name:str price:int qty:int` exactly as written, then write `: total_value:int items:Item` returning the sum of price * qty over every row of items (0 for an empty instance).
+  solution: |
+    # Item name:str price:int qty:int
+
+    : total_from:int items:Item i:int
+        ? = $ i sl $ items
+            0
+            + * G $ items price $ i G $ items qty $ i @2 total_from $ items + $ i 1
+
+    : total_value:int items:Item
+        @2 total_from $ items 0
+  tests_raw: |
+    M "test" "total of three rows" : zz_hidden_0:int
+        L it N Item 3
+        . S $ it name 0 "a"
+        . S $ it price 0 10
+        . S $ it qty 0 2
+        . S $ it name 1 "b"
+        . S $ it price 1 5
+        . S $ it qty 1 3
+        . S $ it name 2 "c"
+        . S $ it price 2 60
+        . S $ it qty 2 1
+        ? = @1 total_value $ it 95
+            0
+            ! "expected 95"
+
+    M "test" "empty instance" : zz_hidden_1:int
+        L it N Item 0
+        ? = @1 total_value $ it 0
+            0
+            ! "expected 0"
+
+- id: count_expensive
+  category: shape
+  prompt: |
+    Declare the shape `# Item name:str price:int qty:int` exactly as written, then write `: count_expensive:int items:Item threshold:int` returning how many rows have price strictly greater than threshold.
+  solution: |
+    # Item name:str price:int qty:int
+
+    : ce_from:int items:Item t:int i:int
+        ? = $ i sl $ items
+            0
+            + ? gt G $ items price $ i $ t 1 0 @3 ce_from $ items $ t + $ i 1
+
+    : count_expensive:int items:Item threshold:int
+        @3 ce_from $ items $ threshold 0
+  tests_raw: |
+    M "test" "two above 20" : zz_hidden_0:int
+        L it N Item 4
+        . S $ it price 0 10
+        . S $ it price 1 25
+        . S $ it price 2 20
+        . S $ it price 3 99
+        ? = @2 count_expensive $ it 20 2
+            0
+            ! "expected 2"
+
+    M "test" "none above" : zz_hidden_1:int
+        L it N Item 2
+        . S $ it price 0 1
+        . S $ it price 1 2
+        ? = @2 count_expensive $ it 100 0
+            0
+            ! "expected 0"
+
+- id: max_price
+  category: shape
+  prompt: |
+    Declare the shape `# Item name:str price:int qty:int` exactly as written, then write `: max_price:int items:Item` returning the largest price in a non-empty instance (prices may be negative).
+  solution: |
+    # Item name:str price:int qty:int
+
+    : mp_from:int items:Item i:int best:int
+        ? = $ i sl $ items
+            $ best
+            L p G $ items price $ i
+            @3 mp_from $ items + $ i 1 ? gt $ p $ best $ p $ best
+
+    : max_price:int items:Item
+        @3 mp_from $ items 1 G $ items price 0
+  tests_raw: |
+    M "test" "max in middle" : zz_hidden_0:int
+        L it N Item 3
+        . S $ it price 0 4
+        . S $ it price 1 40
+        . S $ it price 2 7
+        ? = @1 max_price $ it 40
+            0
+            ! "expected 40"
+
+    M "test" "all negative" : zz_hidden_1:int
+        L it N Item 2
+        . S $ it price 0 -9
+        . S $ it price 1 -3
+        ? = @1 max_price $ it -3
+            0
+            ! "expected -3"
+
+- id: make_squares
+  category: shape
+  prompt: |
+    Declare the shape `# Point x:int y:int` exactly as written, then write `: make_squares:Point n:int` returning a new Point instance with n rows where row i has x = i and y = i * i.
+  solution: |
+    # Point x:int y:int
+
+    : fill_pts:Point p:Point i:int
+        ? = $ i sl $ p
+            $ p
+            . S $ p x $ i $ i
+            . S $ p y $ i * $ i $ i
+              @2 fill_pts $ p + $ i 1
+
+    : make_squares:Point n:int
+        L p N Point $ n
+        @2 fill_pts $ p 0
+  tests_raw: |
+    M "test" "row count" : zz_hidden_0:int
+        L p @1 make_squares 5
+        ? = sl $ p 5
+            0
+            ! "expected 5 rows"
+
+    M "test" "row 4 values" : zz_hidden_1:int
+        L p @1 make_squares 5
+        ? & = G $ p x 4 4 = G $ p y 4 16
+            0
+            ! "expected x=4 y=16"
+
+- id: pairs_json
+  category: shape
+  prompt: |
+    Declare the shape `# Pair k:str v:int` exactly as written, then write `: pairs_json:str p:Pair` returning the instance serialized as a JSON array of row objects, e.g. [{"k":"a","v":1},{"k":"b","v":2}].
+  solution: |
+    # Pair k:str v:int
+
+    : pairs_json:str p:Pair
+        jpa $ p
+  tests_raw: |
+    M "test" "two rows" : zz_hidden_0:int
+        L p N Pair 2
+        . S $ p k 0 "a"
+        . S $ p v 0 1
+        . S $ p k 1 "b"
+        . S $ p v 1 2
+        ? = @1 pairs_json $ p "[{\"k\":\"a\",\"v\":1},{\"k\":\"b\",\"v\":2}]"
+            0
+            ! "wrong json"
+
+    M "test" "empty" : zz_hidden_1:int
+        L p N Pair 0
+        ? = @1 pairs_json $ p "[]"
+            0
+            ! "expected []"
+
+- id: user_age
+  category: json
+  prompt: |
+    Declare the shape `# User name:str age:int` exactly as written, then write `: user_age:int js:str` that unpacks columnar JSON such as {"name":["ann"],"age":[41]} into a User instance and returns the age of row 0, or -1 if the JSON does not unpack.
+  solution: |
+    # User name:str age:int
+
+    : user_age:int js:str
+        L u ju $ js "User"
+        ? = $ u 0
+            -1
+            G $ u age 0
+  cases:
+    - ['@1 user_age "{\"name\":[\"ann\"],\"age\":[41]}"', "41"]
+    - ['@1 user_age "{\"name\":[\"bo\",\"cy\"],\"age\":[7,9]}"', "7"]
+    - ['@1 user_age "{\"name\":[\"x\"],\"age\":[\"old\"]}"', "-1"]
+
+- id: json_name
+  category: json
+  prompt: |
+    Write `: json_name:str js:str` that parses a JSON object with the standard library's json module and returns its "name" string field (for {"name":"bo","id":3} return "bo").
+  solution: |
+    I json parse
+    I json get_str
+
+    : json_name:str js:str
+        L h @1 parse $ js
+        @2 get_str $ h "name"
+  cases:
+    - ['@1 json_name "{\"name\":\"bo\",\"id\":3}"', '"bo"']
+    - ['@1 json_name "{\"id\":1,\"name\":\"zed\"}"', '"zed"']
+
+- id: double_qty
+  category: shape
+  prompt: |
+    Declare the shape `# Item name:str price:int qty:int` exactly as written, then write `: double_qty:Item items:Item` returning a new instance where every qty is doubled and the other columns are unchanged. Use the built-in column map.
+  solution: |
+    # Item name:str price:int qty:int
+
+    : dbl:int x:int
+        * $ x 2
+
+    : double_qty:Item items:Item
+        map $ items "qty" dbl
+  tests_raw: |
+    M "test" "doubled" : zz_hidden_0:int
+        L it N Item 2
+        . S $ it name 0 "a"
+        . S $ it price 0 3
+        . S $ it qty 0 4
+        . S $ it name 1 "b"
+        . S $ it price 1 5
+        . S $ it qty 1 10
+        L d @1 double_qty $ it
+        ? & & = G $ d qty 0 8 = G $ d qty 1 20 & = G $ d price 1 5 = G $ d name 0 "a"
+            0
+            ! "wrong doubled values"
+
+- id: count_out_of_stock
+  category: shape
+  prompt: |
+    Declare the shape `# Item name:str price:int qty:int` exactly as written, then write `: count_out_of_stock:int items:Item` returning how many rows have qty equal to 0. Use the built-in row filter.
+  solution: |
+    # Item name:str price:int qty:int
+
+    : out_of_stock:bool name:str price:int qty:int
+        = $ qty 0
+
+    : count_out_of_stock:int items:Item
+        sl flt $ items out_of_stock
+  tests_raw: |
+    M "test" "two empty" : zz_hidden_0:int
+        L it N Item 3
+        . S $ it name 0 "a"
+        . S $ it qty 0 0
+        . S $ it name 1 "b"
+        . S $ it qty 1 5
+        . S $ it name 2 "c"
+        . S $ it qty 2 0
+        ? = @1 count_out_of_stock $ it 2
+            0
+            ! "expected 2"
+
+- id: price_sum
+  category: money
+  prompt: |
+    Declare the shape `# Line sku:str amount:money` exactly as written, then write `: price_sum:money lines:Line` returning the exact money total of the amount column.
+  solution: |
+    # Line sku:str amount:money
+
+    : ps_from:money lines:Line i:int
+        ? = $ i sl $ lines
+            %0
+            %+ G $ lines amount $ i @2 ps_from $ lines + $ i 1
+
+    : price_sum:money lines:Line
+        @2 ps_from $ lines 0
+  tests_raw: |
+    M "test" "three lines" : zz_hidden_0:int
+        L l N Line 3
+        . S $ l amount 0 %0.10
+        . S $ l amount 1 %0.20
+        . S $ l amount 2 %19.90
+        ? = @1 price_sum $ l %20.20
+            0
+            ! "expected 20.20"
