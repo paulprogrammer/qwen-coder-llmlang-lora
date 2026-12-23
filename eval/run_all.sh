@@ -29,6 +29,7 @@ trap 'podman rm -f llm-serve >/dev/null 2>&1 || true' EXIT
 scripts/wait_server.sh
 
 uv run python eval/run_llmlang_eval.py --run "$RUN" --samples 5 2>&1 | grep -v 'it/s' | tail -5
+uv run python eval/run_holdout_b.py --run "$RUN" 2>&1 | grep 'pass@1'
 if [ "$GENERAL" = 1 ]; then
   eval/run_evalplus.sh "$RUN" 2>&1 | tail -12
   uv run python eval/run_lcb.py --run "$RUN" 2>&1 | tail -12

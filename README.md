@@ -4,39 +4,41 @@ LoRA fine-tuning of Qwen2.5-Coder (1.5B and 7B Instruct) to write llmlang, with 
 
 ## Problem
 
-llmlang has no presence in any pretraining corpus. Its prefix-arity syntax (`+ $ a $ b`, `@2 gcd $ b - $ a ...`), affine ownership markers, and absence of loops or a modulo operator are foreign to every code model. Qwen2.5-Coder-1.5B scores 0% on the held-out llmlang suite, and still 0% with the full 10k-token language specification in its context window. The real corpus is small (about 250 `.llm` files, 15k lines), so training on it alone teaches syntax but not fluency.
+llmlang has no presence in any pretraining corpus. Its prefix-arity syntax (`+ $ a $ b`, `@2 gcd $ b - $ a ...`), affine ownership markers, and absence of loops or a modulo operator are foreign to every code model. Qwen2.5-Coder-1.5B scores 0% on the held-out llmlang suite, and still 0% with the full 10k-token language specification in its context window. The real corpus is small: 93 usable source files yield about 390 distinct functions.
 
 ## Approach
 
 ```mermaid
 flowchart LR
-    A[Real corpus<br/>llmlang, docs, pepperminto] --> C[build_corpus.py]
-    B[self-oss-instruct<br/>scalar Python tasks] --> D[make_task_pool.py<br/>asserts to llmlang tests]
-    D --> E[run_distill.py<br/>7B + spec teacher]
-    E -->|compiler + M test filter| F[build_sft.py]
-    C --> F
-    F --> G[train_lora.py<br/>Unsloth LoRA / QLoRA]
+    A[Real corpus<br/>llmlang, docs, pepperminto] --> B[build_units.py<br/>compile-verified slices]
+    B --> C[describe_units.py<br/>7B back-translation]
+    N[Negative compiler tests] --> R[build_repairs.py<br/>hand fixes, verified]
+    C --> F[build_sft.py]
+    R --> F
+    F --> G[train_lora.py<br/>4-bit QLoRA]
     G --> H[merge, GGUF]
     H --> I[eval/run_all.sh]
 ```
 
-1. **Real corpus** (`scripts/build_corpus.py`): whole programs, prefix-to-continuation windows for large services, rosetta translations (Python/Go/Node.js to llmlang and back), negative tests turned into "will this compile?" pairs with real compiler diagnostics, and documentation sections. Three files are held out by path and by content hash for the perplexity eval.
-2. **Task pool** (`scripts/make_task_pool.py`): 2,006 tasks from `bigcode/self-oss-instruct-sc2-exec-filter-50k` whose asserts use only int/str/bool literals. The asserts become llmlang hidden tests mechanically, so every task is machine-verifiable.
-3. **Self-distillation** (`distill/run_distill.py`): the 7B base model with the spec and three verified few-shot exemplars in context samples solutions. Only completions that compile and pass every hidden test are kept. Failing attempts paired with their diagnostics become repair examples.
-4. **SFT mixture** (`scripts/build_sft.py`): distilled solutions and repairs plus corpus families, with prompts that never include the spec. Training moves the in-context knowledge into the weights.
-5. **Training** (`train/train_lora.py`): rank-32 LoRA on all attention and MLP projections, loss on assistant turns only. The 1.5B trains in bf16; the 7B trains as 4-bit QLoRA at sequence length 2048 to fit 8 GB.
+1. **Units** (`scripts/build_units.py`): slices each source file into single functions, self-contained modules (a function plus its transitive helpers, shapes, and imports), and small whole programs. Every slice compiles. Functions that share a name with a holdout function, or are at least 85% similar to one, are dropped along with everything that depends on them.
+2. **Prompts** (`scripts/describe_units.py`): the local 7B describes each unit in plain English. In a reviewed sample of 26, roughly three quarters were accurate; the rest were vague or partly wrong. Speculative closing sentences are stripped mechanically.
+3. **Repair traces** (`scripts/build_repairs.py`): 64 of the 68 negative compiler tests are paired with a hand-written minimal fix (`data_src/negative_fixes.yaml`) and their real diagnostic. 58 remain after the holdout-overlap filter. Matching DPO triples go to `data/dpo/`; no preference pass has been run.
+4. **Training** (`train/train_lora.py`): 4-bit QLoRA, rank 32 on all seven linear projections, micro-batch 1 with 16 accumulation steps, sequence length 2048, loss on assistant turns only. Prompts never include the language spec.
+
+Synthetic data is available but unused so far: `scripts/make_task_pool.py` builds 2,006 machine-verifiable tasks and `distill/run_distill.py` samples them with compiler-in-the-loop rejection. A 46-task pilot with the untuned 7B solved 5, and no repair turn ever succeeded.
 
 ## Benchmarks
 
 | Benchmark | What it measures | Source |
 |---|---|---|
-| llmlang suite, `zero` | llmlang skill from weights alone: 55 hand-written tasks across scalar, string, money, control flow, shapes (SoA), JSON, stdlib; hidden `M "test"` tests | `eval/llmlang/tasks.yaml` |
-| llmlang suite, `spec` | same tasks with the spec in the system prompt: the in-context baseline a LoRA has to beat | same |
+| Holdout A, `zero` | llmlang skill from weights alone: 55 hand-written tasks across scalar, string, money, control flow, shapes (SoA), JSON, stdlib; hidden `M "test"` tests | `eval/llmlang/tasks.yaml` |
+| Holdout B, `zero` | 30 program-level tasks (29 compiler tests, rosetta 08): the model writes the functions, the hidden original `main` runs them, and stdout must match exactly | `eval/programs/` |
+| Holdouts A and B, `spec` | same tasks with the spec in the system prompt; a reference condition only | same |
 | Held-out perplexity | prediction of real production llmlang never seen in training | `data/heldout/` |
 | HumanEval+ / MBPP+ | Python regression (catastrophic forgetting) | evalplus |
 | LiveCodeBench v6 easy+medium | harder Python regression, contests 2025-01 to 2025-04 (after the model's cutoff) | LiveCodeBench |
 
-Every reference solution in the llmlang suite is verified against its own tests (`scripts/verify_tasks.py`). The scorer is checked against wrong answers, compile errors, and model-written tests. Eval tasks whose function names also occur in the training corpus (`fib`, `line_total`, `status_text`) are reported separately as "clean" scores.
+Every reference solution in the llmlang suite is verified against its own tests (`scripts/verify_tasks.py`). The scorer is checked against wrong answers, compile errors, and model-written tests. Holdout B references all pass, and `eval/programs/build_tasks.py` replaces each function with a type-correct stub to confirm the harness notices. A few stubs go undetected, so a Holdout B pass is strong evidence for the task as a whole and weaker evidence for each function in it.
 
 All generation benchmarks run through one llama.cpp CUDA server. A base model and its fine-tune share a quantization (1.5B: Q8_0, 7B: Q4_K_M), so the inference stack cannot confound the comparison.
 
@@ -49,16 +51,17 @@ See `results/REPORT.md` (regenerated by `scripts/report.py`).
 ```bash
 uv sync                                      # Python 3.12, torch cu128, unsloth, evalplus
 uv run python scripts/verify_tasks.py        # answer key sanity check
-uv run python scripts/build_corpus.py        # real-corpus SFT families
-uv run python scripts/make_task_pool.py      # verifiable distillation tasks
+uv run python eval/programs/build_tasks.py   # rebuild and verify Holdout B
+uv run python scripts/build_units.py         # compile-verified corpus slices
+uv run python scripts/build_repairs.py       # negative tests to repair traces
 
 # Baselines
 scripts/to_gguf.sh models/Qwen2.5-Coder-7B-Instruct models/gguf/qwen7b-base.Q4_K_M.gguf Q4_K_M
 eval/run_all.sh qwen7b-base models/gguf/qwen7b-base.Q4_K_M.gguf models/Qwen2.5-Coder-7B-Instruct --4bit
 
-# Distill with the 7B teacher, assemble, train, evaluate
+# Describe any units without a stored description, assemble, train, evaluate
 scripts/serve.sh models/gguf/qwen7b-base.Q4_K_M.gguf &
-uv run python distill/run_distill.py --out data/distill/r1_7b_spec.jsonl
+scripts/wait_server.sh && uv run python scripts/describe_units.py
 podman rm -f llm-serve
 uv run python scripts/build_sft.py
 uv run python train/train_lora.py --model models/Qwen2.5-Coder-1.5B-Instruct --out runs/lora-1.5b
