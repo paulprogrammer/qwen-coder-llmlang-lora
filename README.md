@@ -76,3 +76,14 @@ eval/run_all.sh qwen1.5b-lora models/gguf/qwen1.5b-lora.Q8_0.gguf runs/lora-1.5b
 - Fedora's packaged `llama-server` is a ROCm build that silently runs on the AMD iGPU. `scripts/serve.sh` uses the official `ghcr.io/ggml-org/llama.cpp:server-cuda` image under podman (CDI GPU passthrough) instead.
 - The system Python (3.15) is too new for PyTorch; the project pins 3.12 through uv.
 - 8 GB of VRAM holds one model at a time: stop the server (`podman rm -f llm-serve`) before training.
+
+## Training on Modal
+
+`cloud/modal_train.py` trains on a rented GPU and brings back only the adapter. Everything else stays local. It needs the Modal CLI (`uv tool install modal`), a logged-in account with a payment method, and a spending limit set in Modal, since usage beyond the included credits is billed.
+
+```
+modal run cloud/modal_train.py --run timing --max-steps 10       # short paid test
+modal run --detach cloud/modal_train.py --run my-run --epochs 2
+modal volume get qwen-coder-lora runs/my-run/adapter runs/my-run/
+uv run python train/merge_adapter.py runs/my-run/adapter models/Qwen2.5-Coder-7B-Instruct runs/my-run/merged
+```

@@ -21,6 +21,7 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 | 7B untrained | - | 92a7e9e | 0/36 | 0/55 | 0/30 | 83.5 | 67.7 | 36.8 | - |
 | 7B v1 | 2,186 | 92a7e9e | **11/36** | 26/55 | 11/30 | 78.7 | 66.7 | 30.5 | 0.401 |
 | 7B v2 (source prompts) | 2,217 | 92a7e9e | **13/36** | 31/55 | 9/30 | - | - | - | 0.413 |
+| 7B v2, one epoch | 2,217 | 92a7e9e | 8/36 | 22/55 | 9/30 | - | - | - | 0.408 |
 
 ## 2026-12-22: Harness and baselines
 
@@ -98,7 +99,7 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 - One training run per arm, and the data also gained a few units and repairs, so the change cannot be credited to the prompts alone.
 - Validation loss was again lowest at the end of epoch 1 (0.379 at step 140) and ended at 0.413. Two rounds now show the same shape, so one epoch is the next recipe change to test.
 
-## 2026-12-23: Round 6, one epoch (7b v2-1ep, running)
+## 2026-12-23: Round 6, one epoch (7b v2-1ep)
 
 - Question: does the second epoch overfit? Both 7B runs had their lowest validation loss at the end of epoch 1. Same model, data (`data/sft/train.jsonl`, 2,217 examples), compiler pin, and seed as round 5. Only `--epochs` changed, which also shortens the learning-rate schedule.
 
@@ -111,3 +112,16 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 - The whole-program limit was 1,300 tokens, which rejected every one of these programs even though they fit the 2,048-token training window. It is now 1,850. Functions and modules keep the old limit.
 - Before the next training run: repeat the 7B memory test, since the longest examples will be longer than in round 5.
 - llmlang `f6bc279` adds 4 programs that split text with `sf` (passwd, HTTP headers, INI, Java properties): 28 functions before removing repeated helpers, all with prompts, no overlap with test tasks. 12 are recursive functions that slice strings. 3 of the 4 fit as whole programs.
+
+### Round 6 results: one epoch is clearly worse
+
+- Final set 13 to 8 of 36 greedy, 55 to 30 of 180 sampled (per-task permutation test p = 0.003). Holdout A 31 to 22 of 55. Holdout B unchanged at 9 of 30.
+- Final-set compile rate fell from 69% to 50%, and wrong helper argument counts on Holdout A rose from 1 of 160 to 16 of 174.
+- Lesson: validation loss does not predict llmlang skill here. One epoch had the slightly lower loss (0.408 against 0.413) and much worse code. Choose recipes by compiled and tested output. The rise in loss during epoch 2 was misread as overfitting.
+- Decision: keep two epochs. Three is worth testing.
+
+## 2026-12-23: Cloud training on Modal
+
+- Problem: one 7B run occupies the laptop for an hour, and 14B does not fit in 8 GB.
+- `cloud/modal_train.py` runs the unchanged trainer on a rented GPU with the locked packages and returns only the adapter (319 MB). `train/merge_adapter.py` merges it locally. Remerging round 6's adapter that way reproduced all 339 tensors exactly, so cloud and local runs share the same path to the benchmarks.
+- Status: the image builds. No GPU job has run yet, because Modal requires a payment method first. Speed and cost are still estimates.

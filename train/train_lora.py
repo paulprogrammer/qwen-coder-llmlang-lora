@@ -44,6 +44,7 @@ def main() -> None:
     ap.add_argument("--eval-steps", type=int, default=20)
     ap.add_argument("--save-steps", type=int, default=0,
                     help="checkpoint every N steps; rerunning with the same --out resumes")
+    ap.add_argument("--max-steps", type=int, default=0, help="stop after N steps (timing and memory tests)")
     ap.add_argument("--no-merge", action="store_true")
     args = ap.parse_args()
 
@@ -78,7 +79,8 @@ def main() -> None:
             max_length=args.max_seq, packing=False,
             per_device_train_batch_size=args.batch, per_device_eval_batch_size=args.batch,
             gradient_accumulation_steps=args.grad_accum,
-            num_train_epochs=args.epochs, learning_rate=args.lr,
+            num_train_epochs=args.epochs, max_steps=args.max_steps or -1,
+            learning_rate=args.lr,
             lr_scheduler_type="cosine", warmup_ratio=0.03, weight_decay=0.01,
             optim="adamw_8bit", bf16=True, logging_steps=5,
             eval_strategy="steps", eval_steps=args.eval_steps, eval_on_start=True,
@@ -93,7 +95,7 @@ def main() -> None:
     stats = trainer.train(resume_from_checkpoint=resume)
     final_eval = trainer.evaluate()
     gib = 1024 ** 3
-    vram = {"peak_allocated_gib": round(torch.cuda.max_memory_allocated() / gib, 3),
+    vram = {"device": torch.cuda.get_device_name(0), "peak_allocated_gib": round(torch.cuda.max_memory_allocated() / gib, 3),
             "peak_reserved_gib": round(torch.cuda.max_memory_reserved() / gib, 3),
             "device_total_gib": round(torch.cuda.get_device_properties(0).total_memory / gib, 3)}
     history = trainer.state.log_history
