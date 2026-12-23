@@ -16,6 +16,11 @@ from pathlib import Path
 
 import yaml
 
+# `llmlang test` keeps every compiled test binary (about 2 MB each) under $TMPDIR and
+# never evicts them. A day of benchmarks filled an 18 GB /tmp quota, which turns
+# correct answers into link failures. Every generated answer is unique, so caching is useless here.
+os.environ.setdefault("LLM_TEST_CACHE_DIR", "off")
+
 ROOT = Path(__file__).resolve().parent.parent
 TASKS_PATH = ROOT / "eval" / "llmlang" / "tasks.yaml"
 LLMLANG = os.environ.get("LLMLANG_BIN", "llmlang")
@@ -46,7 +51,7 @@ def build_tests(task: dict) -> str:
             f'M "test" "case {i}" : zz_hidden_{i}:int\n'
             f"    ? = {call} {expect}\n"
             f"        0\n"
-            f'        ! "case {i} failed: {call.replace(chr(34), "")}"\n'
+            f'        ! "case {i} failed: {re.sub(chr(91) + chr(92) * 2 + chr(34) + chr(93), "", call)}"\n'
         )
     if task.get("tests_raw"):
         parts.append(task["tests_raw"])
