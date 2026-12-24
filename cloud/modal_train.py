@@ -50,7 +50,8 @@ def fetch_model(repo: str, revision: str) -> str:
 
 
 @app.function(image=image, volumes={VOL: volume}, gpu="A10", cpu=CPU, memory=MEMORY_MIB,
-              timeout=2 * 3600, retries=modal.Retries(max_retries=2, initial_delay=10.0))
+              timeout=2 * 3600, retries=modal.Retries(max_retries=2, initial_delay=10.0),
+              scaledown_window=5)  # an idle GPU container is still billed
 def train(run: str, model: str, extra: list[str]) -> str:
     import time
     volume.reload()

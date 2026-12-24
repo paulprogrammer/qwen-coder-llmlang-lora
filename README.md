@@ -87,3 +87,5 @@ modal run --detach cloud/modal_train.py --run my-run --epochs 2
 modal volume get qwen-coder-lora runs/my-run/adapter runs/my-run/
 uv run python train/merge_adapter.py runs/my-run/adapter models/Qwen2.5-Coder-7B-Instruct runs/my-run/merged
 ```
+
+After a detached run, check `modal container list`. An idle container keeps billing until it exits. `modal app stop <app-id>` ends it.

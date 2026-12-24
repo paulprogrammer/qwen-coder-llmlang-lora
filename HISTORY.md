@@ -142,3 +142,5 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 
 - Question: two epochs beat one by a wide margin, so does a third help? Same data files, seed, and 4-bit recipe as round 7. Only `--epochs` differs, apart from the hardware (A10 instead of the laptop GPU).
 - Benchmarks run locally after round 7 finishes. The job is limited to 2 hours per attempt with two retries, about $9 at worst.
+- Trained in 42 minutes on the A10 (about 4.9 s per step, 18.8 GiB peak) for about $1.10. The container was still up, and billable, shortly after the job ended, so it was stopped by hand and the script now asks Modal to release an idle GPU after 5 seconds.
+- Validation loss was lowest at step 140 (0.352) and jumped from 0.379 to 0.481 at the start of epoch 3, ending at 0.458. Round 6 showed that loss is a poor guide to llmlang skill, so the benchmarks decide.
