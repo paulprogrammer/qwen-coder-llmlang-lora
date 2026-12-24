@@ -68,7 +68,7 @@ def train(run: str, model: str, extra: list[str]) -> str:
 
 @app.local_entrypoint()
 def main(run: str, epochs: float = 2, gpu: str = "A10", max_steps: int = 0, save_steps: int = 40,
-         batch: int = 1, grad_accum: int = 16, data: str = "data/sft",
+         batch: int = 1, grad_accum: int = 16, seed: int = 3407, data: str = "data/sft",
          repo: str = "Qwen/Qwen2.5-Coder-7B-Instruct", revision: str = "") -> None:
     src = ROOT / data
     try:
@@ -83,5 +83,5 @@ def main(run: str, epochs: float = 2, gpu: str = "A10", max_steps: int = 0, save
             up.put_file(src / name, f"runs/{run}/data/{name}")
     model = fetch_model.remote(repo, revision)
     extra = ["--epochs", str(epochs), "--save-steps", str(save_steps), "--max-steps", str(max_steps),
-             "--batch", str(batch), "--grad-accum", str(grad_accum)]
+             "--batch", str(batch), "--grad-accum", str(grad_accum), "--seed", str(seed)]
     print(train.with_options(gpu=gpu).remote(run, model, extra))

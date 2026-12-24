@@ -24,6 +24,8 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 | 7B v2, one epoch | 2,217 | 92a7e9e | 8/36 | 22/55 | 9/30 | - | - | - | 0.408 |
 | 7B v3 (string, `sf`, money examples) | 2,736 | 8086005 | **15/36** | 38/55 | 12/30 | - | - | - | 0.376 |
 | 7B v3, three epochs (Modal) | 2,736 | 8086005 | 8/36 | 34/55 | 13/30 | - | - | - | 0.458 |
+| 7B v3, seed 1 (Modal) | 2,736 | 8086005 | running | | | | | | |
+| 7B v3, seed 2 (Modal) | 2,736 | 8086005 | running | | | | | | |
 
 ## 2026-12-22: Harness and baselines
 
@@ -160,3 +162,10 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 - Decision: two epochs stays the default. 7B v3 is the current best model.
 - Individual tasks swing widely between runs (`rev_str` went 6, 1, 0 of 6 across v2, v3, and v3-3ep; `fizzbuzz` 6, 6, 0). No recipe has been trained with more than one seed, so run-to-run noise is unmeasured and may be as large as the recent gains.
 - Persistent failures in all three: `csv_field`, `word_count`, dividing money by an integer with `💰/`, and the invented `num to_str`.
+
+## 2026-12-23: Round 9, how noisy is a training run? (7b v3-s1 and v3-s2, running)
+
+- Question: single tasks swing between runs, and every recipe so far was trained once. How much do scores move when only the seed changes?
+- Same data, two epochs, and 4-bit recipe as 7B v3 (seed 3407). Seeds 1 and 2 train in parallel on Modal A10s, and are merged and benchmarked locally.
+- The spread across the three seeds is the yardstick for judging earlier and later gains.
+- Also filed llmlang #66, a proposal for `///` doc comments carried into `.llmi` interfaces. If adopted, `scripts/repo_prompts.py` must accept both styles.
