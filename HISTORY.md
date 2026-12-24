@@ -211,3 +211,8 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 - Local paths removed from result files, and the scripts no longer record them. `REPORT.md` now includes the final set. Removed `data/corpus_manifest.json`, left over from a deleted script.
 - `LICENSE` now covers the llmlang test programs copied into Holdout B, with their copyright holder's agreement.
 - Still open: whether to publish the training data and model.
+
+## 2026-12-23: llmlang pin moved to 9710ed9
+
+- The last four llmlang commits were rewritten to correct the author address, so `8086005` became `9710ed9`. The files are identical. Provenance files from earlier runs keep the old ID.
+- Checked by rebuilding: the compiler builds from the new pin, and `build_data.sh --published` still matches the 7B v3 data byte for byte.
