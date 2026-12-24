@@ -8,7 +8,7 @@ work/
 tools/llama.cpp/
 tools/LiveCodeBench/
 # Generated data: rebuilt deterministically by the scripts. The small JSON
-# reports (corpus manifest, SFT mix) are kept for provenance.
+# reports (units manifest, SFT mix) are kept for provenance.
 data/*
 !data/*.json
 # evalplus working dirs are large and regenerated per run

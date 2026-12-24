@@ -97,7 +97,7 @@ def port_examples() -> list[dict]:
             if len(srcs) == 1:
                 user = (f"Port this {lang} program to llmlang with identical behavior.\n\n"
                         f"```{fence}\n{srcs[0].read_text().strip()}\n```\n\n{RULES['program']}")
-                out.append(chat(user, code, "port", str(target)))
+                out.append(chat(user, code, "port", str(target.relative_to(PROJ))))
     return out
 
 

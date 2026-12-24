@@ -216,3 +216,9 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 
 - The last four llmlang commits were rewritten to correct the author address, so `8086005` became `9710ed9`. The files are identical. Provenance files from earlier runs keep the old ID.
 - Checked by rebuilding: the compiler builds from the new pin, and `build_data.sh --published` still matches the 7B v3 data byte for byte.
+
+## 2026-12-23: Release packages, and a checksum nobody else could match
+
+- Nine training rows recorded an absolute local path in their `source` field, so the published checksum depended on where the repository was checked out. The path is now relative. Prompts, answers, and order are unchanged, so the trained models are unaffected. The 7B v3 training file is now sha256 `1810431d919bf6d4` (was `16011f4d95725e05`).
+- `scripts/make_release.py` assembles the model and dataset folders, with cards from `release/`. Each data row carries its license: 806 rows derived from self-oss-instruct are ODC-By, the rest CC0.
+- The adapter recorded a local folder as its base model. The release copy names the public one. Checked by loading it: it runs and writes code that compiles.
