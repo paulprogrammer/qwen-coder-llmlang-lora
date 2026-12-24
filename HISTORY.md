@@ -193,3 +193,12 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 - Part of the cause is the tokenizer: llmlang averages 2.7 characters per token against 3.6 for Python, because no tokenizer was trained on it. It is also longer in characters (1.05x Java to 1.41x Python), so the tokenizer is only part of it.
 - Removing every borrow mark would save 8%, and every `@N` 6%.
 - Limits: nine small programs, source files only, no manifests, and no measure of retries or failed attempts. Total tokens to a working program is the comparison that matters, and it has not been run.
+
+### Follow-up: isolation, measured on spearmint
+
+- Argument: a llmlang service sits in one file, so unrelated services can leave the context window. `scripts/service_context.py` checks this against the Node.js backend the services replaced (last present at `775b7c182^` in pepperminto-enhanced).
+- Isolation holds. Seven of the eight files are services of 4.0k to 14.3k tokens, and none imports another. Each needs only `spearmint_common`, whose exported signatures take 108 tokens.
+- Tickets: 14.0k tokens for the llmlang service plus those signatures, against 17.1k across 18 TypeScript files, or 21.4k with the Prisma schema.
+- Total size is about equal: 61.0k tokens of llmlang against 58.5k of TypeScript, with 29 npm dependencies on the Node side. The feature sets differ (129 Node routes, and new multi-tenant features in llmlang), so totals are only indicative.
+- An untrained model also needs the 10.9k-token spec, which raises the tickets working set to 24.9k and cancels the saving. Teaching the model the language is what makes the isolation pay.
+- Caveat: one service per file is an architectural choice available in any language. Built-in HTTP, SQL, and auth make it natural here, but the comparison is one-file services against a layered monolith.
