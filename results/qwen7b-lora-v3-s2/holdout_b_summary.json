@@ -1,0 +1,60 @@
+{
+  "zero": {
+    "tasks": 30,
+    "compile_pass@1": 0.4666666666666667,
+    "test_pass@1": 0.4,
+    "passed": [
+      "prog-borrowed_to_owned_params",
+      "prog-complex_ownership",
+      "prog-fn_result_shape_test",
+      "prog-len_of_temporary",
+      "prog-negative_numbers_test",
+      "prog-prune_concat_test",
+      "prog-result_set_cells",
+      "prog-returned_instance_param",
+      "prog-security_unwind_and_emit",
+      "prog-simd_perf_test",
+      "prog-soa_refcount_ops",
+      "prog-user_fn_borrows"
+    ],
+    "failure_diagnostics": {
+      "E010": 5,
+      "E001": 5,
+      "E024": 2,
+      "runtime/test": 2,
+      "E005": 1,
+      "E013": 1,
+      "E002": 1,
+      "E022": 1
+    }
+  },
+  "spec": {
+    "tasks": 30,
+    "compile_pass@1": 0.5666666666666667,
+    "test_pass@1": 0.43333333333333335,
+    "passed": [
+      "prog-borrowed_to_owned_params",
+      "prog-business",
+      "prog-cell_ownership",
+      "prog-complex_ownership",
+      "prog-complex_soa_transform",
+      "prog-fn_result_shape_test",
+      "prog-negative_numbers_test",
+      "prog-prune_concat_test",
+      "prog-result_set_cells",
+      "prog-security_bounds_arith_test",
+      "prog-security_unwind_and_emit",
+      "prog-soa_refcount_ops",
+      "prog-user_fn_borrows"
+    ],
+    "failure_diagnostics": {
+      "E024": 4,
+      "runtime/test": 4,
+      "E001": 3,
+      "E010": 2,
+      "E002": 2,
+      "E027": 1,
+      "E009": 1
+    }
+  }
+}

@@ -24,8 +24,8 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 | 7B v2, one epoch | 2,217 | 92a7e9e | 8/36 | 22/55 | 9/30 | - | - | - | 0.408 |
 | 7B v3 (string, `sf`, money examples) | 2,736 | 8086005 | **15/36** | 38/55 | 12/30 | - | - | - | 0.376 |
 | 7B v3, three epochs (Modal) | 2,736 | 8086005 | 8/36 | 34/55 | 13/30 | - | - | - | 0.458 |
-| 7B v3, seed 1 (Modal) | 2,736 | 8086005 | running | | | | | | |
-| 7B v3, seed 2 (Modal) | 2,736 | 8086005 | running | | | | | | |
+| 7B v3, seed 1 (Modal) | 2,736 | 8086005 | 15/36 | 31/55 | 12/30 | - | - | - | 0.388 |
+| 7B v3, seed 2 (Modal) | 2,736 | 8086005 | 13/36 | 29/55 | 12/30 | - | - | - | 0.377 |
 
 ## 2026-12-22: Harness and baselines
 
@@ -163,9 +163,25 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 - Individual tasks swing widely between runs (`rev_str` went 6, 1, 0 of 6 across v2, v3, and v3-3ep; `fizzbuzz` 6, 6, 0). No recipe has been trained with more than one seed, so run-to-run noise is unmeasured and may be as large as the recent gains.
 - Persistent failures in all three: `csv_field`, `word_count`, dividing money by an integer with `💰/`, and the invented `num to_str`.
 
-## 2026-12-23: Round 9, how noisy is a training run? (7b v3-s1 and v3-s2, running)
+## 2026-12-23: Round 9, how noisy is a training run? (7b v3-s1 and v3-s2)
 
 - Question: single tasks swing between runs, and every recipe so far was trained once. How much do scores move when only the seed changes?
 - Same data, two epochs, and 4-bit recipe as 7B v3 (seed 3407). Seeds 1 and 2 train in parallel on Modal A10s, and are merged and benchmarked locally.
 - The spread across the three seeds is the yardstick for judging earlier and later gains.
 - Also filed llmlang #66, a proposal for `///` doc comments carried into `.llmi` interfaces. If adopted, `scripts/repo_prompts.py` must accept both styles.
+
+### Round 9 results: seed noise is large
+
+| 7B v3, two epochs | seed 3407 | seed 1 | seed 2 | mean | std dev | v2 (one run) |
+|---|---|---|---|---|---|---|
+| Final, greedy (36) | 15 | 15 | 13 | 14.3 | 1.2 | 13 |
+| Final, sampled (180) | 64 | 73 | 51 | 62.7 | 11.1 | 55 |
+| Holdout A, greedy (55) | 38 | 31 | 29 | 32.7 | 4.7 | 31 |
+| Holdout A, sampled (275) | 163 | 141 | 143 | 149.0 | 12.2 | 150 |
+| Holdout B (30) | 12 | 12 | 12 | 12.0 | 0 | 9 |
+
+- The round 7 jump on Holdout A (31 to 38) was mostly a lucky seed. Averaged over seeds, the new examples show no gain on A, a small unproven one on the final set (p = 0.33), and a consistent 12 against 9 on Holdout B, where v2 has only one run.
+- Yardstick: two single runs need to differ by roughly 30 of 180 on the final sampled score before the gap is clearly more than seed noise. This rests on a spread estimated from three runs, so treat it as rough. Smaller effects need several seeds per recipe.
+- Conclusions that survive: 7B beats 1.5B by a wide margin, and one epoch is worse than two (87 against 150 of 275 on A). Doubtful: v1 to v2, v2 to v3, and two against three epochs.
+- Eight Holdout A tasks were never solved by any seed in the sampled answers: `isqrt`, `is_pal_num`, `modpow`, `csv_field`, `word_count`, `sum_csv`, `user_age`, `double_qty`.
+- Modal cost for both runs: about $1.41. Month to date: $2.70. Hardware also differs between seed 3407 (laptop) and seeds 1 and 2 (A10).

@@ -1,0 +1,19 @@
+{
+  "model": "/vol/models/Qwen2.5-Coder-7B-Instruct",
+  "out": "/vol/runs/qwen7b-lora-v3-s2",
+  "train": "/vol/runs/qwen7b-lora-v3-s2/data/train.jsonl",
+  "val": "/vol/runs/qwen7b-lora-v3-s2/data/val.jsonl",
+  "max_seq": 2048,
+  "rank": 32,
+  "alpha": 32,
+  "dropout": 0.0,
+  "epochs": 2.0,
+  "lr": 0.0002,
+  "batch": 1,
+  "grad_accum": 16,
+  "seed": 2,
+  "eval_steps": 20,
+  "save_steps": 40,
+  "max_steps": 0,
+  "no_merge": true
+}

@@ -13,8 +13,10 @@ convert() {
   uv run python train/merge_adapter.py $OUT/adapter $B $OUT/merged
   scripts/to_gguf.sh $OUT/merged "$GGUF" Q4_K_M
 }
-for N in 1 2; do
+for N in 2 1; do
   RUN=qwen7b-lora-v3-s$N; OUT=runs/lora-7b-v3-s$N; GGUF=models/gguf/$RUN.Q4_K_M.gguf
+  # loss_curve.csv is the last file the download fetches
+  for _ in $(seq 360); do [ -s $OUT/loss_curve.csv ] && break; sleep 10; done
   stage 7b-v3-s$N-gguf convert
   stage 7b-v3-s$N-eval eval/run_all.sh $RUN "$GGUF" $OUT/merged --4bit
 done
