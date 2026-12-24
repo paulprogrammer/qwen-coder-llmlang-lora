@@ -22,7 +22,7 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 | 7B v1 | 2,186 | 92a7e9e | **11/36** | 26/55 | 11/30 | 78.7 | 66.7 | 30.5 | 0.401 |
 | 7B v2 (source prompts) | 2,217 | 92a7e9e | **13/36** | 31/55 | 9/30 | - | - | - | 0.413 |
 | 7B v2, one epoch | 2,217 | 92a7e9e | 8/36 | 22/55 | 9/30 | - | - | - | 0.408 |
-| 7B v3 (string, `sf`, money examples) | 2,736 | 8086005 | running | | | | | | |
+| 7B v3 (string, `sf`, money examples) | 2,736 | 8086005 | **15/36** | 38/55 | 12/30 | - | - | - | 0.376 |
 | 7B v3, three epochs (Modal) | 2,736 | 8086005 | running | | | | | | |
 
 ## 2026-12-22: Harness and baselines
@@ -130,7 +130,7 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 - Peak VRAM was 18.8 GiB against 6.1 locally. Unsloth keeps activations in memory instead of recomputing them when the card has room. It can also swap the 4-bit base for int8 on larger cards, which would change the recipe, so the trainer now pins 4-bit. The A10 results were the same with and without the pin, and rounds 4 to 7 all logged 4-bit.
 - Projected cost on today's data: roughly $0.75 to $1.00 for two epochs, $1.10 to $1.45 for three.
 
-## 2026-12-23: Round 7, new source examples (7b v3, running)
+## 2026-12-23: Round 7, new source examples (7b v3)
 
 - Question: do the 33 new llmlang example programs fix the string, splitting, and money failures? Same recipe as round 5 (two epochs).
 - Built from llmlang 8086005, llmlang-docs ceb85b4, spearmint 5ff808b60. 2,736 training examples (up from 2,217) and 38% more answer tokens. Validation set size unchanged at 33.
@@ -144,3 +144,11 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 - Benchmarks run locally after round 7 finishes. The job is limited to 2 hours per attempt with two retries, about $9 at worst.
 - Trained in 42 minutes on the A10 (about 4.9 s per step, 18.8 GiB peak) for about $1.10. The container was still up, and billable, shortly after the job ended, so it was stopped by hand and the script now asks Modal to release an idle GPU after 5 seconds.
 - Validation loss was lowest at step 140 (0.352) and jumped from 0.379 to 0.481 at the start of epoch 3, ending at 0.458. Round 6 showed that loss is a poor guide to llmlang skill, so the benchmarks decide.
+
+### Round 7 results
+
+- Best run so far on every llmlang test. Against 7B v2: final set 13 to 15 of 36 greedy and 55 to 64 of 180 sampled, Holdout A 31 to 38 of 55, Holdout B 9 to 12 of 30.
+- None of the gains is significant alone (per-task permutation p: final 0.35, A 0.29, B 0.55). They all point the same way.
+- Final-set tasks solved at least once in five samples rose from 58% to 72%.
+- Holdout A string tasks rose from 6 to 9 of 13 greedy, but A was the source of the request for those examples. Money slipped from 5 to 3 of 6.
+- Wrong helper argument counts crept up on Holdout A, from 1 of 160 answers to 10 of 182.
