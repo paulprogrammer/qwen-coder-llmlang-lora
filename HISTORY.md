@@ -23,7 +23,7 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 | 7B v2 (source prompts) | 2,217 | 92a7e9e | **13/36** | 31/55 | 9/30 | - | - | - | 0.413 |
 | 7B v2, one epoch | 2,217 | 92a7e9e | 8/36 | 22/55 | 9/30 | - | - | - | 0.408 |
 | 7B v3 (string, `sf`, money examples) | 2,736 | 8086005 | **15/36** | 38/55 | 12/30 | - | - | - | 0.376 |
-| 7B v3, three epochs (Modal) | 2,736 | 8086005 | running | | | | | | |
+| 7B v3, three epochs (Modal) | 2,736 | 8086005 | 8/36 | 34/55 | 13/30 | - | - | - | 0.458 |
 
 ## 2026-12-22: Harness and baselines
 
@@ -138,7 +138,7 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 - Memory test on the 32 longest examples: 6.1 GiB peak.
 - Caveat: the new examples were requested after reading Holdout A failures, so A will flatter this run. Judge it on the final set and Holdout B.
 
-## 2026-12-23: Round 8, three epochs, first full Modal run (7b v3-3ep, running)
+## 2026-12-23: Round 8, three epochs, first full Modal run (7b v3-3ep)
 
 - Question: two epochs beat one by a wide margin, so does a third help? Same data files, seed, and 4-bit recipe as round 7. Only `--epochs` differs, apart from the hardware (A10 instead of the laptop GPU).
 - Benchmarks run locally after round 7 finishes. The job is limited to 2 hours per attempt with two retries, about $9 at worst.
@@ -152,3 +152,11 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 - Final-set tasks solved at least once in five samples rose from 58% to 72%.
 - Holdout A string tasks rose from 6 to 9 of 13 greedy, but A was the source of the request for those examples. Money slipped from 5 to 3 of 6.
 - Wrong helper argument counts crept up on Holdout A, from 1 of 160 answers to 10 of 182.
+
+### Round 8 results: no benefit from a third epoch
+
+- Against two epochs on the same data: final set 15 to 8 of 36 greedy (1 gained, 8 lost) and 64 to 55 of 180 sampled. Holdout A 38 to 34 of 55 greedy, 163 of 275 sampled for both. Holdout B 12 to 13 of 30.
+- The sampled differences are not significant (per-task permutation p: final 0.44, A 1.0), so the fair reading is no better, possibly worse, for 50% more compute. Hardware also differed (A10 against the laptop GPU).
+- Decision: two epochs stays the default. 7B v3 is the current best model.
+- Individual tasks swing widely between runs (`rev_str` went 6, 1, 0 of 6 across v2, v3, and v3-3ep; `fizzbuzz` 6, 6, 0). No recipe has been trained with more than one seed, so run-to-run noise is unmeasured and may be as large as the recent gains.
+- Persistent failures in all three: `csv_field`, `word_count`, dividing money by an integer with `💰/`, and the invented `num to_str`.
