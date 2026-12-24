@@ -16,7 +16,7 @@
     "def_lines": 10,
     "main_lines": 20,
     "status": "build_failed",
-    "error": "E017 (/home/paul/PROJ/qwen-coder-lora/work/llmlang/tests/lang/ap_import_test.llm:8): module 'lib_ap' interface (lib_ap.llmi) not found in import paths; pass -I <path>\nError: llmlang failed to compile /home/paul/PROJ/qwen-coder-lora/work/llmlang/tests/lang/ap_import_test.llm\n"
+    "error": "E017 (work/llmlang/tests/lang/ap_import_test.llm:8): module 'lib_ap' interface (lib_ap.llmi) not found in import paths; pass -I <path>\nError: llmlang failed to compile work/llmlang/tests/lang/ap_import_test.llm\n"
   },
   {
     "path": "tests/lang/business.llm",
@@ -271,7 +271,7 @@
     "def_lines": 7,
     "main_lines": 9,
     "status": "build_failed",
-    "error": "E017 (/home/paul/PROJ/qwen-coder-lora/work/llmlang/tests/lang/import_verify.llm:5): module 'lib_math' interface (lib_math.llmi) not found in import paths; pass -I <path>\nError: llmlang failed to compile /home/paul/PROJ/qwen-coder-lora/work/llmlang/tests/lang/import_verify.llm\n"
+    "error": "E017 (work/llmlang/tests/lang/import_verify.llm:5): module 'lib_math' interface (lib_math.llmi) not found in import paths; pass -I <path>\nError: llmlang failed to compile work/llmlang/tests/lang/import_verify.llm\n"
   },
   {
     "path": "tests/lang/json_row_pack_test.llm",
@@ -465,7 +465,7 @@
     "def_lines": 39,
     "main_lines": 3,
     "status": "build_failed",
-    "error": "E017 (/home/paul/PROJ/qwen-coder-lora/work/llmlang/tests/lang/remit_import_test.llm:5): module 'lib_remit' interface (lib_remit.llmi) not found in import paths; pass -I <path>\nError: llmlang failed to compile /home/paul/PROJ/qwen-coder-lora/work/llmlang/tests/lang/remit_import_test.llm\n"
+    "error": "E017 (work/llmlang/tests/lang/remit_import_test.llm:5): module 'lib_remit' interface (lib_remit.llmi) not found in import paths; pass -I <path>\nError: llmlang failed to compile work/llmlang/tests/lang/remit_import_test.llm\n"
   },
   {
     "path": "tests/lang/security_bounds_arith_test.llm",

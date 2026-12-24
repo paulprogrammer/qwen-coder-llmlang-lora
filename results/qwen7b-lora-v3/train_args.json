@@ -1,8 +1,8 @@
 {
   "model": "models/Qwen2.5-Coder-7B-Instruct",
   "out": "runs/lora-7b-v3",
-  "train": "/home/paul/PROJ/qwen-coder-lora/data/sft/train.jsonl",
-  "val": "/home/paul/PROJ/qwen-coder-lora/data/sft/val.jsonl",
+  "train": "data/sft/train.jsonl",
+  "val": "data/sft/val.jsonl",
   "max_seq": 2048,
   "rank": 32,
   "alpha": 32,

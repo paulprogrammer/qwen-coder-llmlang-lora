@@ -1,81 +1,128 @@
 # qwen-coder-lora
 
-LoRA fine-tuning of Qwen2.5-Coder (1.5B and 7B Instruct) to write llmlang, with before-and-after benchmarks for llmlang skill and general coding regression.
+Fine-tuning Qwen2.5-Coder to write [llmlang](https://github.com/paulprogrammer/llmlang), with a compiler-graded benchmark and everything needed to repeat the work.
 
 ## Problem
 
-llmlang has no presence in any pretraining corpus. Its prefix-arity syntax (`+ $ a $ b`, `@2 gcd $ b - $ a ...`), affine ownership markers, and absence of loops or a modulo operator are foreign to every code model. Qwen2.5-Coder-1.5B scores 0% on the held-out llmlang suite, and still 0% with the full 10k-token language specification in its context window. The real corpus is small: 93 usable source files yield about 390 distinct functions.
+Code models do not know llmlang. Untrained Qwen2.5-Coder 7B solves none of the tasks here from memory. Putting the 10,900-token language specification in the prompt barely helps, and it takes context away from the actual work. There is also little llmlang to learn from: the public code in three repositories comes to about 275,000 tokens.
+
+This repository tests whether direct training on that small corpus fixes the problem, and measures how far the results can be trusted.
+
+## Results
+
+Percent of tasks where the model's first answer compiles and passes hidden tests:
+
+| Model | Holdout A (55 functions) | Holdout B (30 programs) | Final set (36 functions) |
+|---|---|---|---|
+| Untrained 7B | 0 | 0 | 0 |
+| Untrained 7B, spec in the prompt | 4 | 3 | not tested |
+| Trained 7B v3, no spec, mean of three seeds | 59 | 40 | 40 |
+| Trained 7B v3, no spec, range over seeds | 53 to 69 | 40 to 40 | 36 to 42 |
+
+Every run is in [results/REPORT.md](results/REPORT.md). The reasoning behind each round, including the mistakes, is in [HISTORY.md](HISTORY.md).
+
+What the evidence supports:
+
+- Training works, by a margin far beyond run-to-run noise.
+- The 7B beats the 1.5B on the same recipe, and two epochs beat one.
+- A trained model scores better on Holdout A without the specification in its prompt than with it.
+
+What it does not support:
+
+- Differences of a few tasks between runs. Three seeds of one recipe differ by up to 9 of 55 on Holdout A, so the gains from v1 to v2 to v3 are unproven, and so is the choice between two and three epochs.
+- Claims about large models. Only Qwen2.5-Coder 1.5B and 7B were tested.
+- Claims about large programs. The tasks are single functions and small programs.
+- Independence. The language, the tasks, and the training data share an author, and Holdouts A and B guided the choice of training data. The final set did not, and is reported only as totals.
+
+### Token cost
+
+`scripts/token_density.py` compares nine equivalent programs in six languages. llmlang takes more tokens than every other language tested: 1.37 times Go, 1.67 times Python. Existing tokenizers were not trained on it, and it is also longer in characters.
+
+`scripts/service_context.py` looks at working sets instead. The spearmint tickets service needs 14,000 tokens of llmlang in context, against 17,100 across 18 files for the Node.js backend it replaced. A model that needs the specification loses that advantage. This compares single-file services with a layered monolith, and the feature sets differ.
 
 ## Approach
 
 ```mermaid
 flowchart LR
-    A[Real corpus<br/>llmlang, docs, pepperminto] --> B[build_units.py<br/>compile-verified slices]
-    B --> C[describe_units.py<br/>7B back-translation]
-    N[Negative compiler tests] --> R[build_repairs.py<br/>hand fixes, verified]
-    C --> F[build_sft.py]
+    A[llmlang, llmlang-docs, spearmint] --> B[build_units.py<br/>slices that compile]
+    N[Negative compiler tests] --> R[build_repairs.py<br/>verified fixes]
+    P[Public Python functions] --> T[translate_pool.py<br/>verified translations]
+    H[Hand-written and generated] --> W[targeted.py, loops.py]
+    B --> F[build_sft.py]
     R --> F
+    T --> F
+    W --> F
     F --> G[train_lora.py<br/>4-bit QLoRA]
-    G --> H[merge, GGUF]
-    H --> I[eval/run_all.sh]
+    G --> I[eval/run_all.sh]
 ```
 
-1. **Units** (`scripts/build_units.py`): slices each source file into single functions, self-contained modules (a function plus its transitive helpers, shapes, and imports), and small whole programs. Every slice compiles. Functions that share a name with a holdout function, or are at least 85% similar to one, are dropped along with everything that depends on them.
-2. **Prompts** (`scripts/describe_units.py`): the local 7B describes each unit in plain English. In a reviewed sample of 26, roughly three quarters were accurate; the rest were vague or partly wrong. Speculative closing sentences are stripped mechanically.
-3. **Repair traces** (`scripts/build_repairs.py`): 64 of the 68 negative compiler tests are paired with a hand-written minimal fix (`data_src/negative_fixes.yaml`) and their real diagnostic. 58 remain after the holdout-overlap filter. Matching DPO triples go to `data/dpo/`; no preference pass has been run.
-4. **Training** (`train/train_lora.py`): 4-bit QLoRA, rank 32 on all seven linear projections, micro-batch 1 with 16 accumulation steps, sequence length 2048, loss on assistant turns only. Prompts never include the language spec.
+The 7B v3 training set has 2,736 examples:
 
-Synthetic data is available but unused so far: `scripts/make_task_pool.py` builds 2,006 machine-verifiable tasks and `distill/run_distill.py` samples them with compiler-in-the-loop rejection. A 46-task pilot with the untuned 7B solved 5, and no repair turn ever succeeded.
+| Source | Examples | How it is checked |
+|---|---|---|
+| Functions, modules, and programs from the three repositories | 1,265 | Each slice compiles |
+| Python functions translated to llmlang | 806 | Compiles, passes the original asserts, matches the Python on generated inputs |
+| Hand-written, for weak areas (140, each used twice) | 280 | Compiles and passes tests |
+| Generated integer loops | 240 | Same checks as the translations |
+| Compiler error and minimal fix | 136 | The original fails with the expected code, the fix compiles |
+| Ports from the rosetta programs | 9 | Taken from working programs |
+
+- Prompts: most repository examples use the `// Prompt:` comments in the source. The local 7B described the rest (`scripts/describe_units.py`). Answers contain no prompt comments.
+- Isolation: a training function is dropped if it shares a name with a holdout function, or is at least 85% similar to one. Anything that depends on it goes too.
+- Training: rank 32 on all seven linear projections, micro-batch 1 with 16 accumulation steps, sequence length 2048, loss on the answers only. Prompts never include the specification.
 
 ## Benchmarks
 
 | Benchmark | What it measures | Source |
 |---|---|---|
-| Holdout A, `zero` | llmlang skill from weights alone: 55 hand-written tasks across scalar, string, money, control flow, shapes (SoA), JSON, stdlib; hidden `M "test"` tests | `eval/llmlang/tasks.yaml` |
-| Holdout B, `zero` | 30 program-level tasks (29 compiler tests, rosetta 08): the model writes the functions, the hidden original `main` runs them, and stdout must match exactly | `eval/programs/` |
-| Holdouts A and B, `spec` | same tasks with the spec in the system prompt; a reference condition only | same |
-| Held-out perplexity | prediction of real production llmlang never seen in training | `data/heldout/` |
-| HumanEval+ / MBPP+ | Python regression (catastrophic forgetting) | evalplus |
-| LiveCodeBench v6 easy+medium | harder Python regression, contests 2025-01 to 2025-04 (after the model's cutoff) | LiveCodeBench |
+| Holdout A | 55 hand-written functions with hidden tests | `eval/llmlang/tasks.yaml` |
+| Holdout B | 30 programs: the model writes the functions, the original `main` runs them, and output must match exactly | `eval/programs/` |
+| Final set | 36 sealed functions. Look at totals only, and never tune against it | `eval/final/tasks.yaml` |
+| Held-out perplexity | Prediction of real llmlang left out of training | `data/heldout/` |
+| Python benchmarks | Optional, with `--general`. Not a goal | evalplus, LiveCodeBench |
 
-Every reference solution in the llmlang suite is verified against its own tests (`scripts/verify_tasks.py`). The scorer is checked against wrong answers, compile errors, and model-written tests. Holdout B references all pass, and `eval/programs/build_tasks.py` replaces each function with a type-correct stub to confirm the harness notices. A few stubs go undetected, so a Holdout B pass is strong evidence for the task as a whole and weaker evidence for each function in it.
+Reference solutions are verified against their own tests. Some wrong function bodies still pass Holdout B, so treat a pass there as evidence for the whole program and weaker evidence for each function. All models run through one llama.cpp server, and a base model and its fine-tune share a quantization (1.5B: Q8_0, 7B: Q4_K_M).
 
-All generation benchmarks run through one llama.cpp CUDA server. A base model and its fine-tune share a quantization (1.5B: Q8_0, 7B: Q4_K_M), so the inference stack cannot confound the comparison.
+## Reproducing it
 
-## Results
-
-See `results/REPORT.md` (regenerated by `scripts/report.py`).
-
-The reasoning behind each change, and what it did to the scores, is logged in [HISTORY.md](HISTORY.md).
-
-## Running it
+You need Linux, an NVIDIA GPU with 8 GB, podman with GPU access, [uv](https://docs.astral.sh/uv/), and whatever llmlang needs to build. Check out the sources as siblings of this repository, at the commits behind the 7B v3 results:
 
 ```bash
-uv sync                                      # Python 3.12, torch cu128, unsloth, evalplus
-uv run python scripts/verify_tasks.py        # answer key sanity check
-uv run python eval/programs/build_tasks.py   # rebuild and verify Holdout B
-uv run python scripts/build_units.py         # compile-verified corpus slices
-uv run python scripts/build_repairs.py       # negative tests to repair traces
-
-# Baselines
-scripts/to_gguf.sh models/Qwen2.5-Coder-7B-Instruct models/gguf/qwen7b-base.Q4_K_M.gguf Q4_K_M
-eval/run_all.sh qwen7b-base models/gguf/qwen7b-base.Q4_K_M.gguf models/Qwen2.5-Coder-7B-Instruct --4bit
-
-# Describe any units without a stored description, assemble, train, evaluate
-scripts/serve.sh models/gguf/qwen7b-base.Q4_K_M.gguf &
-scripts/wait_server.sh && uv run python scripts/describe_units.py
-podman rm -f llm-serve
-uv run python scripts/build_sft.py
-uv run python train/train_lora.py --model models/Qwen2.5-Coder-1.5B-Instruct --out runs/lora-1.5b
-scripts/to_gguf.sh runs/lora-1.5b/merged models/gguf/qwen1.5b-lora.Q8_0.gguf Q8_0
-eval/run_all.sh qwen1.5b-lora models/gguf/qwen1.5b-lora.Q8_0.gguf runs/lora-1.5b/merged
+git clone https://github.com/paulprogrammer/llmlang ../llmlang
+git clone https://github.com/paulprogrammer/llmlang-docs ../llmlang-docs
+git clone https://github.com/paulprogrammer/spearmint ../pepperminto-enhanced   # the scripts expect this name
+git -C ../llmlang-docs checkout ceb85b4
+git -C ../pepperminto-enhanced checkout 5ff808b60
 ```
 
-## Environment notes
+The llmlang commit is pinned in `data_src/llmlang.commit`, and the scripts build it in `work/` without touching your checkout.
 
-- Fedora's packaged `llama-server` is a ROCm build that silently runs on the AMD iGPU. `scripts/serve.sh` uses the official `ghcr.io/ggml-org/llama.cpp:server-cuda` image under podman (CDI GPU passthrough) instead.
-- The system Python (3.15) is too new for PyTorch; the project pins 3.12 through uv.
-- 8 GB of VRAM holds one model at a time: stop the server (`podman rm -f llm-serve`) before training.
+```bash
+scripts/setup.sh                      # Python environment, tools, base models, datasets, compiler
+scripts/build_data.sh --published     # about 90 seconds; prints the checksums to compare
+eval "$(scripts/build_compiler.sh)"   # put the pinned compiler on PATH
+
+# Untrained baseline
+B=models/Qwen2.5-Coder-7B-Instruct
+scripts/to_gguf.sh $B models/gguf/base.Q4_K_M.gguf Q4_K_M
+eval/run_all.sh my-base models/gguf/base.Q4_K_M.gguf $B --4bit
+
+# Train (about 75 minutes on an RTX 5070 Laptop), then benchmark (about 16 minutes)
+uv run python train/train_lora.py --model $B --out runs/my-run --epochs 2 --save-steps 40
+scripts/to_gguf.sh runs/my-run/merged models/gguf/my-run.Q4_K_M.gguf Q4_K_M
+eval/run_all.sh my-run models/gguf/my-run.Q4_K_M.gguf runs/my-run/merged --4bit
+uv run python scripts/report.py
+```
+
+Expect scores within the seed range above; training is not deterministic across machines. `scripts/compare_seeds.py` compares repeat runs. Without `--published`, `build_data.sh` adds four translations that a since-fixed quoting bug in the harness had rejected.
+
+`scripts/round*.sh` are the exact commands of past rounds, kept as a record. `distill/` holds an early self-distillation pilot that solved 5 of 46 tasks. None of its output is in the training data.
+
+### Environment notes
+
+- Some distributions package a `llama-server` built for AMD GPUs, which ignores the NVIDIA card. `scripts/serve.sh` uses the official CUDA container instead.
+- PyTorch does not support the newest Python versions, so the project pins 3.12 through uv.
+- 8 GB of VRAM holds one model at a time. Stop the server (`podman rm -f llm-serve`) before training.
 
 ## Training on Modal
 
@@ -89,3 +136,16 @@ uv run python train/merge_adapter.py runs/my-run/adapter models/Qwen2.5-Coder-7B
 ```
 
 After a detached run, check `modal container list`. An idle container keeps billing until it exits. `modal app stop <app-id>` ends it.
+
+## Licensing
+
+The code here is licensed under WTFPL or 0BSD, at your option (see [LICENSE](LICENSE)). Some material comes from elsewhere:
+
+| Material | Origin | Upstream license |
+|---|---|---|
+| Holdout B programs (`eval/programs/tasks.json`), and the negative tests behind `data_src/negative_fixes.yaml` | llmlang | GPLv3 with a runtime exception |
+| One Holdout B program | llmlang-docs | CC0 |
+| Training data built locally | llmlang, llmlang-docs, spearmint, self-oss-instruct | GPLv3, CC0, AGPLv3, and the dataset's own terms |
+| Base models | Qwen2.5-Coder | See each model card |
+
+The training set and the model weights are not in this repository.

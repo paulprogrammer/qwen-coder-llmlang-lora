@@ -202,3 +202,11 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 - Total size is about equal: 61.0k tokens of llmlang against 58.5k of TypeScript, with 29 npm dependencies on the Node side. The feature sets differ (129 Node routes, and new multi-tenant features in llmlang), so totals are only indicative.
 - An untrained model also needs the 10.9k-token spec, which raises the tickets working set to 24.9k and cancels the saving. Teaching the model the language is what makes the isolation pay.
 - Caveat: one service per file is an architectural choice available in any language. Built-in HTTP, SQL, and auth make it natural here, but the comparison is one-file services against a layered monolith.
+
+## 2026-12-23: Cleanup before publication
+
+- README rewritten. It still said synthetic data was unused, and its steps left out the scripts that make 1,326 of the 2,736 training examples, so nobody could have rebuilt the current model from it.
+- `scripts/build_data.sh` builds the training data in one command, in about 90 seconds. With `--published` the result matches the 7B v3 file byte for byte.
+- A plain rebuild has four more examples. They contain double quotes, and a quoting bug in the harness, fixed since, had rejected them.
+- Local paths removed from result files, and the scripts no longer record them. `REPORT.md` now includes the final set. Removed `data/corpus_manifest.json`, left over from a deleted script.
+- Still open: license of the llmlang test programs copied into Holdout B, and whether to publish the training data and model.

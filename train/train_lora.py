@@ -55,7 +55,7 @@ def main() -> None:
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "train_args.json").write_text(json.dumps(vars(args), indent=2))
+    (out / "train_args.json").write_text(json.dumps(vars(args), indent=2).replace(f"{ROOT}/", ""))
 
     model, tokenizer = FastLanguageModel.from_pretrained(
         model_name=args.model, max_seq_length=args.max_seq,

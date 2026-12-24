@@ -77,7 +77,7 @@ def main() -> None:
                         rec["stdout"] = o1
                         rec["silent"] = not o1.strip()
         out.append(rec)
-    (ROOT / "data" / "positive_survey.json").write_text(json.dumps(out, indent=2))
+    (ROOT / "data" / "positive_survey.json").write_text(json.dumps(out, indent=2).replace(f"{ROOT}/", ""))
     from collections import Counter
     print(Counter(r["status"] for r in out))
 

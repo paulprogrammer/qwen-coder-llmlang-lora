@@ -101,6 +101,10 @@ def port_examples() -> list[dict]:
     return out
 
 
+# Admitted only after a quoting bug in the test harness was fixed.
+ADDED_SINCE = {"py-65598", "py-66745", "py-269561", "py-485230"}
+
+
 def synth_examples(targeted_repeat: int, loops: bool, order) -> list[dict]:
     rows = []
     for r in map(json.loads, open(ROOT / "data" / "synth" / "translated.jsonl")):
@@ -121,6 +125,8 @@ def main() -> None:
                     help="tree to read // Prompt: hints from")
     ap.add_argument("--no-loops", action="store_true", help="leave out synth/loops.py data")
     ap.add_argument("--callers-first", action="store_true", help="round 2 behavior: keep the original function order")
+    ap.add_argument("--published", action="store_true",
+                    help="leave out four translations the published 7B v3 data did not have")
     ap.add_argument("--targeted-repeat", type=int, default=2)
     ap.add_argument("--out", default=str(ROOT / "data" / "sft"))
     args = ap.parse_args()
@@ -175,6 +181,8 @@ def main() -> None:
     train += [r for r in train if r["family"] == "repair"] * (REPAIR_REPEAT - 1)
     if not args.corpus_only:  # after the split, so validation is identical across variants
         train += synth_examples(args.targeted_repeat, not args.no_loops, order)
+        if args.published:
+            train = [r for r in train if r["source"] not in ADDED_SINCE]
     rng.shuffle(train)
     rng.shuffle(val)
     for name, part in (("train", train), ("val", val)):

@@ -28,24 +28,30 @@ def main() -> None:
              "llama.cpp CUDA server; base and fine-tuned variants of a model share a quantization.",
              "", "## llmlang (greedy pass@1, percent)", "",
              "Holdout A: 55 single functions, hidden tests. Holdout B: 30 programs, golden stdout. "
+             "Final set: 36 sealed functions, reported as totals and never used for tuning. "
              "The primary condition has no language spec in the prompt; the spec condition is a reference.", "",
              "| run | A compile | A test | A test pass@5 | B compile | B test | "
-             "A compile, spec | A test, spec | B compile, spec | B test, spec | held-out ppl |",
-             "|" + "---|" * 11]
+             "A compile, spec | A test, spec | B compile, spec | B test, spec | final compile | final test | held-out ppl |",
+             "|" + "---|" * 13]
     for run in runs:
         a, b, ppl = load(run, "llmlang_summary.json"), load(run, "holdout_b_summary.json"), \
             load(run, "heldout_ppl.json")
+        fz = load(run, "final_summary.json").get("zero", {})
         az, asp, bz, bsp = a.get("zero", {}), a.get("spec", {}), b.get("zero", {}), b.get("spec", {})
         lines.append("| " + " | ".join([
             run, pct(az.get("greedy_compile_rate")), pct(az.get("greedy_pass@1")), pct(az.get("pass@5")),
             pct(bz.get("compile_pass@1")), pct(bz.get("test_pass@1")),
             pct(asp.get("greedy_compile_rate")), pct(asp.get("greedy_pass@1")),
             pct(bsp.get("compile_pass@1")), pct(bsp.get("test_pass@1")),
+            pct(fz.get("greedy_compile_rate")), pct(fz.get("greedy_pass@1")),
             f"{ppl['ppl']:.3f}" if ppl else "-"]) + " |")
-    lines += ["", "## Forgetting check (Python, percent)", "",
+    lines += ["", "## Python scores (percent)", "",
+              "Optional check, run only for some models with `eval/run_all.sh --general`. Not a goal of this project.", "",
               "| run | HumanEval+ | MBPP+ | LCB v6 easy+medium |", "|---|---|---|---|"]
     for run in runs:
         ep, lcb = load(run, "evalplus_summary.json"), load(run, "lcb_summary.json")
+        if not ep and not lcb:
+            continue
         lines.append(f"| {run} | {pct(ep.get('humaneval', {}).get('plus_pass@1'))} | "
                      f"{pct(ep.get('mbpp', {}).get('plus_pass@1'))} | {pct(lcb.get('pass@1'))} |")
     lines += ["", "## Failure detail", ""]

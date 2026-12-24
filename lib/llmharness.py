@@ -144,7 +144,7 @@ def run_source(source: str, timeout: int = RUN_TIMEOUT_S) -> RunResult:
         m = _DIAG_RE.search(err)
         return RunResult(compiled=False, passed=False,
                          diagnostic=m.group(1) if m else "",
-                         error="\n".join(err.splitlines()[:6]))
+                         error="\n".join(err.splitlines()[:6]).replace(f"{ROOT}/", ""))
 
     failures = []
     for f in report.get("files", []):
@@ -200,7 +200,7 @@ def run_program(code: str, task: dict, timeout: int = RUN_TIMEOUT_S) -> RunResul
             err = (b.stderr or b.stdout).strip()
             m = _DIAG_RE.search(err)
             return RunResult(compiled=False, passed=False, diagnostic=m.group(1) if m else "",
-                             error="\n".join(err.splitlines()[:6]))
+                             error="\n".join(err.splitlines()[:6]).replace(f"{ROOT}/", ""))
         try:
             r = run_group([str(binary)], timeout, cwd=td, env={"PATH": "/usr/bin:/bin", "HOME": "/tmp"})
         except subprocess.TimeoutExpired:
