@@ -185,3 +185,11 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 - Conclusions that survive: 7B beats 1.5B by a wide margin, and one epoch is worse than two (87 against 150 of 275 on A). Doubtful: v1 to v2, v2 to v3, and two against three epochs.
 - Eight Holdout A tasks were never solved by any seed in the sampled answers: `isqrt`, `is_pal_num`, `modpow`, `csv_field`, `word_count`, `sum_csv`, `user_age`, `double_qty`.
 - Modal cost for both runs: about $1.41. Month to date: $2.70. Hardware also differs between seed 3407 (laptop) and seeds 1 and 2 (A10).
+
+## 2026-12-23: Is llmlang denser than mainstream languages?
+
+- Question: the case for llmlang rests partly on token cost, so the write-up needs a measurement. `scripts/token_density.py` compares the nine rosetta programs in six languages, with comments and blank lines removed.
+- Result: llmlang uses more tokens than every other language in the set. With the Qwen2.5 tokenizer it takes 1.67x Python, 1.65x Node.js, 1.50x C#, 1.41x Java, and 1.37x Go. OpenAI's o200k and cl100k tokenizers agree within a few hundredths. It is the smaller version in 2 to 4 of 9 programs, depending on the language.
+- Part of the cause is the tokenizer: llmlang averages 2.7 characters per token against 3.6 for Python, because no tokenizer was trained on it. It is also longer in characters (1.05x Java to 1.41x Python), so the tokenizer is only part of it.
+- Removing every borrow mark would save 8%, and every `@N` 6%.
+- Limits: nine small programs, source files only, no manifests, and no measure of retries or failed attempts. Total tokens to a working program is the comparison that matters, and it has not been run.
