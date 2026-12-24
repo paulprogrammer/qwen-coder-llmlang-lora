@@ -222,3 +222,9 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 - Nine training rows recorded an absolute local path in their `source` field, so the published checksum depended on where the repository was checked out. The path is now relative. Prompts, answers, and order are unchanged, so the trained models are unaffected. The 7B v3 training file is now sha256 `1810431d919bf6d4` (was `16011f4d95725e05`).
 - `scripts/make_release.py` assembles the model and dataset folders, with cards from `release/`. Each data row carries its license: 806 rows derived from self-oss-instruct are ODC-By, the rest CC0.
 - The adapter recorded a local folder as its base model. The release copy names the public one. Checked by loading it: it runs and writes code that compiles.
+
+## 2026-12-23: Fresh-clone test
+
+- Followed the README in an empty folder, with the sources cloned from GitHub. Setup worked, and the 7B v3 training file rebuilt byte for byte once the local path was fixed.
+- The untrained 7B scored the same as the published baseline: 0 on every set from memory, 2 of 55 and 1 of 30 with the specification, and identical held-out perplexity (3.463). Compile rates with the specification moved by one task.
+- Training was only smoke-tested (3 steps). The test machine already had the system packages and some cached downloads, so a missing system dependency would not have shown up.
