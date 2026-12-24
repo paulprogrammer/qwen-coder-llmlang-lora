@@ -12,3 +12,10 @@ SPDX-License-Identifier: WTFPL OR 0BSD
 This covers the source code in this repository. Model weights and LoRA
 adapters derived from Qwen2.5-Coder remain subject to the base model's
 license; see the model card for the size used.
+
+This license also covers the llmlang test programs, and excerpts from them,
+included in this repository, such as those in eval/programs/. Paul Williams
+holds the copyright in these programs and offers the copies here under the
+terms above, in addition to the GPLv3 terms of the llmlang repository. The
+llmlang compiler and all other files in that repository remain under their
+own license.

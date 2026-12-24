@@ -139,7 +139,7 @@ After a detached run, check `modal container list`. An idle container keeps bill
 
 ## Licensing
 
-The code here is licensed under WTFPL or 0BSD, at your option (see [LICENSE](LICENSE)). Some material comes from elsewhere:
+The code here is licensed under WTFPL or 0BSD, at your option (see [LICENSE](LICENSE)). The copyright holder of llmlang offers the copied test programs under the same terms. Material from elsewhere:
 
 | Material | Origin | Upstream license |
 |---|---|---|

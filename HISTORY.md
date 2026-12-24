@@ -209,4 +209,5 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 - `scripts/build_data.sh` builds the training data in one command, in about 90 seconds. With `--published` the result matches the 7B v3 file byte for byte.
 - A plain rebuild has four more examples. They contain double quotes, and a quoting bug in the harness, fixed since, had rejected them.
 - Local paths removed from result files, and the scripts no longer record them. `REPORT.md` now includes the final set. Removed `data/corpus_manifest.json`, left over from a deleted script.
-- Still open: license of the llmlang test programs copied into Holdout B, and whether to publish the training data and model.
+- `LICENSE` now covers the llmlang test programs copied into Holdout B, with their copyright holder's agreement.
+- Still open: whether to publish the training data and model.
