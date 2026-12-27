@@ -228,3 +228,8 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 - Followed the README in an empty folder, with the sources cloned from GitHub. Setup worked, and the 7B v3 training file rebuilt byte for byte once the local path was fixed.
 - The untrained 7B scored the same as the published baseline: 0 on every set from memory, 2 of 55 and 1 of 30 with the specification, and identical held-out perplexity (3.463). Compile rates with the specification moved by one task.
 - Training was only smoke-tested (3 steps). The test machine already had the system packages and some cached downloads, so a missing system dependency would not have shown up.
+
+## 2026-12-26: Release names and links
+
+- Hugging Face names: model `aviancer/qwen2.5-coder-7b-llmlang-lora`, dataset `aviancer/llmlang-instruct`. The cards and README now link to them and to `https://github.com/paulprogrammer/qwen-coder-lora`.
+- `scripts/upload_release.py` uploads both as private. Making them public is a separate, manual step.

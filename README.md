@@ -34,6 +34,8 @@ What it does not support:
 - Claims about large programs. The tasks are single functions and small programs.
 - Independence. The language, the tasks, and the training data share an author, and Holdouts A and B guided the choice of training data. The final set did not, and is reported only as totals.
 
+The model behind these results is at [aviancer/qwen2.5-coder-7b-llmlang-lora](https://huggingface.co/aviancer/qwen2.5-coder-7b-llmlang-lora), and its training data is at [aviancer/llmlang-instruct](https://huggingface.co/datasets/aviancer/llmlang-instruct).
+
 ### Token cost
 
 `scripts/token_density.py` compares nine equivalent programs in six languages. llmlang takes more tokens than every other language tested: 1.37 times Go, 1.67 times Python. Existing tokenizers were not trained on it, and it is also longer in characters.

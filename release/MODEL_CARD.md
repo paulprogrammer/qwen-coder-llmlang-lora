@@ -4,6 +4,7 @@ library_name: peft
 pipeline_tag: text-generation
 license: apache-2.0
 tags: [lora, code, llmlang]
+datasets: [aviancer/llmlang-instruct]
 ---
 
 # Qwen2.5-Coder 7B LoRA for llmlang
@@ -44,7 +45,7 @@ from peft import PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 base = "Qwen/Qwen2.5-Coder-7B-Instruct"
-model = PeftModel.from_pretrained(AutoModelForCausalLM.from_pretrained(base, dtype="auto", device_map="auto"), "<this repository>")
+model = PeftModel.from_pretrained(AutoModelForCausalLM.from_pretrained(base, dtype="auto", device_map="auto"), "aviancer/qwen2.5-coder-7b-llmlang-lora")
 tokenizer = AutoTokenizer.from_pretrained(base)
 ```
 
@@ -57,7 +58,7 @@ tokenizer = AutoTokenizer.from_pretrained(base)
 
 ## Training
 
-4-bit QLoRA, two epochs, 2,736 examples. The code, benchmark, and full history are at [GitHub link], and the data is at [dataset link].
+4-bit QLoRA, two epochs, 2,736 examples. The code, benchmark, and full history are at [qwen-coder-lora](https://github.com/paulprogrammer/qwen-coder-lora), and the data is at [aviancer/llmlang-instruct](https://huggingface.co/datasets/aviancer/llmlang-instruct).
 
 ## License
 

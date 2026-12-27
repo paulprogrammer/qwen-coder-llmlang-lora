@@ -13,7 +13,7 @@ configs:
 
 # llmlang instruction data
 
-Little public llmlang code exists, so code models cannot write it. This set pairs plain-English requests with [llmlang](https://github.com/paulprogrammer/llmlang) answers: 2,736 for training and 33 for validation. It trained the Qwen2.5-Coder 7B adapter at [model link].
+Little public llmlang code exists, so code models cannot write it. This set pairs plain-English requests with [llmlang](https://github.com/paulprogrammer/llmlang) answers: 2,736 for training and 33 for validation. It trained the Qwen2.5-Coder 7B adapter at [aviancer/qwen2.5-coder-7b-llmlang-lora](https://huggingface.co/aviancer/qwen2.5-coder-7b-llmlang-lora).
 
 ## Fields
 
@@ -39,7 +39,7 @@ Little public llmlang code exists, so code models cannot write it. This set pair
 
 ## Do not train on the benchmark
 
-The test tasks are in the GitHub repository, in `eval/`. They are not in this set, and training functions that matched or closely resembled them were removed. Keep them out of anything built from this data, or its scores will mean nothing.
+The test tasks are in the [GitHub repository](https://github.com/paulprogrammer/qwen-coder-lora), in `eval/`. They are not in this set, and training functions that matched or closely resembled them were removed. Keep them out of anything built from this data, or its scores will mean nothing.
 
 ## License
 
