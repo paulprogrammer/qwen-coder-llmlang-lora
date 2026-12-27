@@ -233,3 +233,4 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 
 - Hugging Face names: model `aviancer/qwen2.5-coder-7b-llmlang-lora`, dataset `aviancer/llmlang-instruct`. The cards and README now link to them and to `https://github.com/paulprogrammer/qwen-coder-lora`.
 - `scripts/upload_release.py` uploads both as private. Making them public is a separate, manual step.
+- Confirmed by the author: the spearmint services under `services/` are new code, with nothing translated from the original Node backend. The 225 training rows taken from them stay CC0.

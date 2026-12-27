@@ -43,5 +43,5 @@ The test tasks are in the [GitHub repository](https://github.com/paulprogrammer/
 
 ## License
 
-- Rows marked `CC0-1.0` are the work of Paul Williams and are dedicated to the public domain. They include the `.llm` files under `services/` in spearmint. The rest of spearmint remains under AGPLv3.
+- Rows marked `CC0-1.0` are the work of Paul Williams and are dedicated to the public domain. They include the `.llm` files under `services/` in spearmint, which are new code and not translated from the project it was forked from. The rest of spearmint remains under AGPLv3.
 - Rows marked `ODC-BY-1.0` are derived from [self-oss-instruct-sc2-exec-filter-50k](https://huggingface.co/datasets/bigcode/self-oss-instruct-sc2-exec-filter-50k) by BigCode, licensed under [ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/). Keep that credit if you reuse them.
