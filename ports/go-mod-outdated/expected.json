@@ -1,0 +1,82 @@
+{
+ "empty": {
+  "stdout": "",
+  "stderr": "",
+  "code": 0
+ },
+ "all": {
+  "stdout": "+-------------------------------+------------------------------------+-------------+--------+------------------+\n|            MODULE             |              VERSION               | NEW VERSION | DIRECT | VALID TIMESTAMPS |\n+-------------------------------+------------------------------------+-------------+--------+------------------+\n| a.io/one                      | v1.0.0                             | v1.2.0      | true   | true             |\n| b.io/two                      | v1.0.0                             |             | false  | true             |\n| c.io/three/with/a/longer/path | v0.0.0-20180228075044-f6ebaa786a12 | v0.2.0      | true   | false            |\n| d.io/four                     | v1.0.0                             | v9.0.0      | false  | true             |\n| e.io/five                     | v0.0.1                             | v0.0.2      | true   | false            |\n+-------------------------------+------------------------------------+-------------+--------+------------------+\n",
+  "stderr": "",
+  "code": 0
+ },
+ "one line": {
+  "stdout": "+-------------------------------+------------------------------------+-------------+--------+------------------+\n|            MODULE             |              VERSION               | NEW VERSION | DIRECT | VALID TIMESTAMPS |\n+-------------------------------+------------------------------------+-------------+--------+------------------+\n| a.io/one                      | v1.0.0                             | v1.2.0      | true   | true             |\n| b.io/two                      | v1.0.0                             |             | false  | true             |\n| c.io/three/with/a/longer/path | v0.0.0-20180228075044-f6ebaa786a12 | v0.2.0      | true   | false            |\n| d.io/four                     | v1.0.0                             | v9.0.0      | false  | true             |\n| e.io/five                     | v0.0.1                             | v0.0.2      | true   | false            |\n+-------------------------------+------------------------------------+-------------+--------+------------------+\n",
+  "stderr": "",
+  "code": 0
+ },
+ "update": {
+  "stdout": "+-------------------------------+------------------------------------+-------------+--------+------------------+\n|            MODULE             |              VERSION               | NEW VERSION | DIRECT | VALID TIMESTAMPS |\n+-------------------------------+------------------------------------+-------------+--------+------------------+\n| a.io/one                      | v1.0.0                             | v1.2.0      | true   | true             |\n| c.io/three/with/a/longer/path | v0.0.0-20180228075044-f6ebaa786a12 | v0.2.0      | true   | false            |\n| d.io/four                     | v1.0.0                             | v9.0.0      | false  | true             |\n+-------------------------------+------------------------------------+-------------+--------+------------------+\n",
+  "stderr": "",
+  "code": 0
+ },
+ "direct": {
+  "stdout": "+-------------------------------+------------------------------------+-------------+--------+------------------+\n|            MODULE             |              VERSION               | NEW VERSION | DIRECT | VALID TIMESTAMPS |\n+-------------------------------+------------------------------------+-------------+--------+------------------+\n| a.io/one                      | v1.0.0                             | v1.2.0      | true   | true             |\n| c.io/three/with/a/longer/path | v0.0.0-20180228075044-f6ebaa786a12 | v0.2.0      | true   | false            |\n| e.io/five                     | v0.0.1                             | v0.0.2      | true   | false            |\n+-------------------------------+------------------------------------+-------------+--------+------------------+\n",
+  "stderr": "",
+  "code": 0
+ },
+ "update direct ci": {
+  "stdout": "+-------------------------------+------------------------------------+-------------+--------+------------------+\n|            MODULE             |              VERSION               | NEW VERSION | DIRECT | VALID TIMESTAMPS |\n+-------------------------------+------------------------------------+-------------+--------+------------------+\n| a.io/one                      | v1.0.0                             | v1.2.0      | true   | true             |\n| c.io/three/with/a/longer/path | v0.0.0-20180228075044-f6ebaa786a12 | v0.2.0      | true   | false            |\n+-------------------------------+------------------------------------+-------------+--------+------------------+\n",
+  "stderr": "",
+  "code": 1
+ },
+ "ci without updates": {
+  "stdout": "+----------+---------+-------------+--------+------------------+\n|  MODULE  | VERSION | NEW VERSION | DIRECT | VALID TIMESTAMPS |\n+----------+---------+-------------+--------+------------------+\n| b.io/two | v1.0.0  |             | false  | true             |\n+----------+---------+-------------+--------+------------------+\n",
+  "stderr": "",
+  "code": 0
+ },
+ "markdown": {
+  "stdout": "|            MODULE             |              VERSION               | NEW VERSION | DIRECT | VALID TIMESTAMPS |\n|-------------------------------|------------------------------------|-------------|--------|------------------|\n| a.io/one                      | v1.0.0                             | v1.2.0      | true   | true             |\n| b.io/two                      | v1.0.0                             |             | false  | true             |\n| c.io/three/with/a/longer/path | v0.0.0-20180228075044-f6ebaa786a12 | v0.2.0      | true   | false            |\n| d.io/four                     | v1.0.0                             | v9.0.0      | false  | true             |\n| e.io/five                     | v0.0.1                             | v0.0.2      | true   | false            |\n",
+  "stderr": "",
+  "code": 0
+ },
+ "markdown with equals": {
+  "stdout": "|            MODULE             |              VERSION               | NEW VERSION | DIRECT | VALID TIMESTAMPS |\n|-------------------------------|------------------------------------|-------------|--------|------------------|\n| a.io/one                      | v1.0.0                             | v1.2.0      | true   | true             |\n| c.io/three/with/a/longer/path | v0.0.0-20180228075044-f6ebaa786a12 | v0.2.0      | true   | false            |\n| d.io/four                     | v1.0.0                             | v9.0.0      | false  | true             |\n",
+  "stderr": "",
+  "code": 0
+ },
+ "unknown style": {
+  "stdout": "+-------------------------------+------------------------------------+-------------+--------+------------------+\n|            MODULE             |              VERSION               | NEW VERSION | DIRECT | VALID TIMESTAMPS |\n+-------------------------------+------------------------------------+-------------+--------+------------------+\n| a.io/one                      | v1.0.0                             | v1.2.0      | true   | true             |\n| b.io/two                      | v1.0.0                             |             | false  | true             |\n| c.io/three/with/a/longer/path | v0.0.0-20180228075044-f6ebaa786a12 | v0.2.0      | true   | false            |\n| d.io/four                     | v1.0.0                             | v9.0.0      | false  | true             |\n| e.io/five                     | v0.0.1                             | v0.0.2      | true   | false            |\n+-------------------------------+------------------------------------+-------------+--------+------------------+\n",
+  "stderr": "",
+  "code": 0
+ },
+ "main module only": {
+  "stdout": "",
+  "stderr": "",
+  "code": 0
+ },
+ "braces and quotes in strings": {
+  "stdout": "+---------+---------+-------------+--------+------------------+\n| MODULE  | VERSION | NEW VERSION | DIRECT | VALID TIMESTAMPS |\n+---------+---------+-------------+--------+------------------+\n| x\"}{\\\"y | v1.0.0  |             | true   | true             |\n+---------+---------+-------------+--------+------------------+\n",
+  "stderr": "",
+  "code": 0
+ },
+ "truncated": {
+  "stdout": "",
+  "stderr": "input error",
+  "code": 0
+ },
+ "text after": {
+  "stdout": "",
+  "stderr": "input error",
+  "code": 0
+ },
+ "unknown flag": {
+  "stdout": "",
+  "stderr": "flag provided but not defined: -bogus\nUsage of prog:\n  -ci\n    \tNon-zero exit code when at least one outdated dependency was found\n  -direct\n    \tList only direct modules\n  -style string\n    \tOutput style, pass 'markdown' for a Markdown table (default \"default\")\n  -update\n    \tList only modules with updates\n",
+  "code": 2
+ },
+ "missing value": {
+  "stdout": "",
+  "stderr": "flag needs an argument: -style\nUsage of prog:\n  -ci\n    \tNon-zero exit code when at least one outdated dependency was found\n  -direct\n    \tList only direct modules\n  -style string\n    \tOutput style, pass 'markdown' for a Markdown table (default \"default\")\n  -update\n    \tList only modules with updates\n",
+  "code": 2
+ }
+}

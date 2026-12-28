@@ -1,0 +1,187 @@
+{
+ "report": {
+  "stdout": "Assets                                                                    747.90\nAssets:Bank                                                               790.00\nAssets:Bank:Checking                                                      790.00\nAssets:Cash                                                               -42.10\nExpenses                                                                  752.10\nExpenses:Food                                                              52.10\nExpenses:Food:Fresh                                                        42.10\nExpenses:Rent                                                             700.00\nIncome                                                                  -1500.00\nIncome:Salary                                                           -1500.00\n--------------------------------------------------------------------------------\n                                                                            0.00\n",
+  "stderr": "",
+  "code": 0
+ },
+ "empty file": {
+  "stdout": "--------------------------------------------------------------------------------\n                                                                            0.00\n",
+  "stderr": "",
+  "code": 0
+ },
+ "comments only": {
+  "stdout": "--------------------------------------------------------------------------------\n                                                                            0.00\n",
+  "stderr": "",
+  "code": 0
+ },
+ "stdin": {
+  "stdout": "Assets                                                                    747.90\nAssets:Bank                                                               790.00\nAssets:Bank:Checking                                                      790.00\nAssets:Cash                                                               -42.10\nExpenses                                                                  752.10\nExpenses:Food                                                              52.10\nExpenses:Food:Fresh                                                        42.10\nExpenses:Rent                                                             700.00\nIncome                                                                  -1500.00\nIncome:Salary                                                           -1500.00\n--------------------------------------------------------------------------------\n                                                                            0.00\n",
+  "stderr": "",
+  "code": 0
+ },
+ "filter": {
+  "stdout": "Expenses                                                                   52.10\nExpenses:Food                                                              52.10\nExpenses:Food:Fresh                                                        42.10\n--------------------------------------------------------------------------------\n                                                                           52.10\n",
+  "stderr": "",
+  "code": 0
+ },
+ "two filters": {
+  "stdout": "Assets                                                                    790.00\nAssets:Bank                                                               790.00\nAssets:Bank:Checking                                                      790.00\nExpenses                                                                   52.10\nExpenses:Food                                                              52.10\nExpenses:Food:Fresh                                                        42.10\n--------------------------------------------------------------------------------\n                                                                          842.10\n",
+  "stderr": "",
+  "code": 0
+ },
+ "filter without match": {
+  "stdout": "--------------------------------------------------------------------------------\n                                                                            0.00\n",
+  "stderr": "",
+  "code": 0
+ },
+ "depth": {
+  "stdout": "Assets                                                                    747.90\nExpenses                                                                  752.10\nIncome                                                                  -1500.00\n--------------------------------------------------------------------------------\n                                                                            0.00\n",
+  "stderr": "",
+  "code": 0
+ },
+ "depth with equals": {
+  "stdout": "Assets                                                                    747.90\nAssets:Bank                                                               790.00\nAssets:Cash                                                               -42.10\nExpenses                                                                  752.10\nExpenses:Food                                                              52.10\nExpenses:Rent                                                             700.00\nIncome                                                                  -1500.00\nIncome:Salary                                                           -1500.00\n--------------------------------------------------------------------------------\n                                                                            0.00\n",
+  "stderr": "",
+  "code": 0
+ },
+ "columns": {
+  "stdout": "Assets                            747.90\nAssets:Bank                       790.00\nAssets:Bank:Checking              790.00\nAssets:Cash                       -42.10\nExpenses                          752.10\nExpenses:Food                      52.10\nExpenses:Food:Fresh                42.10\nExpenses:Rent                     700.00\nIncome                          -1500.00\nIncome:Salary                   -1500.00\n----------------------------------------\n                                    0.00\n",
+  "stderr": "",
+  "code": 0
+ },
+ "columns cut names": {
+  "stdout": "Assets        747.90\nAssets:Ba     790.00\nAssets:Ba     790.00\nAssets:Ca     -42.10\nExpenses      752.10\nExpenses:      52.10\nExpenses:      42.10\nExpenses:     700.00\nIncome      -1500.00\nIncome:Sa   -1500.00\n--------------------\n                0.00\n",
+  "stderr": "",
+  "code": 0
+ },
+ "columns too small": {
+  "stdout": "A     747.90\nA     790.00\nA     790.00\nA     -42.10\nE     752.10\nE      52.10\nE      42.10\nE     700.00\nI   -1500.00\nI   -1500.00\n------------\n        0.00\n",
+  "stderr": "warning: `columns` too small, setting to 12\n",
+  "code": 0
+ },
+ "zero hidden": {
+  "stdout": "--------------------------------------------------------------------------------\n                                                                            0.00\n",
+  "stderr": "",
+  "code": 0
+ },
+ "zero shown": {
+  "stdout": "A                                                                           0.00\nA:B                                                                         0.00\nC                                                                           0.00\n--------------------------------------------------------------------------------\n                                                                            0.00\n",
+  "stderr": "",
+  "code": 0
+ },
+ "wide characters": {
+  "stdout": "Caf\u00e9                                                                        5.00\nCaf\u00e9:Th\u00e9                                                                    5.00\nZo\u00eb                                                                        -5.00\n--------------------------------------------------------------------------------\n                                                                            0.00\n",
+  "stderr": "",
+  "code": 0
+ },
+ "spaces in names": {
+  "stdout": "Assets                                                                      5.00\nAssets:My Wallet                                                            5.00\nExpenses                                                                   -5.00\nExpenses:Eating Out                                                        -5.00\n--------------------------------------------------------------------------------\n                                                                            0.00\n",
+  "stderr": "",
+  "code": 0
+ },
+ "large amounts": {
+  "stdout": "A                                                                 98765432109.99\nB                                                                -98765432109.99\n--------------------------------------------------------------------------------\n                                                                            0.00\n",
+  "stderr": "",
+  "code": 0
+ },
+ "half cents": {
+  "stdout": "A                                                                           0.13\nB                                                                           0.13\nC                                                                          -0.26\n--------------------------------------------------------------------------------\n                                                                            0.00\n",
+  "stderr": "",
+  "code": 0
+ },
+ "half cents off": {
+  "stdout": "",
+  "stderr": "l.dat:5: unable to parse transaction: unable to balance transaction: amounts rounded to two decimals add up to -0.01, not zero\n",
+  "code": 1
+ },
+ "short decimals": {
+  "stdout": "A                                                                           0.50\nB                                                                          -0.50\nC                                                                           5.00\nD                                                                          -5.00\n--------------------------------------------------------------------------------\n                                                                            0.00\n",
+  "stderr": "",
+  "code": 0
+ },
+ "more than three decimals": {
+  "stdout": "A                                                                           1.23\nB                                                                          -1.23\n--------------------------------------------------------------------------------\n                                                                            0.00\n",
+  "stderr": "",
+  "code": 0
+ },
+ "amount only": {
+  "stdout": "                                                                            5.00\nB                                                                          -5.00\n--------------------------------------------------------------------------------\n                                                                            0.00\n",
+  "stderr": "",
+  "code": 0
+ },
+ "not an amount": {
+  "stdout": "--------------------------------------------------------------------------------\n                                                                            0.00\n",
+  "stderr": "",
+  "code": 0
+ },
+ "parentheses in a name": {
+  "stdout": "A (old)                                                                     5.00\nB (new)                                                                    -5.00\n--------------------------------------------------------------------------------\n                                                                            0.00\n",
+  "stderr": "",
+  "code": 0
+ },
+ "no final newline": {
+  "stdout": "A                                                                           1.00\nB                                                                          -1.00\n--------------------------------------------------------------------------------\n                                                                            0.00\n",
+  "stderr": "",
+  "code": 0
+ },
+ "windows line ends": {
+  "stdout": "Assets                                                                    747.90\nAssets:Bank                                                               790.00\nAssets:Bank:Checking                                                      790.00\nAssets:Cash                                                               -42.10\nExpenses                                                                  752.10\nExpenses:Food                                                              52.10\nExpenses:Food:Fresh                                                        42.10\nExpenses:Rent                                                             700.00\nIncome                                                                  -1500.00\nIncome:Salary                                                           -1500.00\n--------------------------------------------------------------------------------\n                                                                            0.00\n",
+  "stderr": "",
+  "code": 0
+ },
+ "unbalanced": {
+  "stdout": "",
+  "stderr": "l.dat:22: unable to parse transaction: unable to balance transaction: no empty account to place extra balance\n",
+  "code": 1
+ },
+ "two empty": {
+  "stdout": "",
+  "stderr": "l.dat:5: unable to parse transaction: unable to balance transaction: more than one account empty\n",
+  "code": 1
+ },
+ "one posting": {
+  "stdout": "",
+  "stderr": "l.dat:3: unable to parse transaction: need at least two postings\n",
+  "code": 1
+ },
+ "no space": {
+  "stdout": "",
+  "stderr": "l.dat:19: unable to parse transaction: unable to parse payee line: nonsense\n",
+  "code": 1
+ },
+ "bad date": {
+  "stdout": "",
+  "stderr": "l.dat:1: unable to parse transaction: unable to parse date(2022/13/01)\n",
+  "code": 1
+ },
+ "leap day": {
+  "stdout": "A                                                                           1.00\nB                                                                          -1.00\n--------------------------------------------------------------------------------\n                                                                            0.00\n",
+  "stderr": "",
+  "code": 0
+ },
+ "not a leap day": {
+  "stdout": "",
+  "stderr": "l.dat:1: unable to parse transaction: unable to parse date(2021/02/29)\n",
+  "code": 1
+ },
+ "include": {
+  "stdout": "Assets                                                                    756.90\nAssets:Bank                                                               790.00\nAssets:Bank:Checking                                                      790.00\nAssets:Cash                                                               -33.10\nEquity                                                                     -9.00\nExpenses                                                                  752.10\nExpenses:Food                                                              52.10\nExpenses:Food:Fresh                                                        42.10\nExpenses:Rent                                                             700.00\nIncome                                                                  -1500.00\nIncome:Salary                                                           -1500.00\n--------------------------------------------------------------------------------\n                                                                            0.00\n",
+  "stderr": "",
+  "code": 0
+ },
+ "include missing": {
+  "stdout": "",
+  "stderr": "l.dat:19: unable to include file(nope.dat): not found\n",
+  "code": 1
+ },
+ "include with an error": {
+  "stdout": "",
+  "stderr": "more.dat:20: unable to parse transaction: unable to balance transaction: more than one account empty\n",
+  "code": 1
+ },
+ "missing file": {
+  "stdout": "",
+  "stderr": "open nope: no such file or directory\n",
+  "code": 1
+ }
+}

@@ -1,0 +1,301 @@
+// Prompt: Write an llmlang command-line program that reads the output of `go list -u -m -json all` on stdin (a stream of JSON objects), and prints a table of modules with their current version, available update, whether they are direct dependencies, and whether the update is newer than the current version. Support the flags -update, -direct, -ci, and -style markdown.
+// Ported from go-mod-outdated, https://github.com/psampaz/go-mod-outdated (MIT, see LICENSE).
+I io stdin
+I io stdout
+I io stderr
+I json parse
+I json get_obj
+I json get_str
+I num int
+I bytes from_str
+I bytes at
+I args count
+I args get
+I args program
+I args parser_from
+I args add_opt
+I args add_arg
+I args next
+I args opt
+I args has
+I args get_opt_or
+
+# Row path:str version:str update:str direct:str valid:str
+# Scan depth:int quoted:int escaped:int bad:int rows:int outdated:int buf:str
+# Options update:int direct:int ci:int markdown:int
+# Widths w:int
+
+// Prompt: Return s, or an empty string when s is null.
+: or_empty:str s:str
+    ? = $ s 0
+        ""
+        $ s
+
+// Prompt: Parse the digits of s from start for len characters as an int.
+: digits:int s:str start:int len:int
+    @1 int ss $ s $ start $ len
+
+// Prompt: Return s, which holds the digits after a decimal point, padded on the right with zeros to nine digits.
+: nine:str s:str
+    ? < sl $ s 9
+        @1 nine sc $ s "0"
+        ss $ s 0 9
+
+// Prompt: Return how many digits s has from index i on before another character.
+: digit_run:int b:bytes i:int n:int
+    L c @2 at $ b + $ i $ n
+    ? & gt $ c 47 lt $ c 58
+        @3 digit_run $ b $ i + $ n 1
+        $ n
+
+// Prompt: Convert an RFC 3339 timestamp with optional fraction and UTC offset to nanoseconds since 1970.
+: to_nanos:int s:str
+    L t ts @3 digits $ s 0 4 @3 digits $ s 5 2 @3 digits $ s 8 2 @3 digits $ s 11 2 @3 digits $ s 14 2 @3 digits $ s 17 2
+    L secs tn- $ t ts 1970 1 1 0 0 0
+    L b @1 from_str $ s
+    L dot = @2 at $ b 19 46
+    L n ? $ dot @3 digit_run $ b 20 0 0
+    L nanos ? $ dot @1 int @1 nine ss $ s 20 $ n 0
+    L z ? $ dot + 20 $ n 19
+    L sign match @2 at $ b $ z 2 43 1 45 -1 0
+    L off ? = $ sign 0
+            0
+            * $ sign + * 3600 @3 digits $ s + $ z 1 2 * 60 @3 digits $ s + $ z 4 2
+    + * - $ secs $ off 1000000000 $ nanos
+
+// Prompt: Return "true" when flag is non-zero and "false" otherwise.
+: bool_text:str flag:int
+    ? $ flag "true" "false"
+
+// Prompt: Copy rows i..n-1 from src to dst and return dst.
+: copy_rows:Row src:Row dst:Row i:int n:int
+    ? = $ i $ n
+        $ dst
+        . S $ dst path $ i G $ src path $ i
+        . S $ dst version $ i G $ src version $ i
+        . S $ dst update $ i G $ src update $ i
+        . S $ dst direct $ i G $ src direct $ i
+        . S $ dst valid $ i G $ src valid $ i
+        @4 copy_rows $ src $ dst + $ i 1 $ n
+
+// Prompt: Append a table row for a module with the given path and directness, whose effective release is r and available update is u (0 for none), growing the table when full, and return the table.
+: add_row:Row rows:Row st:Scan path:str direct:int r:handle u:handle
+    L n G $ st rows 0
+    L t ? = $ n sl $ rows
+            @4 copy_rows $ rows N Row * $ n 2 0 $ n
+            $ rows
+    L then ? = $ u 0 "" @2 get_str $ u "Time"
+    L now @2 get_str $ r "Time"
+    L stale ? & gt sl $ now 0 gt sl $ then 0
+                gt @1 to_nanos $ now @1 to_nanos $ then
+                0
+    . S $ t path $ n $ path
+    . S $ t version $ n @1 or_empty @2 get_str $ r "Version"
+    . ? = $ u 0
+        S $ t update $ n ""
+        . S $ st outdated 0 1
+          S $ t update $ n @1 or_empty @2 get_str $ u "Version"
+    . S $ t direct $ n @1 bool_text $ direct
+    . S $ t valid $ n @1 bool_text = $ stale 0
+    . S $ st rows 0 + $ n 1
+    $ t
+
+// Prompt: Return whether the JSON object text sets key to true, using a regular expression because the json module has no boolean getter.
+: is_true:bool text:str key:str
+    sr $ text sc "\"" sc $ key "\"[[:space:]]*:[[:space:]]*true"
+
+// Prompt: Parse one module object and append it to the table unless it is the main module or the options filter it out; set the bad flag when it is not valid JSON.
+: add_module:Row text:str rows:Row st:Scan o:Options
+    L m @1 parse $ text
+    . ? = $ m 0 . S $ st bad 0 1 R $ rows 0
+    . ? @2 is_true $ text "Main" R $ rows 0
+    L direct = @2 is_true $ text "Indirect" 0
+    . ? & G $ o direct 0 = $ direct 0 R $ rows 0
+    L own @2 get_obj $ m "Update"
+    . ? & G $ o update 0 = $ own 0 R $ rows 0
+    L path @1 or_empty @2 get_str $ m "Path"
+    L other @2 get_obj $ m "Replace"
+    ? = $ other 0
+        @6 add_row $ rows $ st $ path $ direct $ m $ own
+        @6 add_row $ rows $ st $ path $ direct $ other @2 get_obj $ other "Update"
+
+// Prompt: Scan line, whose bytes are b, from index i, tracking strings and nesting; from is where the unfinished object starts. Add each object that closes, keep the rest in the scan buffer, and return the table.
+: scan_line:Row line:str b:bytes i:int from:int rows:Row st:Scan o:Options
+    L c @2 at $ b $ i
+    . ? | lt $ c 0 G $ st bad 0
+        . S $ st buf 0 sc G $ st buf 0 sc ss $ line $ from - $ i $ from "\n"
+        R $ rows
+        0
+    . ? G $ st quoted 0
+        . ? G $ st escaped 0
+            S $ st escaped 0 0
+            match $ c 2
+                92 S $ st escaped 0 1
+                34 S $ st quoted 0 0
+                0
+        R @7 scan_line $ line $ b + $ i 1 $ from $ rows $ st $ o
+        0
+    L step match $ c 5 123 1 91 1 125 -1 93 -1 34 0 0
+    . ? = $ c 34 S $ st quoted 0 1 0
+    . S $ st depth 0 + G $ st depth 0 $ step
+    . ? & = $ step -1 lt G $ st depth 0 1
+        L text sc G $ st buf 0 ss $ line $ from - + $ i 1 $ from
+        . S $ st buf 0 ""
+        L t @4 add_module $ text $ rows $ st $ o
+        R @7 scan_line $ line $ b + $ i 1 + $ i 1 $ t $ st $ o
+        0
+    @7 scan_line $ line $ b + $ i 1 $ from $ rows $ st $ o
+
+// Prompt: Read lines from h until the end or the first bad object, and return the table of modules.
+: read_modules:Row h:handle rows:Row st:Scan o:Options
+    L line ( $ h
+    ? | = $ line 0 G $ st bad 0
+        $ rows
+        L t @7 scan_line $ line @1 from_str $ line 0 0 $ rows $ st $ o
+        @4 read_modules $ h $ t $ st $ o
+
+// Prompt: Return s repeated n times.
+: repeat:str s:str n:int
+    ? gt $ n 0
+        sc $ s @2 repeat $ s - $ n 1
+        ""
+
+// Prompt: Return the larger of a and b.
+: max:int a:int b:int
+    ? gt $ a $ b $ a $ b
+
+// Prompt: Return cell text of the given column (0 to 4) in table row i.
+: cell:str rows:Row i:int col:int
+    match $ col 4
+        0 G $ rows path $ i
+        1 G $ rows version $ i
+        2 G $ rows update $ i
+        3 G $ rows direct $ i
+        G $ rows valid $ i
+
+// Prompt: Return the heading of the given column (0 to 4).
+: heading:str col:int
+    match $ col 4
+        0 "MODULE"
+        1 "VERSION"
+        2 "NEW VERSION"
+        3 "DIRECT"
+        "VALID TIMESTAMPS"
+
+// Prompt: Return the widest cell length in column col over rows i..n-1, at least best.
+: widest:int rows:Row col:int i:int n:int best:int
+    ? = $ i $ n
+        $ best
+        @5 widest $ rows $ col + $ i 1 $ n @2 max $ best sl @3 cell $ rows $ i $ col
+
+// Prompt: Store the width of every column from col on, wide enough for its heading and its cells.
+: measure:int rows:Row n:int w:Widths col:int
+    ? = $ col 5
+        0
+        . S $ w w $ col @5 widest $ rows $ col 0 $ n sl @1 heading $ col
+        @4 measure $ rows $ n $ w + $ col 1
+
+// Prompt: Return the rest of a horizontal rule from column col, using sep between columns.
+: rule:str w:Widths sep:str col:int
+    ? = $ col 5
+        "\n"
+        sc @2 repeat "-" + G $ w w $ col 2 sc $ sep @3 rule $ w $ sep + $ col 1
+
+// Prompt: Return the rest of the heading line from column col, each heading centered with the odd space on the right.
+: heading_line:str w:Widths col:int
+    . ? = $ col 5 R "\n" 0
+    L h @1 heading $ col
+    L gap - G $ w w $ col sl $ h
+    L left / $ gap 2
+    sc " " sc @2 repeat " " $ left sc $ h sc @2 repeat " " - $ gap $ left sc " |" @2 heading_line $ w + $ col 1
+
+// Prompt: Return the rest of table row i from column col, each cell left-aligned.
+: row_line:str rows:Row i:int w:Widths col:int
+    . ? = $ col 5 R "\n" 0
+    L s @3 cell $ rows $ i $ col
+    sc " " sc $ s sc @2 repeat " " - G $ w w $ col sl $ s sc " |" @4 row_line $ rows $ i $ w + $ col 1
+
+// Prompt: Print table rows i..n-1.
+: print_rows:int rows:Row w:Widths i:int n:int
+    ? = $ i $ n
+        0
+        . ) @0 stdout sc "|" @4 row_line $ rows $ i $ w 0
+        @4 print_rows $ rows $ w + $ i 1 $ n
+
+// Prompt: Print the n rows as a bordered text table, or as a Markdown table when markdown is non-zero.
+: print_table:int rows:Row n:int markdown:int
+    L w N Widths 5
+    . @4 measure $ rows $ n $ w 0
+    L sep ? $ markdown "|" "+"
+    L line sc $ sep @3 rule $ w $ sep 0
+    . ? $ markdown 0 ) @0 stdout $ line
+    . ) @0 stdout sc "|" @2 heading_line $ w 0
+    . ) @0 stdout $ line
+    . @4 print_rows $ rows $ w 0 $ n
+    ? $ markdown 0 ) @0 stdout $ line
+
+// Prompt: Add command-line arguments i..n-1 to parser p, turning Go-style single-dash flags such as -update into --update.
+: add_args:int p:handle i:int n:int
+    . ? = $ i $ n R 0 0
+    L a @1 get $ i
+    L short & = ss $ a 0 1 "-" & gt sl $ a 1 = = ss $ a 1 1 "-" 0
+    . @2 add_arg $ p ? $ short sc "-" $ a $ a
+    @3 add_args $ p + $ i 1 $ n
+
+// Prompt: Consume every option of p and return 0, or explain the first bad one on stderr and return 2.
+: check_args:int p:handle
+    L o @1 next $ p
+    . ? = $ o "" R 0 0
+    . ? | = $ o "?" = $ o ":"
+        L name @1 opt $ p
+        . ) @0 stderr sc ? = $ o "?" "flag provided but not defined: " "flag needs an argument: " sc ss $ name 1 - sl $ name 1 "\n"
+        . ) @0 stderr sc "Usage of " sc @0 program """:
+  -ci
+    	Non-zero exit code when at least one outdated dependency was found
+  -direct
+    	List only direct modules
+  -style string
+    	Output style, pass 'markdown' for a Markdown table (default "default")
+  -update
+    	List only modules with updates
+"""
+        R 2
+        0
+    @1 check_args $ p
+
+// Prompt: Read modules from stdin, print the table, and return 1 when the ci option is set and an update exists, otherwise 0.
+: run:int o:Options
+    L st N Scan 1
+    . S $ st depth 0 0
+    . S $ st quoted 0 0
+    . S $ st escaped 0 0
+    . S $ st bad 0 0
+    . S $ st rows 0 0
+    . S $ st outdated 0 0
+    . S $ st buf 0 ""
+    L rows @4 read_modules @0 stdin N Row 64 $ st $ o
+    L rest = sr G $ st buf 0 "[^[:space:]]" 0
+    . ? | G $ st bad 0 = $ rest 0
+        . ) @0 stderr "go-mod-outdated: input is not a stream of JSON modules\n"
+        R 0
+        0
+    . ? gt G $ st rows 0 0
+        @3 print_table $ rows G $ st rows 0 G $ o markdown 0
+        0
+    & G $ o ci 0 G $ st outdated 0
+
+// Prompt: Parse the command line and run the program, returning its exit status.
+: main:int
+    L p @2 parser_from "" ""
+    . @4 add_opt $ p "" "update" 0
+    . @4 add_opt $ p "" "direct" 0
+    . @4 add_opt $ p "" "ci" 0
+    . @4 add_opt $ p "" "style" 1
+    . @3 add_args $ p 1 @0 count
+    . ? @1 check_args $ p R 2 0
+    L o N Options 1
+    . S $ o update 0 @2 has $ p "update"
+    . S $ o direct 0 @2 has $ p "direct"
+    . S $ o ci 0 @2 has $ p "ci"
+    . S $ o markdown 0 = @3 get_opt_or $ p "style" "default" "markdown"
+    @1 run $ o

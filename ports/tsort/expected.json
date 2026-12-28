@@ -1,0 +1,97 @@
+{
+ "empty": {
+  "stdout": "",
+  "stderr": "",
+  "code": 0
+ },
+ "chain": {
+  "stdout": "a\nb\nc\nd\n",
+  "stderr": "",
+  "code": 0
+ },
+ "posix example": {
+  "stdout": "a\nb\nc\nd\ne\nf\ng\nh\n",
+  "stderr": "",
+  "code": 0
+ },
+ "pair across lines": {
+  "stdout": "one\ntwo\nthree\n",
+  "stderr": "",
+  "code": 0
+ },
+ "no final newline": {
+  "stdout": "x\ny\n",
+  "stderr": "",
+  "code": 0
+ },
+ "duplicate edges": {
+  "stdout": "a\nc\nb\n",
+  "stderr": "",
+  "code": 0
+ },
+ "diamond": {
+  "stdout": "top\nleft\nright\nbottom\n",
+  "stderr": "",
+  "code": 0
+ },
+ "loop": {
+  "stdout": "a\nb\n",
+  "stderr": "prog: loop detected between b and a\n",
+  "code": 1
+ },
+ "loop with a tail": {
+  "stdout": "start\na\nb\nc\nend\n",
+  "stderr": "prog: loop detected between c and a\n",
+  "code": 1
+ },
+ "two loops": {
+  "stdout": "a\nb\nc\nd\n",
+  "stderr": "prog: loop detected between b and a\nprog: loop detected between d and c\n",
+  "code": 1
+ },
+ "odd": {
+  "stdout": "",
+  "stderr": "prog: odd number of tokens in input\n",
+  "code": 2
+ },
+ "single name": {
+  "stdout": "alone\n",
+  "stderr": "",
+  "code": 0
+ },
+ "names with bytes above 127": {
+  "stdout": "\u00fc\n\u00e9\nz\na\n",
+  "stderr": "",
+  "code": 0
+ },
+ "file": {
+  "stdout": "c\nb\na\n",
+  "stderr": "",
+  "code": 0
+ },
+ "dash is stdin": {
+  "stdout": "b\na\n",
+  "stderr": "",
+  "code": 0
+ },
+ "missing file": {
+  "stdout": "",
+  "stderr": "prog: fopen nope: No such file or directory\n",
+  "code": 2
+ },
+ "too many files": {
+  "stdout": "",
+  "stderr": "usage: prog [file]\n",
+  "code": 2
+ },
+ "unknown option": {
+  "stdout": "",
+  "stderr": "usage: prog [file]\n",
+  "code": 2
+ },
+ "end of options": {
+  "stdout": "q\nr\n",
+  "stderr": "",
+  "code": 0
+ }
+}

@@ -1,0 +1,481 @@
+// Prompt: Write an llmlang command-line program that reads a plain-text accounting ledger (file named by -f, or stdin for "-"), checks that every transaction balances, and prints the balance of every account and its parents followed by the overall total. Support comments, include and account directives, one posting without an amount per transaction, account filters as arguments, and the options --empty, --depth N, and --columns N.
+// Ported from the parser and balance report of ledger, https://github.com/howeyc/ledger (ISC, see LICENSE).
+I io stdin
+I io stdout
+I io stderr
+I err code
+I err msg
+I num int
+I num money
+I bytes from_str
+I bytes at
+I bytes len
+I args parser
+I args add_opt
+I args parse
+I args has
+I args get_opt_or
+I args pos_count
+I args pos
+
+# Post name:str amount:money
+# Book posts:int failed:int
+# Source path:str line:int
+# Trans first:int empties:int empty_row:int sum:money bad_amount:str
+# Acct name:str key:bytes next:int depth:int balance:money
+# Totals rows:int overall:money low:money high:money
+# Options empty:int depth:int columns:int
+
+// Prompt: Return whether byte value c is ASCII whitespace.
+: is_space:bool c:int
+    | = $ c 32 & gt $ c 8 lt $ c 14
+
+// Prompt: Return the first index at or after i in b that is not whitespace.
+: skip_space:int b:bytes i:int
+    ? @1 is_space @2 at $ b $ i
+        @2 skip_space $ b + $ i 1
+        $ i
+
+// Prompt: Return the length of the first n bytes of b without trailing whitespace.
+: rtrim_len:int b:bytes n:int
+    ? & gt $ n 0 @1 is_space @2 at $ b - $ n 1
+        @2 rtrim_len $ b - $ n 1
+        $ n
+
+// Prompt: Return s without trailing whitespace.
+: rtrim:str s:str
+    ss $ s 0 @2 rtrim_len @1 from_str $ s sl $ s
+
+// Prompt: Return s without leading and trailing whitespace.
+: trim:str s:str
+    L t @1 rtrim $ s
+    L i @2 skip_space @1 from_str $ t 0
+    ss $ t $ i - sl $ t $ i
+
+// Prompt: Return the index of the last whitespace byte in b at or before i, or -1 when there is none.
+: last_space:int b:bytes i:int
+    ? | lt $ i 0 @1 is_space @2 at $ b $ i
+        $ i
+        @2 last_space $ b - $ i 1
+
+// Prompt: Return the index of the last byte equal to c in b at or before i, or -1 when there is none.
+: last_byte:int b:bytes c:int i:int
+    ? | lt $ i 0 = @2 at $ b $ i $ c
+        $ i
+        @3 last_byte $ b $ c - $ i 1
+
+// Prompt: Report message for the current line of src on stderr and mark the book as failed.
+: fail_at:int src:Source book:Book message:str
+    . S $ book failed 0 1
+    . ) @0 stderr sc G $ src path 0 sc ":" sc str G $ src line 0 sc ": " sc $ message "\n"
+    0
+
+// Prompt: Report that the transaction ending at the current line cannot be parsed, with the reason.
+: fail_trans:int src:Source book:Book reason:str
+    @3 fail_at $ src $ book sc "unable to parse transaction: " $ reason
+
+// Prompt: Read the next line from h and count it in src; return null at the end of input.
+: next_line:str h:handle src:Source
+    L line ( $ h
+    . ? = $ line 0 R 0 0
+    . S $ src line 0 + G $ src line 0 1
+    $ line
+
+// Prompt: Copy postings i..n-1 from src to dst and return dst.
+: copy_posts:Post src:Post dst:Post i:int n:int
+    ? = $ i $ n
+        $ dst
+        . S $ dst name $ i G $ src name $ i
+        . S $ dst amount $ i G $ src amount $ i
+        @4 copy_posts $ src $ dst + $ i 1 $ n
+
+// Prompt: Append a posting, doubling the list when it is full, and return the list.
+: add_post:Post posts:Post book:Book name:str amount:money
+    L n G $ book posts 0
+    L t ? = $ n sl $ posts
+            @4 copy_posts $ posts N Post * $ n 2 0 $ n
+            $ posts
+    . S $ t name $ n $ name
+    . S $ t amount $ n $ amount
+    . S $ book posts 0 + $ n 1
+    $ t
+
+// Prompt: Return whether s is a decimal amount such as 12, -3.50, or .5; anything may follow the third decimal, and 15 or more whole digits are out of range.
+: is_amount:bool s:str
+    sr $ s "^-?([0-9]{1,14}|[0-9]{0,14}[.]([0-9]{0,2}|[0-9]{3}.*))$"
+
+// Prompt: Convert amount text accepted by is_amount to money, dropping digits after the third decimal.
+: to_amount:money s:str
+    L neg = ss $ s 0 1 "-"
+    L digits ? $ neg ss $ s 1 - sl $ s 1 $ s
+    L whole sp $ digits "." 0
+    L frac sp $ digits "." 1
+    L m @1 money sc "0" sc $ whole sc "." sc ss $ frac 0 3 "0"
+    ? $ neg 💰- 💰0 $ m $ m
+
+// Prompt: Round m to whole cents, with ties going to the even cent.
+: round_bank:money m:money
+    L rem % $ m 💰0.01
+    L base 💰- $ m $ rem
+    L odd = % $ base 💰0.02 💰0
+    L tie_up = $ odd 0
+    . ? | gt $ rem 💰0.005 & = $ rem 💰0.005 $ tie_up R 💰+ $ base 💰0.01 0
+    . ? | lt $ rem 💰-0.005 & = $ rem 💰-0.005 $ tie_up R 💰- $ base 💰0.01 0
+    $ base
+
+// Prompt: Format m with two decimals, rounding ties to the even cent.
+: cents_text:str m:money
+    L s 💰str @1 round_bank $ m
+    ss $ s 0 - sl $ s 2
+
+// Prompt: Return whether s is a year/month/day date separated by slashes or dashes, with month and day in range.
+: is_date:bool s:str
+    . ? = sr $ s "^[0-9]{4}(/[0-9]{1,2}/|-[0-9]{1,2}-)[0-9]{1,2}$" 0 R 0 0
+    L sep ss $ s 4 1
+    L y @1 int sp $ s $ sep 0
+    L m @1 int sp $ s $ sep 1
+    L d @1 int sp $ s $ sep 2
+    L leap | & = % $ y 4 0 gt % $ y 100 0 = % $ y 400 0
+    L last match $ m 5
+        2 + 28 $ leap
+        4 30
+        6 30
+        9 30
+        11 30
+        31
+    & & gt $ m 0 lt $ m 13 & gt $ d 0 < $ d + $ last 1
+
+// Prompt: Add up the amounts of postings i..n-1 after rounding each to cents.
+: cents_sum:money posts:Post i:int n:int acc:money
+    ? = $ i $ n
+        $ acc
+        @4 cents_sum $ posts + $ i 1 $ n 💰+ $ acc @1 round_bank G $ posts amount $ i
+
+// Prompt: Parse one posting line into the list and the running transaction t, and return the list.
+: parse_post:Post line:str posts:Post book:Book t:Trans
+    L i @2 last_space @1 from_str $ line - sl $ line 1
+    L tail ss $ line + $ i 1 - sl $ line + $ i 1
+    . ? & gt $ i -1 @1 is_amount $ tail
+        L m @1 to_amount $ tail
+        . S $ t sum 0 💰+ G $ t sum 0 $ m
+        R @4 add_post $ posts $ book @1 trim ss $ line 0 $ i $ m
+        0
+    L paren sf $ line "("
+    . ? & gt $ i -1 gt $ paren -1
+        L expr ss $ line $ paren - sl $ line $ paren
+        ? & = G $ t bad_amount 0 "" sr $ expr "[0-9]" S $ t bad_amount 0 $ expr 0
+        0
+    . S $ t empties 0 + G $ t empties 0 1
+    . S $ t empty_row 0 G $ book posts 0
+    @4 add_post $ posts $ book @1 trim $ line 💰0
+
+// Prompt: Read posting lines up to a blank line or the end of input, skipping comments, and return the posting list.
+: read_posts:Post h:handle src:Source book:Book posts:Post t:Trans
+    L raw @2 next_line $ h $ src
+    . ? = $ raw 0 R $ posts 0
+    L semi sf $ raw ";"
+    L line ? lt $ semi 0 @1 rtrim $ raw @1 trim ss $ raw 0 $ semi
+    . ? = $ line ""
+        ? lt $ semi 0
+            R $ posts
+            R @5 read_posts $ h $ src $ book $ posts $ t
+        0
+    L u @4 parse_post $ line $ posts $ book $ t
+    @5 read_posts $ h $ src $ book $ u $ t
+
+// Prompt: Check a finished transaction, give any leftover balance to its single empty posting, and report the first problem found.
+: close_trans:int src:Source book:Book posts:Post t:Trans
+    L n G $ book posts 0
+    L bad G $ t bad_amount 0
+    . ? = $ bad "" 0 R @3 fail_trans $ src $ book sc "amount expressions are not supported: " $ bad
+    . ? < - $ n G $ t first 0 2 R @3 fail_trans $ src $ book "need at least two postings" 0
+    . ? = G $ t sum 0 💰0
+        0
+        match G $ t empties 0 2
+            0 R @3 fail_trans $ src $ book "unable to balance transaction: no empty account to place extra balance"
+            1 S $ posts amount G $ t empty_row 0 💰- 💰0 G $ t sum 0
+            R @3 fail_trans $ src $ book "unable to balance transaction: more than one account empty"
+    L cents @4 cents_sum $ posts G $ t first 0 $ n 💰0
+    ? = $ cents 💰0
+        0
+        @3 fail_trans $ src $ book sc "unable to balance transaction: amounts rounded to two decimals add up to " sc @1 cents_text $ cents ", not zero"
+
+// Prompt: Parse the transaction whose first line starts with date and return the posting list.
+: parse_trans:Post date:str h:handle src:Source book:Book posts:Post
+    . ? = @1 is_date $ date 0
+        . @3 fail_trans $ src $ book sc "unable to parse date(" sc $ date ")"
+        R $ posts
+        0
+    L t N Trans 1
+    . S $ t first 0 G $ book posts 0
+    . S $ t empties 0 0
+    . S $ t empty_row 0 0
+    . S $ t sum 0 💰0
+    . S $ t bad_amount 0 ""
+    L u @5 read_posts $ h $ src $ book $ posts $ t
+    . @4 close_trans $ src $ book $ u $ t
+    $ u
+
+// Prompt: Skip lines up to and including the next blank line.
+: skip_block:int h:handle src:Source
+    L line @2 next_line $ h $ src
+    . ? = $ line 0 R 0 0
+    ? = @1 trim $ line "" 0 @2 skip_block $ h $ src
+
+// Prompt: Return name relative to the directory of the ledger file path.
+: beside:str path:str name:str
+    L i @3 last_byte @1 from_str $ path 47 - sl $ path 1
+    sc ss $ path 0 + $ i 1 $ name
+
+// Prompt: Parse the file that an include directive names and return the posting list.
+: include:Post name:str src:Source book:Book posts:Post
+    L path @2 beside G $ src path 0 $ name
+    L h fo $ path "r"
+    . ? = $ h 0
+        . @3 fail_at $ src $ book sc "unable to include file(" sc $ name "): not found"
+        R $ posts
+        0
+    @4 parse_source $ h $ path $ book $ posts
+
+// Prompt: Parse directives and transactions from h until the end of input or the first error, and return the posting list.
+: parse_lines:Post h:handle src:Source book:Book posts:Post
+    . ? G $ book failed 0 R $ posts 0
+    L raw @2 next_line $ h $ src
+    . ? = $ raw 0 R $ posts 0
+    L line @1 trim sp $ raw ";" 0
+    . ? = $ line "" R @4 parse_lines $ h $ src $ book $ posts 0
+    L i sf $ line " "
+    . ? lt $ i 0
+        . @3 fail_trans $ src $ book sc "unable to parse payee line: " $ line
+        R $ posts
+        0
+    L word ss $ line 0 $ i
+    L rest ss $ line + $ i 1 - sl $ line + $ i 1
+    L u match $ word 2
+        "account" . @2 skip_block $ h $ src $ posts
+        "include" @4 include $ rest $ src $ book $ posts
+        @5 parse_trans $ word $ h $ src $ book $ posts
+    @4 parse_lines $ h $ src $ book $ u
+
+// Prompt: Parse a whole ledger from h, using path in messages, and return the posting list.
+: parse_source:Post h:handle path:str book:Book posts:Post
+    L src N Source 1
+    . S $ src path 0 $ path
+    . S $ src line 0 0
+    @4 parse_lines $ h $ src $ book $ posts
+
+// Prompt: Count the bytes equal to c in b from index i on, starting from n.
+: count_byte:int b:bytes c:int i:int n:int
+    L x @2 at $ b $ i
+    ? lt $ x 0
+        $ n
+        @4 count_byte $ b $ c + $ i 1 + $ n = $ x $ c
+
+// Prompt: Return the depth of an account name: one more than its number of colons.
+: depth_of:int name:str
+    @4 count_byte @1 from_str $ name 58 0 1
+
+// Prompt: Compare byte strings a and b from index i, returning a negative, zero, or positive int.
+: cmp_from:int a:bytes b:bytes i:int
+    L x @2 at $ a $ i
+    L y @2 at $ b $ i
+    ? = $ x $ y
+        ? lt $ x 0 0 @3 cmp_from $ a $ b + $ i 1
+        - $ x $ y
+
+// Prompt: In the name-sorted account list, return the last account at or after prev whose name sorts before key.
+: acct_before:int accts:Acct key:bytes prev:int
+    L n G $ accts next $ prev
+    . ? = $ n 0 R $ prev 0
+    ? lt @3 cmp_from G $ accts key $ n $ key 0 0
+        @3 acct_before $ accts $ key $ n
+        $ prev
+
+// Prompt: Add amount to the account called name, inserting the account in name order if it is new.
+: add_balance:int accts:Acct totals:Totals name:str amount:money
+    L key @1 from_str $ name
+    L prev @3 acct_before $ accts $ key 0
+    L n G $ accts next $ prev
+    . ? gt $ n 0
+        ? = G $ accts key $ n $ key
+            . S $ accts balance $ n 💰+ G $ accts balance $ n $ amount
+              R $ n
+            0
+        0
+    L i + G $ totals rows 0 1
+    . S $ totals rows 0 $ i
+    . S $ accts name $ i $ name
+    . S $ accts key $ i $ key
+    . S $ accts depth $ i @1 depth_of $ name
+    . S $ accts balance $ i $ amount
+    . S $ accts next $ i $ n
+    . S $ accts next $ prev $ i
+    $ i
+
+// Prompt: Return whether name contains any of the filter arguments i..n-1 of parser p, or whether there are none.
+: wanted:bool p:handle name:str i:int n:int
+    . ? = $ i $ n R = $ n 1 0
+    ? gt sf $ name @2 pos $ p $ i -1
+        1
+        @4 wanted $ p $ name + $ i 1 $ n
+
+// Prompt: Add postings i..n-1 whose account passes the filters to the account list.
+: tally:int posts:Post accts:Acct totals:Totals p:handle i:int n:int
+    . ? = $ i $ n R 0 0
+    L name G $ posts name $ i
+    . ? @4 wanted $ p $ name 1 @1 pos_count $ p
+        @4 add_balance $ accts $ totals $ name G $ posts amount $ i
+        0
+    @6 tally $ posts $ accts $ totals $ p + $ i 1 $ n
+
+// Prompt: Add the balance of every account at the given depth, from row i on, to its parent account.
+: roll_up:int accts:Acct totals:Totals depth:int i:int n:int
+    . ? gt $ i $ n R 0 0
+    . ? = G $ accts depth $ i $ depth
+        L name G $ accts name $ i
+        L parent ss $ name 0 @3 last_byte G $ accts key $ i 58 - sl $ name 1
+        @4 add_balance $ accts $ totals $ parent G $ accts balance $ i
+        0
+    @5 roll_up $ accts $ totals $ depth + $ i 1 $ n
+
+// Prompt: Roll balances up level by level, from the given depth to the top.
+: roll_all:int accts:Acct totals:Totals depth:int
+    ? < $ depth 2
+        0
+        . @5 roll_up $ accts $ totals $ depth 1 G $ totals rows 0
+        @3 roll_all $ accts $ totals - $ depth 1
+
+// Prompt: Return the largest account depth among postings i..n-1, at least best.
+: max_depth:int posts:Post i:int n:int best:int
+    . ? = $ i $ n R $ best 0
+    L d @1 depth_of G $ posts name $ i
+    @4 max_depth $ posts + $ i 1 $ n ? gt $ d $ best $ d $ best
+
+// Prompt: Return whether account i should be printed under options o.
+: shown:bool accts:Acct o:Options i:int
+    L d G $ o depth 0
+    & | G $ o empty 0 = = G $ accts balance $ i 💰0 0 | lt $ d 0 < G $ accts depth $ i + $ d 1
+
+// Prompt: Follow the sorted list from account i, adding top-level balances to the overall total and tracking the range of the amounts to print.
+: measure:int accts:Acct totals:Totals o:Options i:int
+    . ? = $ i 0 R 0 0
+    L m G $ accts balance $ i
+    . ? = G $ accts depth $ i 1
+        S $ totals overall 0 💰+ G $ totals overall 0 $ m
+        0
+    . ? @3 shown $ accts $ o $ i @2 stretch $ totals $ m 0
+    @4 measure $ accts $ totals $ o G $ accts next $ i
+
+// Prompt: Widen the low and high amounts of totals to include m.
+: stretch:int totals:Totals m:money
+    . ? lt $ m G $ totals low 0 S $ totals low 0 $ m 0
+    . ? gt $ m G $ totals high 0 S $ totals high 0 $ m 0
+    0
+
+// Prompt: Return s repeated n times.
+: repeat:str s:str n:int
+    ? gt $ n 0
+        sc $ s @2 repeat $ s - $ n 1
+        ""
+
+// Prompt: Count the UTF-8 characters in b from index i on, starting from n.
+: char_count:int b:bytes i:int n:int
+    L c @2 at $ b $ i
+    ? lt $ c 0
+        $ n
+        @3 char_count $ b + $ i 1 + $ n = = & $ c 192 128 0
+
+// Prompt: Pad s with spaces on the right to width characters, or cut it to width bytes when it is longer.
+: pad_right:str s:str width:int
+    L gap - $ width @3 char_count @1 from_str $ s 0 0
+    ? gt $ gap 0
+        sc $ s @2 repeat " " $ gap
+        ss $ s 0 $ width
+
+// Prompt: Print one report line: name padded to name_width, then the amount right-aligned to amount_width.
+: print_line:int name:str m:money name_width:int amount_width:int
+    L s @1 cents_text $ m
+    ) @0 stdout sc @2 pad_right $ name $ name_width sc " " sc @2 repeat " " - $ amount_width sl $ s sc $ s "\n"
+
+// Prompt: Print the accounts to be shown, following the sorted list from account i.
+: print_accts:int accts:Acct o:Options i:int name_width:int amount_width:int
+    . ? = $ i 0 R 0 0
+    . ? @3 shown $ accts $ o $ i
+        @4 print_line G $ accts name $ i G $ accts balance $ i $ name_width $ amount_width
+        0
+    @5 print_accts $ accts $ o G $ accts next $ i $ name_width $ amount_width
+
+// Prompt: Return the larger of a and b.
+: max:int a:int b:int
+    ? gt $ a $ b $ a $ b
+
+// Prompt: Print the balance report for the sorted accounts under options o.
+: print_report:int accts:Acct totals:Totals o:Options
+    . @4 measure $ accts $ totals $ o G $ accts next 0
+    L overall G $ totals overall 0
+    . @2 stretch $ totals $ overall
+    L amount_width @2 max 10 @2 max sl @1 cents_text G $ totals low 0 sl @1 cents_text G $ totals high 0
+    L need + $ amount_width 2
+    L columns @2 max $ need G $ o columns 0
+    . ? gt $ columns G $ o columns 0
+        ) @0 stderr sc "warning: `columns` too small, setting to " sc str $ columns "\n"
+        0
+    L name_width - $ columns + $ amount_width 1
+    . @5 print_accts $ accts $ o G $ accts next 0 $ name_width $ amount_width
+    . ) @0 stdout sc @2 repeat "-" $ columns "\n"
+    @4 print_line "" $ overall $ name_width $ amount_width
+
+// Prompt: Add up the depths of postings i..n-1, which bounds the number of accounts and parents.
+: depth_sum:int posts:Post i:int n:int acc:int
+    ? = $ i $ n
+        $ acc
+        @4 depth_sum $ posts + $ i 1 $ n + $ acc @1 depth_of G $ posts name $ i
+
+// Prompt: Build and print the balance report of the first n postings, using the filters in p.
+: report:int posts:Post n:int p:handle o:Options
+    L accts N Acct + 1 @4 depth_sum $ posts 0 $ n 0
+    . S $ accts next 0 0
+    L totals N Totals 1
+    . S $ totals rows 0 0
+    . S $ totals overall 0 💰0
+    . S $ totals low 0 💰0
+    . S $ totals high 0 💰0
+    . @6 tally $ posts $ accts $ totals $ p 0 $ n
+    . @3 roll_all $ accts $ totals @4 max_depth $ posts 0 $ n 1
+    @3 print_report $ accts $ totals $ o
+
+// Prompt: Parse the ledger from h, called path in messages, and print its report, returning the exit status.
+: run:int h:handle path:str p:handle o:Options
+    L book N Book 1
+    . S $ book posts 0 0
+    . S $ book failed 0 0
+    L posts @4 parse_source $ h $ path $ book N Post 64
+    . ? G $ book failed 0 R 1 0
+    . @4 report $ posts G $ book posts 0 $ p $ o
+    0
+
+// Prompt: Parse the command line, open the ledger, and return the exit status.
+: main:int
+    L p @1 parser ""
+    . @4 add_opt $ p "f" "file" 1
+    . @4 add_opt $ p "" "empty" 0
+    . @4 add_opt $ p "" "depth" 1
+    . @4 add_opt $ p "" "columns" 1
+    L command ? @1 parse $ p @2 pos $ p 0 ""
+    . ? | = $ command "bal" = $ command "balance"
+        0
+        . ) @0 stderr "usage: ledger-balance -f FILE balance [--empty] [--depth N] [--columns N] [filter]...\n"
+        R 1
+    L o N Options 1
+    . S $ o empty 0 @2 has $ p "empty"
+    . S $ o depth 0 @1 int @3 get_opt_or $ p "depth" "-1"
+    . S $ o columns 0 @1 int @3 get_opt_or $ p "columns" "80"
+    L path @3 get_opt_or $ p "file" env "LEDGER_FILE"
+    . ? = $ path "-" R @4 run @0 stdin "" $ p $ o 0
+    L h fo $ path "r"
+    . ? = $ h 0
+        L why ? = @0 code 404 "no such file or directory" @0 msg
+        . ) @0 stderr sc "open " sc $ path sc ": " sc $ why "\n"
+        R 1
+        0
+    @4 run $ h $ path $ p $ o

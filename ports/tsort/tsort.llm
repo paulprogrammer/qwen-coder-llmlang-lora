@@ -1,0 +1,231 @@
+// Prompt: Write an llmlang program that works like the Unix tsort tool: read whitespace-separated pairs of names from a file argument or stdin, print the names so that the first of each pair comes before the second, report dependency loops on stderr, and exit 0 when sorted, 1 when there was a loop, or 2 on bad input.
+// Ported from tsort.c in sbase, https://git.suckless.org/sbase (MIT/X, see LICENSE).
+I io stdin
+I io stdout
+I io stderr
+I err msg
+I bytes from_str
+I bytes at
+I args parser
+I args parse
+I args program
+I args pos_count
+I args pos
+
+# Tok text:str
+# Vertex name:str key:bytes next:int edge:int indeg:int color:int
+# Edge to:int next:int
+# Count toks:int verts:int edges:int
+
+// Prompt: Return whether byte value c is ASCII whitespace.
+: is_space:bool c:int
+    | = $ c 32 & gt $ c 8 lt $ c 14
+
+// Prompt: Return the first index at or after i in b that is not whitespace.
+: skip_space:int b:bytes i:int
+    ? @1 is_space @2 at $ b $ i
+        @2 skip_space $ b + $ i 1
+        $ i
+
+// Prompt: Return the first index at or after i in b that is whitespace or past the end.
+: skip_word:int b:bytes i:int
+    L c @2 at $ b $ i
+    ? | lt $ c 0 @1 is_space $ c
+        $ i
+        @2 skip_word $ b + $ i 1
+
+// Prompt: Copy rows i..n-1 of the token list from src to dst and return dst.
+: copy_toks:Tok src:Tok dst:Tok i:int n:int
+    ? = $ i $ n
+        $ dst
+        . S $ dst text $ i G $ src text $ i
+        @4 copy_toks $ src $ dst + $ i 1 $ n
+
+// Prompt: Append s to the token list, doubling the list when it is full, and return the list.
+: push_tok:Tok t:Tok c:Count s:str
+    L n G $ c toks 0
+    L u ? = $ n sl $ t
+            @4 copy_toks $ t N Tok * $ n 2 0 $ n
+            $ t
+    . S $ u text $ n $ s
+    . S $ c toks 0 + $ n 1
+    $ u
+
+// Prompt: Append every whitespace-separated word of line, whose bytes are b, from index i on, and return the token list.
+: split_line:Tok line:str b:bytes i:int t:Tok c:Count
+    L s @2 skip_space $ b $ i
+    ? lt @2 at $ b $ s 0
+        $ t
+        L e @2 skip_word $ b $ s
+        L u @3 push_tok $ t $ c ss $ line $ s - $ e $ s
+        @5 split_line $ line $ b $ e $ u $ c
+
+// Prompt: Read every line from h and return the list of all words.
+: read_toks:Tok h:handle t:Tok c:Count
+    L line ( $ h
+    ? = $ line 0
+        $ t
+        L u @5 split_line $ line @1 from_str $ line 0 $ t $ c
+        @3 read_toks $ h $ u $ c
+
+// Prompt: Compare byte strings a and b from index i, returning a negative, zero, or positive int like strcmp.
+: cmp_from:int a:bytes b:bytes i:int
+    L x @2 at $ a $ i
+    L y @2 at $ b $ i
+    ? = $ x $ y
+        ? lt $ x 0
+            0
+            @3 cmp_from $ a $ b + $ i 1
+        - $ x $ y
+
+// Prompt: In the name-sorted vertex list, return the last vertex at or after prev whose name sorts before key.
+: vertex_before:int v:Vertex key:bytes prev:int
+    L n G $ v next $ prev
+    ? = $ n 0
+        $ prev
+        ? lt @3 cmp_from G $ v key $ n $ key 0 0
+            @3 vertex_before $ v $ key $ n
+            $ prev
+
+// Prompt: Return the vertex called name, inserting it in name order if it is new.
+: add_vertex:int v:Vertex c:Count name:str
+    L key @1 from_str $ name
+    L prev @3 vertex_before $ v $ key 0
+    L n G $ v next $ prev
+    . ? gt $ n 0
+        ? = G $ v key $ n $ key R $ n 0
+        0
+    L i + G $ c verts 0 1
+    . S $ c verts 0 $ i
+    . S $ v name $ i $ name
+    . S $ v key $ i $ key
+    . S $ v next $ i $ n
+    . S $ v next $ prev $ i
+    $ i
+
+// Prompt: In a vertex's edge list, return the last edge whose target sorts before key, starting from edge i with predecessor prev, or 0 for the list head.
+: edge_before:int v:Vertex e:Edge key:bytes prev:int i:int
+    ? = $ i 0
+        $ prev
+        ? lt @3 cmp_from G $ v key G $ e to $ i $ key 0 0
+            @5 edge_before $ v $ e $ key $ i G $ e next $ i
+            $ prev
+
+// Prompt: Add an edge from a to b in target-name order and count it in b's in-degree, ignoring duplicates.
+: add_edge:int v:Vertex e:Edge c:Count a:int b:int
+    L first G $ v edge $ a
+    L prev @5 edge_before $ v $ e G $ v key $ b 0 $ first
+    L n ? = $ prev 0 $ first G $ e next $ prev
+    . ? gt $ n 0
+        ? = G $ e to $ n $ b R 0 0
+        0
+    L i + G $ c edges 0 1
+    . S $ c edges 0 $ i
+    . S $ e to $ i $ b
+    . S $ e next $ i $ n
+    . ? = $ prev 0
+        S $ v edge $ a $ i
+        S $ e next $ prev $ i
+    . S $ v indeg $ b + G $ v indeg $ b 1
+    1
+
+// Prompt: Turn tokens i, i+1, ... into graph edges two at a time; a pair of equal names only adds the vertex.
+: load_pairs:int t:Tok v:Vertex e:Edge c:Count i:int
+    ? < $ i G $ c toks 0
+        L a @3 add_vertex $ v $ c G $ t text $ i
+        L b @3 add_vertex $ v $ c G $ t text + $ i 1
+        . ? = $ a $ b
+            0
+            @5 add_edge $ v $ e $ c $ a $ b
+        @5 load_pairs $ t $ v $ e $ c + $ i 2
+        0
+
+// Prompt: Print vertex u, then every vertex that only waited for u, and return 1 if a loop was found.
+: visit:int v:Vertex e:Edge u:int
+    . S $ v color $ u 1
+    . ) @0 stdout sc G $ v name $ u "\n"
+    L r @5 visit_edges $ v $ e $ u G $ v edge $ u 0
+    . S $ v color $ u 2
+    $ r
+
+// Prompt: Follow the edges of u from edge i: visit targets with no other predecessor left and report edges back into the current path, returning r or 1 if a loop was found.
+: visit_edges:int v:Vertex e:Edge u:int i:int r:int
+    . ? = $ i 0 R $ r 0
+    L w G $ e to $ i
+    L c G $ v color $ w
+    L found match $ c 2
+        0
+            L d - G $ v indeg $ w 1
+            . S $ v indeg $ w $ d
+            ? = $ d 0 @3 visit $ v $ e $ w 0
+        1
+            . ) @0 stderr sc @0 program sc ": loop detected between " sc G $ v name $ u sc " and " sc G $ v name $ w "\n"
+            1
+        0
+    @5 visit_edges $ v $ e $ u G $ e next $ i | $ r $ found
+
+// Prompt: Walk the unsorted vertices once, visiting and unlinking those with at most limit predecessors, and return 1 if a loop was found.
+: sort_pass:int v:Vertex e:Edge prev:int limit:int r:int
+    L u G $ v next $ prev
+    . ? = $ u 0 R $ r 0
+    L todo = G $ v color $ u 0
+    . ? & $ todo gt G $ v indeg $ u $ limit
+        R @5 sort_pass $ v $ e $ u $ limit $ r
+        0
+    L found ? $ todo @3 visit $ v $ e $ u 0
+    . S $ v next $ prev G $ v next $ u
+    @5 sort_pass $ v $ e $ prev $ limit | $ r $ found
+
+// Prompt: Repeat passes with a rising predecessor limit until every vertex is printed, returning 1 if a loop was found.
+: sort_all:int v:Vertex e:Edge limit:int r:int
+    ? = G $ v next 0 0
+        $ r
+        L found @5 sort_pass $ v $ e 0 $ limit 0
+        @4 sort_all $ v $ e + $ limit 1 | $ r $ found
+
+// Prompt: Read pairs from h, print them in dependency order, and return the exit status.
+: run:int h:handle
+    L c N Count 1
+    . S $ c toks 0 0
+    . S $ c verts 0 0
+    . S $ c edges 0 0
+    L t @3 read_toks $ h N Tok 64 $ c
+    L n G $ c toks 0
+    . ? % $ n 2
+        . ) @0 stderr sc @0 program ": odd number of tokens in input\n"
+        R 2
+        0
+    L v N Vertex + $ n 1
+    L e N Edge + $ n 1
+    . @5 load_pairs $ t $ v $ e $ c 0
+    @4 sort_all $ v $ e 0 0
+
+// Prompt: Return the text after the last ": " in s, or all of s when there is none.
+: last_part:str s:str
+    L i sf $ s ": "
+    ? lt $ i 0
+        $ s
+        @1 last_part ss $ s + $ i 2 - sl $ s + $ i 2
+
+// Prompt: Parse the command line, open the named file or use stdin for none or "-", and return the exit status.
+: main:int
+    L p @1 parser ""
+    . ? = @1 parse $ p 0
+        . ) @0 stderr sc "usage: " sc @0 program " [file]\n"
+        R 2
+        0
+    . ? gt @1 pos_count $ p 1
+        . ) @0 stderr sc "usage: " sc @0 program " [file]\n"
+        R 2
+        0
+    L path @2 pos $ p 0
+    . ? | = @1 pos_count $ p 0 = $ path "-"
+        R @1 run @0 stdin
+        0
+    L h fo $ path "r"
+    . ? = $ h 0
+        L why @1 last_part @0 msg
+        . ) @0 stderr sc @0 program sc ": fopen " sc $ path sc ": " sc $ why "\n"
+        R 2
+        0
+    @1 run $ h

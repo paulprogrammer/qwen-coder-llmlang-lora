@@ -319,3 +319,10 @@ Up to three retries, only on answers that fail to compile. The error arm shows t
 - `data_src/llmlang.commit` is now `v2.0.4` (`5825d2f`), which is tagged and public.
 - All 121 reference solutions pass, and regrading 1,089 saved answers from the nine trained runs changed no result. Round 10 scores stand under both compilers.
 - The training data predates 2.0.4, so no model has seen the `args` module or the directory functions.
+
+## 2026-12-28: three tools ported to llmlang
+
+- `ports/` holds `tsort`, `go-mod-outdated`, and the balance report of `ledger`, checked against the originals on stdout, stderr, and exit status with fixed cases plus random inputs: 1,819, 2,016, and 2,037 cases, no differences left. `ports/README.md` lists what was left out.
+- No port ever failed to compile, so the plan to harvest repair examples from the work produced none. The mistakes were all in programs that compiled: an operand missing its `=`, an error message cleared by a call to `program`, and doubled dashes from `opt`.
+- Language findings: extra tokens after a complete function body are ignored without a diagnostic (`+ $ n 1 7 8 $ n` compiles and returns `n + 1`); `ju` reads only column-style JSON and returns 0 with no error for a plain object; the `json` module cannot read booleans.
+- The ports are not in the training data yet. That needs a choice of which to hold out, and separate license labels.
