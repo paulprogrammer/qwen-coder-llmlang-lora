@@ -23,5 +23,5 @@ python3 ports/compare.py tsort --original /path/to/original --fuzz 1500   # and 
 
 ## Known differences
 
-- `go-mod-outdated` words its input errors differently, and does not wrap table cells longer than 30 characters that contain spaces. JSON keys must match case. A `Main` or `Indirect` flag inside a nested `Replace` object is read as the module's own, because the `json` module has no boolean getter.
+- `go-mod-outdated` words its input errors differently, and does not wrap table cells longer than 30 characters that contain spaces. JSON keys must match case.
 - `ledger-balance` reads year/month/day dates only and rejects amounts written as expressions. `include` takes one path, without wildcards. Whole amounts are limited to 14 digits. Options for date ranges, payees, and periods are not ported.

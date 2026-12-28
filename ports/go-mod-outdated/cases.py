@@ -65,6 +65,8 @@ def fuzz(rng):
             m["Main"] = True
         if rng.random() < 0.2:
             m["Replace"] = rel() | ({"Update": rel()} if rng.random() < 0.5 else {})
+            if rng.random() < 0.3:
+                m["Replace"]["Indirect"] = True
         mods.append(m)
     args = [a for a in ("-update", "-direct", "-ci") if rng.random() < 0.3]
     return {"stdin": text(mods, rng.choice(["\t", None])), "args": args + rng.choice([[], ["-style", "markdown"]])}

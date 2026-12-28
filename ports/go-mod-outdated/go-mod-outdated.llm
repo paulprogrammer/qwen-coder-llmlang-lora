@@ -6,6 +6,7 @@ I io stderr
 I json parse
 I json get_obj
 I json get_str
+I json get_bool
 I num int
 I bytes from_str
 I bytes at
@@ -100,16 +101,12 @@ I args get_opt_or
     . S $ st rows 0 + $ n 1
     $ t
 
-// Prompt: Return whether the JSON object text sets key to true, using a regular expression because the json module has no boolean getter.
-: is_true:bool text:str key:str
-    sr $ text sc "\"" sc $ key "\"[[:space:]]*:[[:space:]]*true"
-
 // Prompt: Parse one module object and append it to the table unless it is the main module or the options filter it out; set the bad flag when it is not valid JSON.
 : add_module:Row text:str rows:Row st:Scan o:Options
     L m @1 parse $ text
     . ? = $ m 0 . S $ st bad 0 1 R $ rows 0
-    . ? @2 is_true $ text "Main" R $ rows 0
-    L direct = @2 is_true $ text "Indirect" 0
+    . ? @2 get_bool $ m "Main" R $ rows 0
+    L direct = @2 get_bool $ m "Indirect" 0
     . ? & G $ o direct 0 = $ direct 0 R $ rows 0
     L own @2 get_obj $ m "Update"
     . ? & G $ o update 0 = $ own 0 R $ rows 0

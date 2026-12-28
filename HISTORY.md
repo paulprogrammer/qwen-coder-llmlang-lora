@@ -328,3 +328,10 @@ Up to three retries, only on answers that fail to compile. The error arm shows t
 - The ports are not in the training data yet. That needs a choice of which to hold out, and separate license labels.
 - Size, in Qwen2.5-Coder tokens without comments: the `tsort` port takes 2,119 against 1,202 for the C file, and `go-mod-outdated` 3,112 against 1,175 for the Go files. The originals lean on helper and table libraries that are not counted, so this overstates the gap, but these ports do not support a claim that llmlang is denser for this kind of tool.
 - Speed: on 20,000 transactions the ledger port takes 0.75 s against 0.01 s. On 3,000 modules the `go-mod-outdated` port takes 0.03 s against 0.12 s.
+
+## 2026-12-28: compiler pin moved to v2.0.5
+
+- 2.0.5 (`e51a7c9`) completes the `json` module: `get_bool`, `get_money`, `has`, `is_null`, `get`, `type_of`, the `as_*` extractors, and key iteration with `obj_len` and `obj_key`. Getters now set 404 for a missing key.
+- All 121 reference solutions pass, none of the 1,089 regraded answers changed, and the 2,414 distinct training answers give the same compiler result as under 2.0.4.
+- The `go-mod-outdated` port now uses `get_bool` in place of its regular expression, which removes one known difference. It matches the original on 2,000 more random inputs, including flags in nested objects.
+- Still open: `ju` returns 0 without an error for a plain object, and tokens after a complete function body are ignored without a diagnostic.
