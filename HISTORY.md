@@ -404,3 +404,21 @@ Up to three retries, only on answers that fail to compile. The error arm shows t
 - v4 with `@N` ties v3 (222 against 223), so the 2.1 style, the 600 repairs, and the shorter training brought no measurable gain together. v3 answers compiled slightly more often (290 against 279, p = 0.15). The parts cannot be separated.
 - New failure in the 2.1 style: a function body that starts with a bare name or call is read as another parameter (E022). On sets A and B it cost 9 answers with `@N` and 13 without, against 1 in v3. The training answers are correct on this point, and break examples for it were included, so the models are following the general rule into its exception.
 - Compile-and-retry, three retries, summed over all six runs: 414 passes at first, 436 with the error shown, 433 when told only that the code does not compile. The 600 repair examples did not make the compiler message useful to the model.
+
+## 2026-12-28: the AMD GPU alone serves the 30B model fastest
+
+- Problem: the 30B model does not fit in 8 GB of VRAM, so its experts run on the CPU and the NVIDIA card sits about half idle. `scripts/time_moe_split.py` timed other splits: four prompts, two at a time, greedy, answers capped at 160 tokens, same model and adapter.
+
+| Setup (Qwen3-Coder 30B Q4_K_M) | Seconds | Writing, tokens/s per request | Reading, tokens/s | Answers matching current |
+|---|---|---|---|---|
+| Current: CUDA, experts on CPU (run twice) | 16.6, 16.3 | 8.7, 8.8 | 186, 188 | 4/4, 4/4 |
+| 8 expert layers moved to NVIDIA | 14.3 | 10.1 | 209 | 3/4 |
+| Expert cache on NVIDIA | 27.6 | 4.8 | 226 | 3/4 |
+| Expert cache, CPU helps | 27.1 | 4.9 | 184 | 3/4 |
+| Vulkan, NVIDIA and CPU | 36.7 | 7.0 | 31 | 4/4 |
+| Vulkan, NVIDIA with experts on AMD | 26.0 | 11.5 | 38 | 4/4 |
+| Vulkan, AMD Radeon 860M only | 11.8 | 13.7 | 178 | 4/4 |
+
+- AMD alone takes 28% less time than the current setup and leaves the NVIDIA card free. The model already lives in system memory, which the AMD GPU shares, so nothing crosses the PCIe bus.
+- One short run per setup, except the current one. Four matching answers do not prove identical scores. Before switching, rerun one saved benchmark on AMD and compare it task by task. Use one setup for all runs in a comparison.
+- `scripts/serve_moe.sh` is unchanged.

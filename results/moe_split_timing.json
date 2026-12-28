@@ -1,0 +1,58 @@
+{
+  "current": {
+    "wall_s": 16.6,
+    "vram": "4347 MiB",
+    "write_tps": 8.7,
+    "read_tps": 185.6,
+    "same_answers": "4/4"
+  },
+  "8 expert layers on NVIDIA": {
+    "wall_s": 14.3,
+    "vram": "7565 MiB",
+    "write_tps": 10.1,
+    "read_tps": 209.4,
+    "same_answers": "3/4"
+  },
+  "expert cache on NVIDIA": {
+    "wall_s": 27.6,
+    "vram": "7159 MiB",
+    "write_tps": 4.8,
+    "read_tps": 226.2,
+    "same_answers": "3/4"
+  },
+  "expert cache, CPU helps": {
+    "wall_s": 27.1,
+    "vram": "7159 MiB",
+    "write_tps": 4.9,
+    "read_tps": 184.2,
+    "same_answers": "3/4"
+  },
+  "Vulkan, NVIDIA + CPU": {
+    "wall_s": 36.7,
+    "vram": "4376 MiB",
+    "write_tps": 7.0,
+    "read_tps": 30.5,
+    "same_answers": "4/4"
+  },
+  "Vulkan, NVIDIA + AMD experts": {
+    "wall_s": 26.0,
+    "vram": "4254 MiB",
+    "write_tps": 11.5,
+    "read_tps": 38.4,
+    "same_answers": "4/4"
+  },
+  "Vulkan, AMD only": {
+    "wall_s": 11.8,
+    "vram": "43 MiB",
+    "write_tps": 13.7,
+    "read_tps": 178.1,
+    "same_answers": "4/4"
+  },
+  "current, repeated": {
+    "wall_s": 16.3,
+    "vram": "4347 MiB",
+    "write_tps": 8.8,
+    "read_tps": 187.5,
+    "same_answers": "4/4"
+  }
+}
