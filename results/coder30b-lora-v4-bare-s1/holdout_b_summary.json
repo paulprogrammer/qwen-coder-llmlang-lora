@@ -1,0 +1,30 @@
+{
+  "zero": {
+    "tasks": 30,
+    "compile_pass@1": 0.5666666666666667,
+    "test_pass@1": 0.5,
+    "passed": [
+      "prog-cell_ownership",
+      "prog-complex_ownership",
+      "prog-complex_soa_transform",
+      "prog-fn_result_shape_test",
+      "prog-json_children",
+      "prog-len_of_temporary",
+      "prog-prune_concat_test",
+      "prog-result_set_cells",
+      "prog-returned_instance_param",
+      "prog-security_unwind_and_emit",
+      "prog-simd_perf_test",
+      "prog-soa_refcount_ops",
+      "prog-str_eq_leak",
+      "prog-user_fn_borrows",
+      "prog-user_fn_ownership"
+    ],
+    "failure_diagnostics": {
+      "E001": 8,
+      "E022": 3,
+      "E024": 2,
+      "runtime/test": 2
+    }
+  }
+}

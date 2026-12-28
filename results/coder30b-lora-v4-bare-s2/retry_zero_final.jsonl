@@ -1,0 +1,72 @@
+{"task": "digital_root", "arm": "error", "passed_after": [false, false, false, false], "trail": [{"error_shown": "E001 (line 6): function definition inside another function's body; check the expression above for wrong operand count (write negative numbers as -1 with no space)", "code": ": digital_root_loop:int n:int\n    ? lt n 10\n        n\n        digital_root_loop + % n 10 / - n % + % n 10 10 10\n\n: digital_root:int n:int\n    @1 digital_root_loop n\n", "passed": false, "compiled": false, "diagnostic": "E001"}]}
+{"task": "digital_root", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": ": digital_root_loop:int n:int\n    ? lt n 10\n        n\n        digital_root_loop + % n 10 / - n % + % n 10 10 10\n\n: digital_root:int n:int\n    @1 digital_root_loop n\n", "passed": false, "compiled": false, "diagnostic": "E001"}]}
+{"task": "trailing_zeros", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "trailing_zeros", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "is_perfect", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "is_perfect", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "tribonacci", "arm": "error", "passed_after": [false, false, false, false], "trail": [{"error_shown": "E001 (line 7): unexpected top-level expression at line 7 (only definitions ':', shapes '#', imports 'I', exports 'X', and metadata 'M' are allowed at top level; check for extra trailing tokens after a function body)", "code": ": tribonacci_loop:int n:int a:int b:int c:int i:int\n    ? lt i n\n        tribonacci_loop n b c + + a b c + i 1\n        c\n\n: tribonacci:int n:int\n    @5 tribonacci_loop n 0 0 1 0\n", "passed": false, "compiled": true, "diagnostic": ""}]}
+{"task": "tribonacci", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": ": tribonacci_loop:int n:int a:int b:int c:int i:int\n    ? lt i n\n        tribonacci_loop n b c + + a b c + i 1\n        a\n\n: tribonacci:int n:int\n    @4 tribonacci_loop n 0 0 1 0\n", "passed": false, "compiled": false, "diagnostic": "E001"}, {"error_shown": "", "code": ": tribonacci_loop:int n:int a:int b:int c:int i:int\n    ? lt i n\n        tribonacci_loop n b c + + a b c + i 1\n        c\n\n: tribonacci:int n:int\n    @4 tribonacci_loop n 0 0 1 0\n", "passed": false, "compiled": false, "diagnostic": "E001"}, {"error_shown": "", "code": ": tribonacci_loop:int n:int a:int b:int c:int i:int\n    ? lt i n\n        tribonacci_loop n b c + + a b c + i 1\n        c\n\n: tribonacci:int n:int\n    @5 tribonacci_loop n 0 0 1 0\n", "passed": false, "compiled": true, "diagnostic": ""}]}
+{"task": "ceil_div", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "ceil_div", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "median3", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "median3", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "bit_length", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "bit_length", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "digit_at", "arm": "error", "passed_after": [false, false, false, false], "trail": [{"error_shown": "E001 (line 2): unexpected top-level expression at line 2 (only definitions ':', shapes '#', imports 'I', exports 'X', and metadata 'M' are allowed at top level; check for extra trailing tokens after a function body)", "code": ": digit_at:int n:int k:int\n    L d / n pow 10 k\n    ? gt d 0\n        % + % d 10 10 10\n        0\n", "passed": false, "compiled": false, "diagnostic": "E001"}]}
+{"task": "digit_at", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": ": digit_at:int n:int k:int\n    L d / n pow 10 k\n    ? gt d 0\n        % + % d 10 10 10\n        0\n", "passed": false, "compiled": false, "diagnostic": "E001"}]}
+{"task": "to_binary", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "to_binary", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "caesar_digits", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "caesar_digits", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "swap_halves", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "swap_halves", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "common_prefix", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "common_prefix", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "dedupe_adjacent", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "dedupe_adjacent", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "rle_encode", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "rle_encode", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "longest_field", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "longest_field", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "quote_wrap", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "quote_wrap", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "is_hex_color", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "is_hex_color", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "hex_length", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "hex_length", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "b64_decode_text", "arm": "error", "passed_after": [false, false, false, false], "trail": [{"error_shown": "E018 (line 3): module 'bytes' has no symbol named 'decode'", "code": "I bytes from_b64 to_str\n\n: b64_decode_text:str s:str\n    to_str from_b64 s\n", "passed": false, "compiled": false, "diagnostic": "E022"}, {"error_shown": "E022 (line 4): parameter 'to_str' of 'b64_decode_text' must declare a type (e.g. 'to_str:int', 'to_str:str', 'to_str:handle', or 'to_str:<Shape>')", "code": "I bytes from_b64 to_str\n\n: b64_decode_text:str s:str\n    @2 to_str @1 from_b64 s\n", "passed": false, "compiled": false, "diagnostic": "E001"}, {"error_shown": "E001 (line 5): unexpected end of file where an expression was expected", "code": "I bytes from_b64 to_str\n\n: b64_decode_text:str s:str\n    @2 to_str @1 from_b64 s\n", "passed": false, "compiled": false, "diagnostic": "E001"}]}
+{"task": "b64_decode_text", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": "I bytes from_b64 decode\n\n: b64_decode_text:str s:str\n    decode from_b64 s\n", "passed": false, "compiled": false, "diagnostic": "E018"}]}
+{"task": "last_slash", "arm": "error", "passed_after": [false, false, false, false], "trail": [{"error_shown": "E022 (line 4): parameter 'rfind' of 'last_slash' must declare a type (e.g. 'rfind:int', 'rfind:str', 'rfind:handle', or 'rfind:<Shape>')", "code": "I bytes rfind\n\n: last_slash:int path:str\n    rfind path \"/\" - sl path 1\n", "passed": false, "compiled": false, "diagnostic": "E022"}]}
+{"task": "last_slash", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": "I bytes rfind\n\n: last_slash:int path:str\n    rfind path \"/\" - sl path 1\n", "passed": false, "compiled": false, "diagnostic": "E022"}]}
+{"task": "sum_versions", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "sum_versions", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "refund_net", "arm": "error", "passed_after": [false, false, false, false], "trail": [{"error_shown": "E002 (line 2): expected '+', '-', '*', '/', 'str', or numeric literal after '\ud83d\udcb0', got identifier 'max'", "code": ": refund_net:money paid:money fee:money\n    \ud83d\udcb0max \ud83d\udcb00 \ud83d\udcb0- paid fee\n", "passed": false, "compiled": false, "diagnostic": "E002"}]}
+{"task": "refund_net", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": ": refund_net:money paid:money fee:money\n    \ud83d\udcb0max \ud83d\udcb00 \ud83d\udcb0- paid fee\n", "passed": false, "compiled": false, "diagnostic": "E002"}]}
+{"task": "bulk_price", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "bulk_price", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "months_to_pay", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "months_to_pay", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "receipt_line", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "receipt_line", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "http_family", "arm": "error", "passed_after": [false, false, false, false], "trail": [{"error_shown": "E001 (line 8): unexpected end of file where an expression was expected", "code": ": http_family:str code:int\n    match / code 100 5\n        2 \"success\"\n        3 \"redirect\"\n        4 \"client\"\n        5 \"server\"\n        \"other\"\n", "passed": false, "compiled": false, "diagnostic": "E001"}]}
+{"task": "http_family", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": ": http_family:str code:int\n    match / - code % + % code 100 100 100 100 5\n        2 \"success\"\n        3 \"redirect\"\n        4 \"client\"\n        5 \"server\"\n        \"other\"\n", "passed": false, "compiled": false, "diagnostic": "E001"}, {"error_shown": "", "code": ": http_family:str code:int\n    match / - code % + % code 100 100 100 100 5\n        2 \"success\"\n        3 \"redirect\"\n        4 \"client\"\n        5 \"server\"\n        \"other\"\n", "passed": false, "compiled": false, "diagnostic": "E001"}]}
+{"task": "rps_winner", "arm": "error", "passed_after": [false, false, false, false], "trail": [{"error_shown": "E001 (line 6): unexpected top-level expression at line 6 (only definitions ':', shapes '#', imports 'I', exports 'X', and metadata 'M' are allowed at top level; check for extra trailing tokens after a function body)", "code": ": rps_winner:int a:int b:int\n    ? = a b\n        0\n        ? | & = a 0 = b 2 & = a 1 = b 0 & = a 2 = b 1\n            1\n            2\n", "passed": false, "compiled": false, "diagnostic": "E001"}]}
+{"task": "rps_winner", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": ": rps_winner:int a:int b:int\n    ? = a b\n        0\n        ? | & = a 0 = b 2 & = a 1 = b 0 & = a 2 = b 1\n            1\n            2\n", "passed": false, "compiled": false, "diagnostic": "E001"}]}
+{"task": "retry_value", "arm": "error", "passed_after": [false, false, false, false], "trail": [{"error_shown": "E001 (line 2): unexpected top-level expression at line 2 (only definitions ':', shapes '#', imports 'I', exports 'X', and metadata 'M' are allowed at top level; check for extra trailing tokens after a function body)", "code": ": retry_value:int x:int\n    L result trap / 100 x -1\n    result\n", "passed": false, "compiled": false, "diagnostic": "E001"}]}
+{"task": "retry_value", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": ": retry_value:int x:int\n    L result trap / 100 x -1\n    result\n", "passed": false, "compiled": false, "diagnostic": "E001"}]}
+{"task": "elevator_step", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "elevator_step", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "total_distance", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "total_distance", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "is_sorted_col", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "is_sorted_col", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "negate_deltas", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "negate_deltas", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "active_names", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "active_names", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "countdown_rows", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "countdown_rows", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "json_flag", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "json_flag", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "json_last_id", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "json_last_id", "arm": "control", "passed_after": [true, true, true, true], "trail": []}

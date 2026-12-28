@@ -387,3 +387,20 @@ Up to three retries, only on answers that fail to compile. The error arm shows t
 - All six runs finished in 24 to 28 minutes each, without failures. New spend: $10.88 of the $14.18 ceiling, leaving about $3.30 of December credit. One launch was refused by Modal's app-creation rate limit and was repeated; starting four at once is too many.
 - Final validation loss, seeds 3407, 1, 2: `count` 0.370, 0.402, 0.373; `bare` 0.382, 0.403, 0.388. The answers contain different tokens, so these do not rank the versions.
 - A finished detached job can keep its GPU container alive. `cloud/stop_finished.sh` now stops each app once its log reports the job done.
+
+## 2026-12-28: round 11 results, `@N` is worth keeping (Qwen3-Coder 30B)
+
+- Problem: 2.1 makes the argument count on calls optional, and operand counting is the most common compile failure. The question was whether training without `@N` costs accuracy. It does.
+- Tasks passed from memory, one attempt, seeds 3407, 1, 2:
+
+| Training data | Functions (55) | Programs (30) | Sealed (36) | Total (121) |
+|---|---|---|---|---|
+| v3, old style | 41, 39, 33 | 19, 19, 19 | 18, 20, 15 | 78, 78, 67 |
+| v4 with `@N` | 38, 38, 35 | 18, 16, 15 | 22, 21, 19 | 78, 75, 69 |
+| v4 without `@N` | 34, 39, 31 | 15, 15, 11 | 17, 15, 15 | 66, 69, 57 |
+
+- With `@N` beats without on every seed: 222 against 192 passes in 363 attempts. By task, 37 are better and 14 worse (sign-flip permutation test, p = 0.0008; 95% interval for the gap, resampling tasks, 13 to 48 passes). The gap in answers that compile is also 30. The test covers variation between tasks, and three seeds is a small sample of training runs.
+- The count costs 3.3% more answer tokens in the training data. Keep it.
+- v4 with `@N` ties v3 (222 against 223), so the 2.1 style, the 600 repairs, and the shorter training brought no measurable gain together. v3 answers compiled slightly more often (290 against 279, p = 0.15). The parts cannot be separated.
+- New failure in the 2.1 style: a function body that starts with a bare name or call is read as another parameter (E022). On sets A and B it cost 9 answers with `@N` and 13 without, against 1 in v3. The training answers are correct on this point, and break examples for it were included, so the models are following the general rule into its exception.
+- Compile-and-retry, three retries, summed over all six runs: 414 passes at first, 436 with the error shown, 433 when told only that the code does not compile. The 600 repair examples did not make the compiler message useful to the model.

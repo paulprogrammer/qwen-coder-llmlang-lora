@@ -1,0 +1,63 @@
+{
+  "zero": {
+    "tasks": 55,
+    "greedy_pass@1": 0.6909090909090909,
+    "greedy_compile_rate": 0.8727272727272727,
+    "sampled_compile_rate": 0.0,
+    "per_category_greedy": {
+      "control": "5/6",
+      "json": "1/2",
+      "money": "4/6",
+      "scalar": "15/17",
+      "shape": "3/7",
+      "stdlib": "1/4",
+      "string": "9/13"
+    },
+    "failure_diagnostics": {
+      "runtime/test": 10,
+      "E001": 4,
+      "E018": 2,
+      "E002": 1
+    },
+    "passed_tasks_greedy": [
+      "abs_diff",
+      "add_tax",
+      "apply_discount",
+      "binom",
+      "clamp",
+      "collatz_steps",
+      "count_char",
+      "count_divisors",
+      "count_expensive",
+      "count_vowels",
+      "day_name",
+      "fib",
+      "fizzbuzz",
+      "gcd",
+      "grade",
+      "ipow",
+      "is_pal_num",
+      "is_palindrome",
+      "is_prime",
+      "json_name",
+      "lcm",
+      "money_label",
+      "pad_left",
+      "pairs_json",
+      "popcount",
+      "price_sum",
+      "repeat_str",
+      "replace_char",
+      "reverse_num",
+      "safe_div",
+      "same_ci",
+      "sign",
+      "starts_with",
+      "status_text",
+      "sum_digits",
+      "sum_range",
+      "total_value",
+      "word_count"
+    ]
+  }
+}

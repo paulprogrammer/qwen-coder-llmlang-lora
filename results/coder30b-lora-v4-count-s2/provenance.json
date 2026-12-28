@@ -1,0 +1,15 @@
+{
+  "run": "coder30b-lora-v4-count-s2",
+  "date_utc": "2026-12-28T20:56:37Z",
+  "harness_commit": "1ddf64d7dae28e0091712d24b4d5ed1d457d3480",
+  "harness_dirty": true,
+  "llmlang_version": "llmlang v2.1.0",
+  "llmlang_commit": "696ff4baadf0f0a02c0dafcc357f7a9358e5159d",
+  "llmlang_docs_commit": "fa147de09cb186fb757d65a0f17770a6b32b72f6",
+  "pepperminto_commit": "5ff808b60771c2a28ec5597d23432b2695efc708",
+  "gguf": "Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf",
+  "gguf_sha256": "fadc3e5f8d42bf7e894a785b05082e47daee4df26680389817e2093056f088ad",
+  "serve_image": "sha256:f3feddbffb9b4965fd177ab8ac7d979edf5e27fa0b772da15046bec34f50d384",
+  "tasks_sha256": "c222f92c25d6da6e327149e3c21055927541c837225153bcf636ddecc5d60548",
+  "spec_sha256": "f5ee8a442e2524ba0a82e4d35e7cd9d11c5959cb5f27fc65d5f485e8eed2f40d"
+}

@@ -1,0 +1,28 @@
+{
+  "zero": {
+    "tasks": 30,
+    "compile_pass@1": 0.4,
+    "test_pass@1": 0.36666666666666664,
+    "passed": [
+      "prog-business",
+      "prog-cell_ownership",
+      "prog-complex_ownership",
+      "prog-complex_soa_transform",
+      "prog-fn_result_shape_test",
+      "prog-json_children",
+      "prog-len_of_temporary",
+      "prog-prune_concat_test",
+      "prog-result_set_cells",
+      "prog-simd_perf_test",
+      "prog-soa_refcount_ops"
+    ],
+    "failure_diagnostics": {
+      "E022": 7,
+      "E001": 6,
+      "E002": 2,
+      "E024": 2,
+      "runtime/test": 1,
+      "E010": 1
+    }
+  }
+}
