@@ -376,3 +376,11 @@ Up to three retries, only on answers that fail to compile. The error arm shows t
 - Each version has 3,490 training rows and 33 validation rows, with no benchmark overlap. Answers total 449,236 tokens with counts and 434,704 without.
 - Gap: the new library functions barely appear. `dict`, `cmp`, `trim`, padding, and `A` each occur in a handful of answers, so a model trained on this will rarely use them.
 - Neither version has been trained on.
+
+## 2026-12-28: Qwen3-Coder 30B on the 2.1-style data, with and without `@N` (running)
+
+- Six runs on Modal: `sft_count` and `sft_bare`, seeds 3407, 1, and 2. Budget ceiling for new spend: $14.18, set by the author. The rate is $4.09 per hour (RTX PRO 6000, 4 cores, 64 GiB). Each job has a 33-minute limit and no retries, so the worst case is about $13.50.
+- 1.5 epochs instead of 2, to fit three seeds of each version in the budget. That is 329 steps, against 342 for the v3 runs on their smaller dataset. In the v3 runs, validation loss had flattened by about halfway.
+- The question is `count` against `bare`. A difference from v3 would not isolate one cause, because the style, the repair examples, and the training length all changed.
+- Scored from memory and with compile-and-retry, by `scripts/round11.sh`. No pass with the specification: 2.1.0 has a different one, so it could not be compared with earlier results.
+- Modal prints a warning about kernel 4.19 on every run. It is the kernel their sandbox reports, the three v3 runs had it too, and they finished normally.
