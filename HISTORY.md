@@ -261,3 +261,12 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 - All six runs finished without preemption or failure. Final validation loss: Qwen3-Coder 0.350, 0.351, 0.355 and Qwen4 0.299, 0.332, 0.310 (seeds 3407, 1, 2). The two models tokenize differently, so these are not comparable with each other.
 - Qwen3-Coder 30B, seed 3407, from memory: 41 of 55, 19 of 30, 18 of 36. The 7B's three seeds scored 29 to 38, 12, and 13 to 15. The programs gain is far outside the 7B's seed spread. The other two gains need the repeat seeds.
 - Adding the specification to the trained model's prompt lowered functions to 32 of 55 and left programs at 19 of 30. The model never saw the specification in training.
+- Qwen3-Coder 30B, seed 1: 39 of 55, 19 of 30, 20 of 36.
+
+## 2026-12-27: Compile-and-retry benchmark (built, queued)
+
+- Reason: of the 52 Holdout A and B failures from the first two trained 30B seeds, 32 do not compile, 11 of those from a wrong operand count. Single-attempt scores ignore that a user would see the error and try again.
+- `eval/run_retry.py` starts from the saved greedy answers and allows up to three retries, using the prompt format of the training repair examples. A control arm withholds the compiler's message, to separate its value from that of another attempt.
+- Only errors from compiling the model's own code are shown, and an answer that compiles is final even if hidden tests fail. One exception for Holdout B: a call to a helper the prompt says is defined below the code is checked against the whole file, because compiling it alone reports a false "unknown function". That can reveal the helper's parameter types.
+- Queued: all three seeds of the 7B, Qwen3-Coder 30B, and Qwen4 35B from memory, plus both larger untrained models with the specification. Retry scores are reported separately from the single-attempt headline scores.
+- The sealed set is included, totals only. Its failures were not read when deciding to build this.
