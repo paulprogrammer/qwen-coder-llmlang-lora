@@ -1,0 +1,110 @@
+{"task": "gcd", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "gcd", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "fib", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "fib", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "sum_digits", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "sum_digits", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "is_prime", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "is_prime", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "ipow", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "ipow", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "popcount", "arm": "error", "passed_after": [false, false, false, false], "trail": [{"error_shown": "E013 (line 4): unknown identifier 'count2' (use $ count2 or > count2 for a parameter/local, or define/import it)", "code": ": popcount_loop:int n:int count:int\n    ? gt $ n 0\n        L count2 ? = & $ n 1 1 + $ count 1 $ count\n        @2 popcount_loop >> $ n 1 $ count2\n        $ count\n\n: popcount:int n:int\n    @2 popcount_loop $ n 0\n", "passed": false, "compiled": false, "diagnostic": "E013"}]}
+{"task": "popcount", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": ": popcount_loop:int n:int count:int\n    ? gt $ n 0\n        L count2 ? = & $ n 1 1 + $ count 1 $ count\n        @2 popcount_loop >> $ n 1 $ count2\n        $ count\n\n: popcount:int n:int\n    @2 popcount_loop $ n 0\n", "passed": false, "compiled": false, "diagnostic": "E013"}]}
+{"task": "collatz_steps", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "collatz_steps", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "reverse_num", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "reverse_num", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "binom", "arm": "error", "passed_after": [false, false, false, false], "trail": [{"error_shown": "E001 (line 8): function definition inside another function's body; check the expression above for wrong operand count (write negative numbers as -1 with no space)", "code": ": binom_loop:int n:int k:int num:int den:int i:int\n    ? gt $ i $ k\n        / $ num $ den\n        L num2 * $ num (- $ n $ i)\n        L den2 * $ den (+ $ i 1)\n        @5 binom_loop $ n $ k $ num2 $ den2 + $ i 1\n\n: binom:int n:int k:int\n    ? lt $ k 0\n        0\n        ? gt $ k $ n\n            0\n            L k2 ? lt $ k - $ n $ k $ k - $ n $ k\n            @5 binom_loop $ n $ k2 1 1 0\n", "passed": false, "compiled": false, "diagnostic": "E001"}]}
+{"task": "binom", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": ": binom_loop:int n:int k:int num:int den:int i:int\n    ? gt $ i $ k\n        / $ num $ den\n        L num2 * $ num (- $ n $ i)\n        L den2 * $ den (+ $ i 1)\n        @5 binom_loop $ n $ k $ num2 $ den2 + $ i 1\n\n: binom:int n:int k:int\n    ? lt $ k 0\n        0\n        ? gt $ k $ n\n            0\n            L k2 ? lt $ k - $ n $ k $ k - $ n $ k\n            @5 binom_loop $ n $ k2 1 1 0\n", "passed": false, "compiled": false, "diagnostic": "E001"}]}
+{"task": "isqrt", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "isqrt", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "is_pal_num", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "is_pal_num", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "lcm", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "lcm", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "count_divisors", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "count_divisors", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "sum_range", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "sum_range", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "clamp", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "clamp", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "abs_diff", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "abs_diff", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "modpow", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "modpow", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "rev_str", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "rev_str", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "count_char", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "count_char", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "is_palindrome", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "is_palindrome", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "repeat_str", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "repeat_str", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "count_vowels", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "count_vowels", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "csv_field", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "csv_field", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "strip_leading", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "strip_leading", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "word_count", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "word_count", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "replace_char", "arm": "error", "passed_after": [false, false, false, false], "trail": [{"error_shown": "E024 (line 2): function 'replace_char' declares return type str; its body produces bool", "code": ": replace_char:str s:str from:str to:str\n    @3 sr $ s $ from $ to\n", "passed": false, "compiled": false, "diagnostic": "E001"}, {"error_shown": "E001 (line 3): unexpected end of file where an expression was expected", "code": ": replace_char:str s:str from:str to:str\n    @3 sr $ s $ from $ to\n", "passed": false, "compiled": false, "diagnostic": "E001"}]}
+{"task": "replace_char", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": ": replace_char:str s:str from:str to:str\n    sr $ s $ from $ to\n", "passed": false, "compiled": false, "diagnostic": "E024"}]}
+{"task": "starts_with", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "starts_with", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "pad_left", "arm": "error", "passed_after": [false, false, false, false], "trail": [{"error_shown": "E024 (line 4): arithmetic/comparison expected a compatible value, got str ($ ^1)", "code": ": pad_left:str s:str width:int ch:str\n    L pad_n - $ width sl $ s\n    ? gt $ pad_n 0\n        sc sc $ ch * ss $ ch 0 1 $ pad_n $ s\n        $ s\n", "passed": false, "compiled": false, "diagnostic": "E024"}, {"error_shown": "E024 (line 4): arithmetic/comparison expected a compatible value, got str (ss $ ^1 0 1)", "code": ": pad_left:str s:str width:int ch:str\n    L pad_n - $ width sl $ s\n    ? gt $ pad_n 0\n        sc sc $ ch ss $ ch 0 1 $ pad_n $ s\n        $ s\n", "passed": false, "compiled": false, "diagnostic": "E024"}, {"error_shown": "E024 (line 4): sc (string concatenation) expected a compatible value, got int ($ ^0)", "code": ": pad_left:str s:str width:int ch:str\n    L pad_n - $ width sl $ s\n    ? gt $ pad_n 0\n        sc sc $ ch ss $ ch 0 1 $ pad_n $ s\n        $ s\n", "passed": false, "compiled": false, "diagnostic": "E024"}]}
+{"task": "pad_left", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": ": pad_left:str s:str width:int ch:str\n    L pad_n - $ width sl $ s\n    ? gt $ pad_n 0\n        sc sc $ ch * str $ ch $ pad_n $ s\n        $ s\n", "passed": false, "compiled": false, "diagnostic": "E024"}, {"error_shown": "", "code": ": pad_left:str s:str width:int ch:str\n    L pad_n - $ width sl $ s\n    ? gt $ pad_n 0\n        sc sc $ ch * str $ ch $ pad_n $ s\n        $ s\n", "passed": false, "compiled": false, "diagnostic": "E024"}]}
+{"task": "join_range", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "join_range", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "fizzbuzz", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "fizzbuzz", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "same_ci", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "same_ci", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "parse_sum", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "parse_sum", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "sum_csv", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "sum_csv", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "parse_or_default", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "parse_or_default", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "add_tax", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "add_tax", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "line_total", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "line_total", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "money_label", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "money_label", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "split_bill", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "split_bill", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "apply_discount", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "apply_discount", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "status_text", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "status_text", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "grade", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "grade", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "day_name", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "day_name", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "sign", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "sign", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "safe_div", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "safe_div", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "trap_risky", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "trap_risky", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "total_value", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "total_value", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "count_expensive", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "count_expensive", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "max_price", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "max_price", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "make_squares", "arm": "error", "passed_after": [false, false, false, false], "trail": [{"error_shown": "E001 (line 13): unexpected end of file where an expression was expected", "code": "# Point x:int y:int\n\n: make_squares:Point n:int\n    L pts N Point $ n\n    . ? = $ n 0 R $ pts 0\n    . L i 0\n    ? lt $ i $ n\n        . S $ pts x $ i $ i\n        . S $ pts y $ i * $ i $ i\n        L i + $ i 1\n        0\n        $ pts\n", "passed": false, "compiled": false, "diagnostic": "E001"}]}
+{"task": "make_squares", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": "# Point x:int y:int\n\n: make_squares:Point n:int\n    L pts N Point $ n\n    . ? = $ n 0 R $ pts 0\n    . L i 0\n    ? lt $ i $ n\n        . S $ pts x $ i $ i\n        . S $ pts y $ i * $ i $ i\n        L i + $ i 1\n        0\n        $ pts\n", "passed": false, "compiled": false, "diagnostic": "E001"}]}
+{"task": "pairs_json", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "pairs_json", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "user_age", "arm": "error", "passed_after": [false, false, false, false], "trail": [{"error_shown": "E018 (line 6): module 'json' has no symbol named 'is_null'", "code": "I json parse\nI json get_obj\nI json get_int\n\n# User name:str age:int\n\n: user_age:int js:str\n    L doc @1 parse $ js\n    L rows @2 get_obj $ doc \"rows\"\n    ? = $ rows 0\n        -1\n        L u U User 1\n        . S $ u name 0 G $ rows name 0\n        . S $ u age 0 G $ rows age 0\n        G $ u age 0\n", "passed": false, "compiled": false, "diagnostic": "E013"}, {"error_shown": "E013 (line 12): unknown identifier 'U' (use $ U or > U for a parameter/local, or define/import it)", "code": "I json parse\nI json get_obj\nI json get_int\n\n# User name:str age:int\n\n: user_age:int js:str\n    L doc @1 parse $ js\n    L rows @2 get_obj $ doc \"rows\"\n    ? = $ rows 0\n        -1\n        L u N User 1\n        . S $ u name 0 G $ rows name 0\n        . S $ u age 0 G $ rows age 0\n        G $ u age 0\n", "passed": false, "compiled": false, "diagnostic": "E024"}, {"error_shown": "E024 (line 13): G on 'name' requires a shape instance, got handle", "code": "I json parse\nI json get_obj\nI json get_int\n\n# User name:str age:int\n\n: user_age:int js:str\n    L doc @1 parse $ js\n    L rows @2 get_obj $ doc \"rows\"\n    ? = $ rows 0\n        -1\n        L u N User 1\n        . S $ u name 0 @2 get_int $ rows \"name\" 0\n        . S $ u age 0 @2 get_int $ rows \"age\" 0\n        G $ u age 0\n", "passed": false, "compiled": false, "diagnostic": "E024"}]}
+{"task": "user_age", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": "I json parse\nI json get_obj\nI json get_int\nI json is_null\n\n# User name:str age:int\n\n: user_age:int js:str\n    L doc @1 parse $ js\n    L rows @2 get_obj $ doc \"rows\"\n    ? = $ rows 0\n        -1\n        L u U User 1\n        . S $ u name 0 G $ rows name 0\n        . S $ u age 0 @1 get_int G $ rows age 0\n        G $ u age 0\n", "passed": false, "compiled": false, "diagnostic": "E018"}, {"error_shown": "", "code": "I json parse\nI json get_obj\nI json get_int\nI json is_null\n\n# User name:str age:int\n\n: user_age:int js:str\n    L doc @1 parse $ js\n    L rows @2 get_obj $ doc \"rows\"\n    ? = $ rows 0\n        -1\n        L u U User 1\n        . S $ u name 0 G $ rows name 0\n        . S $ u age 0 @1 get_int G $ rows age 0\n        G $ u age 0\n", "passed": false, "compiled": false, "diagnostic": "E018"}]}
+{"task": "json_name", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "json_name", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "double_qty", "arm": "error", "passed_after": [false, false, false, true], "trail": [{"error_shown": "E010 (line 4)", "code": "# Item name:str price:int qty:int\n\n: double_qty:Item items:Item\n    map $ items \"qty\" 2\n", "passed": false, "compiled": false, "diagnostic": "E012"}, {"error_shown": "E012 (line 4): map expects a named function identifier", "code": "# Item name:str price:int qty:int\n\n: double_qty:int x:int\n    * $ x 2\n\n: double_qty:Item items:Item\n    map $ items \"qty\" double_qty\n", "passed": false, "compiled": false, "diagnostic": "E023"}, {"error_shown": "E023 (line 6): duplicate function definition 'double_qty'", "code": "# Item name:str price:int qty:int\n\n: double_qty_val:int x:int\n    * $ x 2\n\n: double_qty:Item items:Item\n    map $ items \"qty\" double_qty_val\n", "passed": true, "compiled": true, "diagnostic": ""}]}
+{"task": "double_qty", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": "# Item name:str price:int qty:int\n\n: double_qty:Item items:Item\n    map $ items \"qty\" 2\n", "passed": false, "compiled": false, "diagnostic": "E012"}, {"error_shown": "", "code": "# Item name:str price:int qty:int\n\n: double_qty:Item items:Item\n    map $ items \"qty\" * 2\n", "passed": false, "compiled": false, "diagnostic": "E001"}, {"error_shown": "", "code": "# Item name:str price:int qty:int\n\n: double_qty:Item items:Item\n    map $ items \"qty\" 2\n", "passed": false, "compiled": false, "diagnostic": "E012"}]}
+{"task": "count_out_of_stock", "arm": "error", "passed_after": [false, false, false, false], "trail": [{"error_shown": "E010 (line 4): unknown function 'filter' (not defined or imported)", "code": "# Item name:str price:int qty:int\n\nI db filter\n\n: count_out_of_stock:int items:Item\n    sl @2 filter $ items \"qty = 0\"\n", "passed": false, "compiled": false, "diagnostic": "E018"}, {"error_shown": "E018 (line 5): module 'db' has no symbol named 'filter'", "code": "# Item name:str price:int qty:int\n\nI num int\n\n: count_out_of_stock:int items:Item\n    sl @2 filter $ items \"qty = 0\"\n", "passed": false, "compiled": false, "diagnostic": "E010"}, {"error_shown": "E010 (line 6): unknown function 'filter' (not defined or imported)", "code": "# Item name:str price:int qty:int\n\nI num int\nI rows filter\n\n: count_out_of_stock:int items:Item\n    sl @2 filter $ items \"qty = 0\"\n", "passed": false, "compiled": false, "diagnostic": "E017"}]}
+{"task": "count_out_of_stock", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": "# Item name:str price:int qty:int\n\n: count_out_of_stock:int items:Item\n    sl @2 filter $ items \"qty = 0\"\n", "passed": false, "compiled": false, "diagnostic": "E010"}]}
+{"task": "price_sum", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "price_sum", "arm": "control", "passed_after": [true, true, true, true], "trail": []}

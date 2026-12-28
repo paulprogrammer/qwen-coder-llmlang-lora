@@ -1,0 +1,65 @@
+{
+  "a": {
+    "tasks": 55,
+    "error": {
+      "passed_after_retry": [
+        36,
+        38,
+        38,
+        38
+      ],
+      "tasks_retried": 11
+    },
+    "control": {
+      "passed_after_retry": [
+        36,
+        37,
+        37,
+        37
+      ],
+      "tasks_retried": 11
+    }
+  },
+  "b": {
+    "tasks": 30,
+    "error": {
+      "passed_after_retry": [
+        14,
+        16,
+        16,
+        16
+      ],
+      "tasks_retried": 12
+    },
+    "control": {
+      "passed_after_retry": [
+        14,
+        15,
+        15,
+        15
+      ],
+      "tasks_retried": 12
+    }
+  },
+  "final": {
+    "tasks": 36,
+    "error": {
+      "passed_after_retry": [
+        23,
+        23,
+        23,
+        23
+      ],
+      "tasks_retried": 7
+    },
+    "control": {
+      "passed_after_retry": [
+        23,
+        24,
+        24,
+        24
+      ],
+      "tasks_retried": 7
+    }
+  }
+}

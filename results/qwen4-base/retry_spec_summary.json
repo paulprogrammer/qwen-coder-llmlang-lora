@@ -1,0 +1,44 @@
+{
+  "a": {
+    "tasks": 55,
+    "error": {
+      "passed_after_retry": [
+        17,
+        19,
+        20,
+        20
+      ],
+      "tasks_retried": 30
+    },
+    "control": {
+      "passed_after_retry": [
+        17,
+        20,
+        20,
+        20
+      ],
+      "tasks_retried": 30
+    }
+  },
+  "b": {
+    "tasks": 30,
+    "error": {
+      "passed_after_retry": [
+        10,
+        17,
+        18,
+        18
+      ],
+      "tasks_retried": 18
+    },
+    "control": {
+      "passed_after_retry": [
+        10,
+        12,
+        12,
+        13
+      ],
+      "tasks_retried": 18
+    }
+  }
+}

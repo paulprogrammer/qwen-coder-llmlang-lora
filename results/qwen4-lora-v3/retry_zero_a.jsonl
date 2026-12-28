@@ -1,0 +1,110 @@
+{"task": "gcd", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "gcd", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "fib", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "fib", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "sum_digits", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "sum_digits", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "is_prime", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "is_prime", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "ipow", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "ipow", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "popcount", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "popcount", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "collatz_steps", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "collatz_steps", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "reverse_num", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "reverse_num", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "binom", "arm": "error", "passed_after": [false, false, false, false], "trail": [{"error_shown": "E001 (line 8): function definition inside another function's body; check the expression above for wrong operand count (write negative numbers as -1 with no space)", "code": ": binom_loop:int n:int k:int num:int den:int i:int\n    ? gt $ i $ k\n        / $ num $ den\n        L num2 * $ num - $ n $ i\n        L den2 * $ den + $ i 1\n        @5 binom_loop $ n $ k $ num2 $ den2 + $ i 1\n\n: binom:int n:int k:int\n    ? | lt $ k 0 gt $ k $ n\n        0\n        @5 binom_loop $ n $ k 1 1 0\n", "passed": false, "compiled": true, "diagnostic": ""}]}
+{"task": "binom", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": ": binom_loop:int n:int k:int num:int den:int i:int\n    ? gt $ i $ k\n        / $ num $ den\n        L num2 * $ num (- $ n $ i)\n        L den2 * $ den + $ i 1\n        @5 binom_loop $ n $ k $ num2 $ den2 + $ i 1\n\n: binom:int n:int k:int\n    ? | lt $ k 0 gt $ k $ n\n        0\n        @5 binom_loop $ n $ k 1 1 0\n", "passed": false, "compiled": false, "diagnostic": "E001"}]}
+{"task": "isqrt", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "isqrt", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "is_pal_num", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "is_pal_num", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "lcm", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "lcm", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "count_divisors", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "count_divisors", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "sum_range", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "sum_range", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "clamp", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "clamp", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "abs_diff", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "abs_diff", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "modpow", "arm": "error", "passed_after": [false, false, false, false], "trail": [{"error_shown": "E001 (line 7): function definition inside another function's body; check the expression above for wrong operand count (write negative numbers as -1 with no space)", "code": ": modpow_loop:int b:int e:int m:int r:int\n    ? gt $ e 0\n        L r2 ? = % $ e 2 1 % + % * $ r $ b $ m $ m $ r\n        @4 modpow_loop % + % * $ b $ b $ m $ m $ m / $ e 2 $ m $ r2\n        $ r\n\n: modpow:int b:int e:int m:int\n    @4 modpow_loop % $ b $ m $ e $ m 1\n", "passed": false, "compiled": false, "diagnostic": "E001"}, {"error_shown": "E001 (line 7): function definition inside another function's body; check the expression above for wrong operand count (write negative numbers as -1 with no space)", "code": ": modpow_loop:int b:int e:int m:int r:int\n    ? gt $ e 0\n        L r2 ? = % $ e 2 1 % + % * $ r $ b $ m $ m $ r\n        @4 modpow_loop % + % * $ b $ b $ m $ m $ m / $ e 2 $ m $ r2\n        $ r\n\n: modpow:int b:int e:int m:int\n    @4 modpow_loop % $ b $ m $ e $ m 1\n", "passed": false, "compiled": false, "diagnostic": "E001"}]}
+{"task": "modpow", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": ": modpow_loop:int b:int e:int m:int r:int\n    ? gt $ e 0\n        L r2 ? = % $ e 2 1 % + % * $ r $ b $ m $ m $ r\n        @4 modpow_loop % + % * $ b $ b $ m $ m / $ e 2 $ m $ r2\n        $ r\n\n: modpow:int b:int e:int m:int\n    @4 modpow_loop % $ b $ m $ e $ m 1\n", "passed": false, "compiled": false, "diagnostic": "E001"}]}
+{"task": "rev_str", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "rev_str", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "count_char", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "count_char", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "is_palindrome", "arm": "error", "passed_after": [false, false, false, false], "trail": [{"error_shown": "E001 (line 10): function definition inside another function's body; check the expression above for wrong operand count (write negative numbers as -1 with no space)", "code": "I bytes from_str\nI bytes at\nI bytes len\n\n: reverse_bytes_loop:int buf:bytes blen:int pos:int acc:int\n    . ? = lt $ pos 0 R $ acc 0\n    L ch @2 at $ buf $ pos\n    @4 reverse_bytes_loop $ buf $ blen - $ pos 1 + * $ acc 256 $ ch\n\n: reverse_bytes:int buf:bytes blen:int\n    @4 reverse_bytes_loop $ buf $ blen - $ blen 1 0\n\n: is_palindrome_loop:bool buf:bytes blen:int left:int right:int\n    . ? gt $ left $ right R 1 0\n    . ? = @2 at $ buf $ left @2 at $ buf $ right 0 R 0\n    @5 is_palindrome_loop $ buf $ blen + $ left 1 - $ right 1\n\n: is_palindrome:bool s:str\n    L buf @1 from_str $ s\n    L blen @1 len $ buf\n    @5 is_palindrome_loop $ buf $ blen 0 - $ blen 1\n", "passed": false, "compiled": false, "diagnostic": "E001"}]}
+{"task": "is_palindrome", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": "I bytes from_str\nI bytes at\nI bytes len\n\n: is_palindrome_loop:bool buf:bytes blen:int left:int right:int\n    . ? gt $ left $ right R 1 0\n    . ? = @2 at $ buf $ left @2 at $ buf $ right 0 R 0\n    @5 is_palindrome_loop $ buf $ blen + $ left 1 - $ right 1\n\n: is_palindrome:bool s:str\n    L buf @1 from_str $ s\n    L blen @1 len $ buf\n    @5 is_palindrome_loop $ buf $ blen 0 - $ blen 1\n", "passed": false, "compiled": false, "diagnostic": "E001"}, {"error_shown": "", "code": "I bytes from_str\nI bytes at\nI bytes len\n\n: is_palindrome_loop:bool buf:bytes blen:int left:int right:int\n    . ? gt $ left $ right R 1 0\n    . ? = @2 at $ buf $ left @2 at $ buf $ right 0 R 0\n    @5 is_palindrome_loop $ buf $ blen + $ left 1 - $ right 1\n\n: is_palindrome:bool s:str\n    L buf @1 from_str $ s\n    L blen @1 len $ buf\n    @5 is_palindrome_loop $ buf $ blen 0 - $ blen 1\n", "passed": false, "compiled": false, "diagnostic": "E001"}]}
+{"task": "repeat_str", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "repeat_str", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "count_vowels", "arm": "error", "passed_after": [false, false, false, false], "trail": [{"error_shown": "E013 (line 4): unknown identifier 'hit' (use $ hit or > hit for a parameter/local, or define/import it)", "code": ": count_vowels_loop:int s:str count:int i:int\n    ? lt $ i sl $ s\n        L hit ? lt sf \"aeiou\" ss $ s $ i 1 0 0 1 0\n        @3 count_vowels_loop $ s + $ count $ hit + $ i 1\n        $ count\n\n: count_vowels:int s:str\n    @3 count_vowels_loop $ s 0 0\n", "passed": false, "compiled": false, "diagnostic": "E013"}]}
+{"task": "count_vowels", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": ": count_vowels_loop:int s:str count:int i:int\n    ? lt $ i sl $ s\n        L hit ? lt sf \"aeiou\" ss $ s $ i 1 0 0 1 0\n        @3 count_vowels_loop $ s + $ count $ hit + $ i 1\n        $ count\n\n: count_vowels:int s:str\n    @3 count_vowels_loop $ s 0 0\n", "passed": false, "compiled": false, "diagnostic": "E013"}]}
+{"task": "csv_field", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "csv_field", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "strip_leading", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "strip_leading", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "word_count", "arm": "error", "passed_after": [false, false, false, false], "trail": [{"error_shown": "E001 (line 5): unexpected end of file where an expression was expected", "code": ": word_count:int s:str\n    ? = sl $ s 0\n        0\n        + 1 @1 word_count sp $ s \" \" 1\n", "passed": false, "compiled": true, "diagnostic": ""}]}
+{"task": "word_count", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": ": word_count:int s:str\n    ? = sl $ s 0\n        0\n        + 1 @1 word_count sp $ s \" \" 1\n", "passed": false, "compiled": true, "diagnostic": ""}]}
+{"task": "replace_char", "arm": "error", "passed_after": [false, true, true, true], "trail": [{"error_shown": "E024 (line 5): 'replace_char_loop' takes 5 arguments (s:str from:str to:str out:str i:int); called with @4", "code": ": replace_char_loop:str s:str from:str to:str out:str i:int\n    ? lt $ i sl $ s\n        L hit ? = ss $ s $ i 1 $ from 1 0\n        L out2 sc $ out ? $ hit $ to ss $ s $ i 1\n        @5 replace_char_loop $ s $ from $ to $ out2 + $ i 1\n        $ out\n\n: replace_char:str s:str from:str to:str\n    @5 replace_char_loop $ s $ from $ to \"\" 0\n", "passed": true, "compiled": true, "diagnostic": ""}]}
+{"task": "replace_char", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": ": replace_char_loop:str s:str from:str to:str out:str i:int\n    ? lt $ i sl $ s\n        L hit ? = ss $ s $ i 1 $ from 1 0\n        L out2 sc $ out ? $ hit $ to ss $ s $ i 1\n        @4 replace_char_loop $ s $ from $ to $ out2 + $ i 1\n        $ out\n\n: replace_char:str s:str from:str to:str\n    @4 replace_char_loop $ s $ from $ to \"\" 0\n", "passed": false, "compiled": false, "diagnostic": "E024"}]}
+{"task": "starts_with", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "starts_with", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "pad_left", "arm": "error", "passed_after": [false, false, false, false], "trail": [{"error_shown": "E024 (line 4): 'pad_left' takes 3 arguments (s:str width:int ch:str); called with @1", "code": ": pad_left:str s:str width:int ch:str\n    L need - $ width sl $ s\n    ? gt $ need 0\n        sc $ ch @3 pad_left $ s $ width $ ch\n        $ s\n", "passed": false, "compiled": true, "diagnostic": ""}]}
+{"task": "pad_left", "arm": "control", "passed_after": [false, true, true, true], "trail": [{"error_shown": "", "code": ": pad_left:str s:str width:int ch:str\n    L need - $ width sl $ s\n    ? gt $ need 0\n        @3 pad_left sc $ ch $ s $ width $ ch\n        $ s\n", "passed": true, "compiled": true, "diagnostic": ""}]}
+{"task": "join_range", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "join_range", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "fizzbuzz", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "fizzbuzz", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "same_ci", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "same_ci", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "parse_sum", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "parse_sum", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "sum_csv", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "sum_csv", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "parse_or_default", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "parse_or_default", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "add_tax", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "add_tax", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "line_total", "arm": "error", "passed_after": [false, true, true, true], "trail": [{"error_shown": "E002 (line 2): expected '+', '-', '*', '/', 'str', or numeric literal after '\ud83d\udcb0', got token Borrow", "code": ": line_total:money unit:money qty:int\n    * $ unit \ud83d\udcb0+ 0 $ qty\n", "passed": true, "compiled": true, "diagnostic": ""}]}
+{"task": "line_total", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": ": line_total:money unit:money qty:int\n    * $ unit \ud83d\udcb0$ qty\n", "passed": false, "compiled": false, "diagnostic": "E002"}]}
+{"task": "money_label", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "money_label", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "split_bill", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "split_bill", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "apply_discount", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "apply_discount", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "status_text", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "status_text", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "grade", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "grade", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "day_name", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "day_name", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "sign", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "sign", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "safe_div", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "safe_div", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "trap_risky", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "trap_risky", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "total_value", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "total_value", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "count_expensive", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "count_expensive", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "max_price", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "max_price", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "make_squares", "arm": "error", "passed_after": [false, false, false, false], "trail": [{"error_shown": "E001 (line 10): function definition inside another function's body; check the expression above for wrong operand count (write negative numbers as -1 with no space)", "code": "# Point x:int y:int\n\n: make_squares_loop:Point n:int i:int acc:Point\n    ? lt $ i $ n\n        L next_acc . S $ acc x $ i $ i\n        L next_acc2 . S $ next_acc y $ i * $ i $ i\n        @3 make_squares_loop $ n + $ i 1 $ next_acc2\n        $ acc\n\n: make_squares:Point n:int\n    @3 make_squares_loop $ n 0 N Point $ n\n", "passed": false, "compiled": false, "diagnostic": "E001"}]}
+{"task": "make_squares", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": "# Point x:int y:int\n\n: make_squares_loop:Point n:int i:int acc:Point\n    ? lt $ i $ n\n        L next_acc . S $ acc x $ i $ i\n        L next_acc2 . S $ next_acc y $ i * $ i $ i\n        @3 make_squares_loop $ n + $ i 1 $ next_acc2\n        $ acc\n\n: make_squares:Point n:int\n    @3 make_squares_loop $ n 0 N Point $ n\n", "passed": false, "compiled": false, "diagnostic": "E001"}]}
+{"task": "pairs_json", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "pairs_json", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "user_age", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "user_age", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "json_name", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "json_name", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "double_qty", "arm": "error", "passed_after": [false, false, false, false], "trail": [{"error_shown": "E022 (line 4): parameter 'cmap' of 'double_qty' must declare a type (e.g. 'cmap:int', 'cmap:str', 'cmap:handle', or 'cmap:<Shape>')", "code": "# Item name:str price:int qty:int\n\n: double_qty:Item items:Item\n    cmap:int $ items \"qty\" * 2\n", "passed": false, "compiled": true, "diagnostic": ""}, {"error_shown": "E001 (line 5): unexpected end of file where an expression was expected", "code": "# Item name:str price:int qty:int\n\n: double_qty:Item items:Item\n    cmap $ items \"qty\" * 2\n", "passed": false, "compiled": false, "diagnostic": "E022"}, {"error_shown": "E022 (line 4): parameter 'cmap' of 'double_qty' must declare a type (e.g. 'cmap:int', 'cmap:str', 'cmap:handle', or 'cmap:<Shape>')", "code": "# Item name:str price:int qty:int\n\n: double_qty:Item items:Item\n    cmap:int $ items \"qty\" * 2\n", "passed": false, "compiled": true, "diagnostic": ""}]}
+{"task": "double_qty", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": "# Item name:str price:int qty:int\n\n: double_qty:Item items:Item\n    cmap $ items \"qty\" * $ 2\n", "passed": false, "compiled": false, "diagnostic": "E022"}, {"error_shown": "", "code": "# Item name:str price:int qty:int\n\n: double_qty:Item items:Item\n    cmap $ items \"qty\" * 2\n", "passed": false, "compiled": false, "diagnostic": "E022"}, {"error_shown": "", "code": "# Item name:str price:int qty:int\n\n: double_qty:Item items:Item\n    cmap $ items \"qty\" * $ 2\n", "passed": false, "compiled": false, "diagnostic": "E022"}]}
+{"task": "count_out_of_stock", "arm": "error", "passed_after": [false, false, false, false], "trail": [{"error_shown": "E024 (line 4): sl (length) expected text, got int (G $ ^0 qty 0)", "code": "# Item name:str price:int qty:int\n\n: count_out_of_stock:int items:Item\n    sl G $ items qty = 0\n", "passed": false, "compiled": false, "diagnostic": "E001"}, {"error_shown": "E001 (line 5): unexpected end of file where an expression was expected", "code": "# Item name:str price:int qty:int\n\n: count_out_of_stock:int items:Item\n    sl filter $ items = qty 0\n", "passed": false, "compiled": false, "diagnostic": "E013"}, {"error_shown": "E013 (line 4): unknown identifier 'filter' (use $ filter or > filter for a parameter/local, or define/import it)", "code": "# Item name:str price:int qty:int\n\n: count_out_of_stock:int items:Item\n    sl $ filter $ items = qty 0\n", "passed": false, "compiled": false, "diagnostic": "E013"}]}
+{"task": "count_out_of_stock", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": "# Item name:str price:int qty:int\n\n: count_out_of_stock:int items:Item\n    sl filter $ items = qty 0\n", "passed": false, "compiled": false, "diagnostic": "E013"}, {"error_shown": "", "code": "# Item name:str price:int qty:int\n\n: count_out_of_stock:int items:Item\n    sl filter $ items \"qty\" 0\n", "passed": false, "compiled": false, "diagnostic": "E013"}, {"error_shown": "", "code": "# Item name:str price:int qty:int\n\n: count_out_of_stock:int items:Item\n    sl @2 filter $ items \"qty\" 0\n", "passed": false, "compiled": false, "diagnostic": "E010"}]}
+{"task": "price_sum", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "price_sum", "arm": "control", "passed_after": [true, true, true, true], "trail": []}

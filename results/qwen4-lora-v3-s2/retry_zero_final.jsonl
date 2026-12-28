@@ -1,0 +1,72 @@
+{"task": "digital_root", "arm": "error", "passed_after": [false, false, false, false], "trail": [{"error_shown": "E024 (line 4): parameter 1 of 'digital_root_loop' expects int; got str (ss str $ ^0 0 1)", "code": ": digital_root_loop:int n:int\n    ? lt $ n 10\n        $ n\n        @1 digital_root_loop - $ n * / - $ n % + % $ n 10 10 10 10 10\n\n: digital_root:int n:int\n    @1 digital_root_loop $ n\n", "passed": false, "compiled": true, "diagnostic": ""}]}
+{"task": "digital_root", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": ": digital_root_loop:int n:int\n    ? lt $ n 10\n        $ n\n        @1 digital_root_loop ss str $ n 0 1\n\n: digital_root:int n:int\n    @1 digital_root_loop $ n\n", "passed": false, "compiled": false, "diagnostic": "E024"}, {"error_shown": "", "code": ": digital_root_loop:int n:int\n    ? lt $ n 10\n        $ n\n        @1 digital_root_loop ss str $ n 0 1\n\n: digital_root:int n:int\n    @1 digital_root_loop $ n\n", "passed": false, "compiled": false, "diagnostic": "E024"}]}
+{"task": "trailing_zeros", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "trailing_zeros", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "is_perfect", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "is_perfect", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "tribonacci", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "tribonacci", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "ceil_div", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "ceil_div", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "median3", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "median3", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "bit_length", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "bit_length", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "digit_at", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "digit_at", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "to_binary", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "to_binary", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "caesar_digits", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "caesar_digits", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "swap_halves", "arm": "error", "passed_after": [false, false, false, false], "trail": [{"error_shown": "E001 (line 6): unexpected end of file where an expression was expected", "code": ": swap_halves:str s:str\n    L h sl $ s\n    L first ss $ s 0 / $ h 2\n    L second ss $ s / $ h 2 / $ h\n    sc $ second > first\n", "passed": false, "compiled": false, "diagnostic": "E001"}, {"error_shown": "E001 (line 6): unexpected end of file where an expression was expected", "code": ": swap_halves:str s:str\n    L h sl $ s\n    L first ss $ s 0 / $ h 2\n    L second ss $ s / $ h 2 / $ h\n    sc $ second $ first\n", "passed": false, "compiled": false, "diagnostic": "E001"}, {"error_shown": "E001 (line 6): unexpected end of file where an expression was expected", "code": ": swap_halves:str s:str\n    L h sl $ s\n    L first ss $ s 0 / $ h 2\n    L second ss $ s / $ h 2 / $ h\n    sc $ second $ first\n", "passed": false, "compiled": false, "diagnostic": "E001"}]}
+{"task": "swap_halves", "arm": "control", "passed_after": [false, true, true, true], "trail": [{"error_shown": "", "code": ": swap_halves:str s:str\n    L h sl $ s\n    L first ss $ s 0 / $ h 2\n    L second ss $ s / $ h 2 $ h\n    sc $ second $ first\n", "passed": true, "compiled": true, "diagnostic": ""}]}
+{"task": "common_prefix", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "common_prefix", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "dedupe_adjacent", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "dedupe_adjacent", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "rle_encode", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "rle_encode", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "longest_field", "arm": "error", "passed_after": [false, false, false, false], "trail": [{"error_shown": "E002 (line 4): expected identifier after 'L' for binding name, got token Cat (reserved keywords: N, G, S, M, X, L, I, R, match, par, fan, pmap, chan, csend, csend_to, crecv, crecv_to, cclose)", "code": ": scan_fields:int row:str n:int pos:int best:int\n    ? = $ pos $ n\n        $ best\n        L sc sc \";\" $ row \";\"\n        L start + $ pos 1\n        L hit sf $ sc \";\" $ start\n        L w - $ hit $ start\n        @4 scan_fields $ row $ n + $ pos 1 ? gt $ w $ best $ w $ best\n\n: longest_field:int row:str n:int\n    @4 scan_fields $ row $ n 0 0\n", "passed": false, "compiled": false, "diagnostic": "E002"}]}
+{"task": "longest_field", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": ": scan_fields:int row:str n:int pos:int best:int\n    ? = $ pos $ n\n        $ best\n        L sc sc \";\" $ row \";\"\n        L start + $ pos 1\n        L hit sf $ sc \";\" $ start\n        L w - $ hit $ start\n        @4 scan_fields $ row $ n + $ pos 1 ? gt $ w $ best $ w $ best\n\n: longest_field:int row:str n:int\n    @4 scan_fields $ row $ n 0 0\n", "passed": false, "compiled": false, "diagnostic": "E002"}]}
+{"task": "quote_wrap", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "quote_wrap", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "is_hex_color", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "is_hex_color", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "hex_length", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "hex_length", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "b64_decode_text", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "b64_decode_text", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "last_slash", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "last_slash", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "sum_versions", "arm": "error", "passed_after": [false, false, false, false], "trail": [{"error_shown": "E002 (line 5): expected identifier after instance for field name in 'G', got integer 0 (reserved keywords: N, G, S, M, X, L, I, R, match, par, fan, pmap, chan, csend, csend_to, crecv, crecv_to, cclose)", "code": "I num int\n\n: sum_versions:int v:str\n    L parts sp $ v \".\"\n    + + @1 int G $ parts \"0\" @1 int G $ parts \"1\" @1 int G $ parts \"2\"\n", "passed": false, "compiled": false, "diagnostic": "E002"}, {"error_shown": "E002 (line 5): expected identifier after instance for field name in 'G', got string \"0\" (reserved keywords: N, G, S, M, X, L, I, R, match, par, fan, pmap, chan, csend, csend_to, crecv, crecv_to, cclose)", "code": "I num int\n\n: sum_versions:int v:str\n    L parts sp $ v \".\"\n    + + @1 int G $ parts 0 @1 int G $ parts 1 @1 int G $ parts 2\n", "passed": false, "compiled": false, "diagnostic": "E002"}, {"error_shown": "E002 (line 5): expected identifier after instance for field name in 'G', got integer 0 (reserved keywords: N, G, S, M, X, L, I, R, match, par, fan, pmap, chan, csend, csend_to, crecv, crecv_to, cclose)", "code": "I num int\n\n: sum_versions:int v:str\n    L parts sp $ v \".\"\n    + + @1 int G $ parts \"0\" @1 int G $ parts \"1\" @1 int G $ parts \"2\"\n", "passed": false, "compiled": false, "diagnostic": "E002"}]}
+{"task": "sum_versions", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": "I num int\n\n: sum_versions:int v:str\n    L parts sp $ v \".\"\n    + + @1 int G $ parts 0 @1 int G $ parts 1 @1 int G $ parts 2\n", "passed": false, "compiled": false, "diagnostic": "E002"}]}
+{"task": "refund_net", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "refund_net", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "bulk_price", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "bulk_price", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "months_to_pay", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "months_to_pay", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "receipt_line", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "receipt_line", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "http_family", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "http_family", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "rps_winner", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "rps_winner", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "retry_value", "arm": "error", "passed_after": [false, false, false, false], "trail": [{"error_shown": "E001 (line 3): unexpected end of file where an expression was expected", "code": ": retry_value:int x:int\n    ^ 100 / $ x -1\n", "passed": false, "compiled": true, "diagnostic": ""}]}
+{"task": "retry_value", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": ": retry_value:int x:int\n    ^ 100 / $ x -1\n", "passed": false, "compiled": true, "diagnostic": ""}]}
+{"task": "elevator_step", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "elevator_step", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "total_distance", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "total_distance", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "is_sorted_col", "arm": "error", "passed_after": [false, false, false, false], "trail": [{"error_shown": "E024 (line 10): ss/sp (substring) expected a compatible value, got Reading ($ ^0)", "code": "# Reading at_ms:int\n\n: is_sorted_col:bool r:Reading\n    ? = sl $ r 0\n        1\n        ? = sl $ r 1\n            1\n            ? lt G $ r at_ms 0 G $ r at_ms 1\n                0\n                @1 is_sorted_col ss $ r 1 sl $ r\n", "passed": false, "compiled": false, "diagnostic": "E024"}]}
+{"task": "is_sorted_col", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": "# Reading at_ms:int\n\n: is_sorted_col:bool r:Reading\n    ? = sl $ r 0\n        1\n        ? = sl $ r 1\n            1\n            ? lt G $ r at_ms 0 G $ r at_ms 1\n                0\n                @1 is_sorted_col ss $ r 1 sl $ r\n", "passed": false, "compiled": false, "diagnostic": "E024"}]}
+{"task": "negate_deltas", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "negate_deltas", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "active_names", "arm": "error", "passed_after": [false, false, false, false], "trail": [{"error_shown": "E001 (line 9): function definition inside another function's body; check the expression above for wrong operand count (write negative numbers as -1 with no space)", "code": "# User name:str active:int\n\n: active_names_loop:str u:User idx:int acc:str\n    ? = $ idx sl $ u\n        $ acc\n        L keep? G $ u active $ idx\n        @3 active_names_loop $ u + $ idx 1 sc $ acc sc ? $ keep G $ u name $ idx \"\" \"/\"\n\n: active_names:str u:User\n    @3 active_names_loop $ u 0 \"\"\n", "passed": false, "compiled": false, "diagnostic": "E001"}]}
+{"task": "active_names", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": "# User name:str active:int\n\n: active_names_loop:str u:User idx:int acc:str\n    ? = $ idx sl $ u\n        $ acc\n        L keep? G $ u active $ idx\n        @3 active_names_loop $ u + $ idx 1 sc $ acc sc ? $ keep G $ u name $ idx \"\" \"/\"\n\n: active_names:str u:User\n    @3 active_names_loop $ u 0 \"\"\n", "passed": false, "compiled": false, "diagnostic": "E001"}]}
+{"task": "countdown_rows", "arm": "error", "passed_after": [false, false, false, false], "trail": []}
+{"task": "countdown_rows", "arm": "control", "passed_after": [false, false, false, false], "trail": []}
+{"task": "json_flag", "arm": "error", "passed_after": [true, true, true, true], "trail": []}
+{"task": "json_flag", "arm": "control", "passed_after": [true, true, true, true], "trail": []}
+{"task": "json_last_id", "arm": "error", "passed_after": [false, false, false, false], "trail": [{"error_shown": "E024 (line 13): parameter 2 of 'get_obj' expects str; got int (- $ ^0 1)", "code": "I json parse\nI json get_arr\nI json arr_len\nI json get_obj\nI json get_int\n\n: json_last_id:int js:str\n    L doc @1 parse $ js\n    L rows @2 get_arr $ doc \"rows\"\n    L n @1 arr_len $ rows\n    ? = $ n 0\n        -1\n        L last @2 get_obj $ rows str - $ n 1\n        @2 get_int $ last \"id\"\n", "passed": false, "compiled": true, "diagnostic": ""}]}
+{"task": "json_last_id", "arm": "control", "passed_after": [false, false, false, false], "trail": [{"error_shown": "", "code": "I json parse\nI json get_arr\nI json arr_len\nI json get_obj\nI json get_int\n\n: json_last_id:int js:str\n    L doc @1 parse $ js\n    L rows @2 get_arr $ doc \"rows\"\n    L n @1 arr_len $ rows\n    ? = $ n 0\n        -1\n        L last @2 get_obj $ rows - $ n 1\n        @2 get_int $ last \"id\"\n", "passed": false, "compiled": false, "diagnostic": "E024"}]}

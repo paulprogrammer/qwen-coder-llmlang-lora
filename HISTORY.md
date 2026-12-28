@@ -297,3 +297,19 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 - Ports of command-line tools were blocked by missing arguments and directory listing. Commit `5825d2f` adds an `args` module and directory and entry functions in `io`.
 - Checked in a separate build: both new test programs pass, all 55 reference solutions pass, and a small file lister with short and long options works on a 20,000-file directory.
 - The pin stays at `9710ed9` until the retry runs finish, so every round 10 score uses one compiler.
+
+## 2026-12-28: retry loop results
+
+Up to three retries, only on answers that fail to compile. The error arm shows the model the compiler message; the control arm only says the answer failed. Totals are over 363 attempts per trained model (three seeds, 121 tasks) and 85 for untrained models with the specification.
+
+| Model | Retried | First try | With compiler error | Control |
+|---|---|---|---|---|
+| Qwen2.5-Coder 7B, trained | 97 | 177 | 181 | 178 |
+| Qwen3-Coder 30B, trained | 70 | 223 | 232 | 226 |
+| Qwen4 35B, trained | 80 | 228 | 237 | 233 |
+| Qwen3-Coder 30B, untrained, spec | 66 | 14 | 18 | 17 |
+| Qwen4 35B, untrained, spec | 48 | 27 | 38 | 33 |
+
+- Trained models: the compiler message fixed 22 of 247 failed compiles (9%), against 9 for the control. Real but small, and nearly all of it lands on the first or second retry.
+- Untrained Qwen4 with the specification gained most: programs went from 10 to 18 of 30, against 13 for the control.
+- The trained models saw few repair examples in training, so weak use of diagnostics is a plausible cause. That is untested.
