@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import collections
 import difflib
+import functools
 import hashlib
 import json
 import re
@@ -51,7 +52,7 @@ SIMILAR = 0.85
 WORD = re.compile(r"[A-Za-z_]\w*")
 SIG = re.compile(r"^(?:X )?: ([A-Za-z_]\w*):(\S+)(.*)$")
 SHAPE = re.compile(r"^(?:X )?# ([A-Za-z_]\w*)\b")
-IMPORT = re.compile(r"^I (\w+) (\w+)")
+IMPORT = re.compile(r"^I (\w+) (\w+(?: +\w+)*)")
 TOKEN = re.compile(r'"(?:\\.|[^"\\])*"|\w+|\S')
 
 tok = AutoTokenizer.from_pretrained(ROOT / "models" / "Qwen2.5-Coder-1.5B-Instruct")
@@ -92,7 +93,9 @@ def blocks_of(src: str) -> list[dict]:
         elif m := SHAPE.match(head):
             out.append({"kind": "shape", "name": m.group(1), "text": text})
         elif m := IMPORT.match(head):
-            out.append({"kind": "import", "name": m.group(2), "mod": m.group(1), "text": text})
+            # `I mod a b` is one block per symbol, so a slice keeps only what it uses.
+            out += [{"kind": "import", "name": sym, "mod": m.group(1), "text": f"I {m.group(1)} {sym}"}
+                    for sym in m.group(2).split()]
         else:
             out.append({"kind": "other", "name": "", "text": text})
     return out
@@ -147,7 +150,7 @@ def join(blocks: list[dict]) -> str:
     return "\n\n".join(parts)
 
 
-def holdout_functions() -> tuple[set[str], list[list[str]]]:
+def holdout_functions() -> tuple[set[str], list[str]]:
     names, bodies = set(), []
     for t in holdout_tasks():
         names.add(t["id"])
@@ -157,16 +160,26 @@ def holdout_functions() -> tuple[set[str], list[list[str]]]:
         names |= set(t["units"])
         bodies += [b["text"] for b in blocks_of(t["reference"] + "\n" + t["postlude"])
                    if b["kind"] == "fn" and b["name"] != "main"]
-    return names, [TOKEN.findall(b) for b in bodies]
+    return names, bodies
 
 
-def is_near_copy(text: str, held: list[list[str]]) -> bool:
-    a = TOKEN.findall(text)
-    for b in held:
-        if min(len(a), len(b)) < 0.7 * max(len(a), len(b)):
-            continue
-        if difflib.SequenceMatcher(None, a, b, autojunk=False).ratio() >= SIMILAR:
-            return True
+@functools.lru_cache(maxsize=4096)
+def spellings(text: str) -> tuple[list[str], list[str]]:
+    """Tokens as written, and with everything optional since 2.1 removed, so that
+    `@2 f $ a G $ b n 0` and `f a b.n` compare as equal."""
+    bare = re.sub(r'("(?:\\.|[^"\\])*")|\b([a-z]\w*)\.([a-z]\w*)',
+                  lambda m: m[1] or f"G {m[2]} {m[3]} 0", text)
+    bare = re.sub(r'("(?:\\.|[^"\\])*")|@\d*|[$\[\]]', lambda m: m[1] or " ", bare)
+    return TOKEN.findall(text), TOKEN.findall(bare)
+
+
+def is_near_copy(text: str, held: list[str]) -> bool:
+    for h in held:
+        for a, b in zip(spellings(text), spellings(h)):
+            if min(len(a), len(b)) < 0.7 * max(len(a), len(b)):
+                continue
+            if difflib.SequenceMatcher(None, a, b, autojunk=False).ratio() >= SIMILAR:
+                return True
     return False
 
 
@@ -191,9 +204,6 @@ def corpus_files() -> list[tuple[Path, str]]:
                 continue
             src = migrate(p.read_text(errors="replace"))
             rel = label(p)
-            if rel == "llmlang-docs/rosetta/03-httpbin/llmlang/server.llm":
-                # A `0` left over after `rt`, which compilers from 2.0.6 on reject.
-                src = re.sub(r"(        h_404\n)    0\s*$", r"\1", src)
             h = norm_hash(src)
             if h in seen or rel in held_paths or h in held_hash:
                 continue

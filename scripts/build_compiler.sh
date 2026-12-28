@@ -6,7 +6,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SRC="${LLMLANG_SRC:-$ROOT/../llmlang}"
 REF="${1:-$(cat "$ROOT/data_src/llmlang.commit")}"
-SHA="$(git -C "$SRC" rev-parse --short=12 "$REF")"
+SHA="$(git -C "$SRC" rev-parse --short=12 "$REF^{commit}")"
 OUT="$ROOT/work/llmlang-$SHA"
 if [ ! -x "$OUT/target/release/llmlang" ]; then
   mkdir -p "$OUT"

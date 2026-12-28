@@ -354,3 +354,14 @@ Up to three retries, only on answers that fail to compile. The error arm shows t
 - Checked: every fix compiles, every break fails, no row comes from a validation file, and no function shares a name with or is a near copy of a benchmark function, the sealed set included. The build is repeatable.
 - `eval/run_retry.py` showed two different line numbers for the 2.0.6 stray-token message on program tasks. Fixed. The recorded retry results predate that message.
 - `data/sft_next` now has 3,470 training rows and the full 33 validation rows. Repairs are 21% of it, up from 5%. No model has been trained on it.
+
+## 2026-12-28: llmlang v2.1.0
+
+- The pin is now v2.1.0 (`696ff4b`). All 121 references pass, 1,089 saved model answers grade as they did under 2.0.7, 2,110 training answers compile exactly as before, and the three ports match their originals on all recorded cases.
+- Speed, best of five runs with the same source: the ledger port goes from 0.765 s to 0.060 s, and `tsort` from 2.273 s to 0.030 s on its long-chain input. The source did not change; 2.0.8 stopped reference-counting read-only arguments.
+- Tokens: rewriting the ports with bare names, optional `@N`, `x.f`, `?!`, and grouped imports cuts them by 20 to 21% (`tsort` 2,119 to 1,696, ledger 5,145 to 4,102, go-mod-outdated 3,083 to 2,434), and all recorded cases still match. A sample of 648 training answers shrinks by 11.8%. The rewrites are a measurement only; ports and training data keep the old style.
+- The core spec is 7,961 tokens, down from 11,633 (7,099 as plain text). HTTP, databases, and concurrency are now separate files. Scores recorded "with spec" used the old single file, so a rerun is not comparable to them, and tasks that need HTTP would have to load that part too.
+- Two data tools did not cope with the new style. Slicing lost every symbol after the first on a grouped import. The benchmark overlap check compared raw tokens, so 7 of 122 benchmark functions rewritten in the new style passed as new code. Both are fixed, and all 122 are caught. Data built earlier is unaffected, since none of it uses the new style.
+- `scripts/build_compiler.sh` named the build after the tag object when given an annotated tag. It now uses the commit.
+- The `03-httpbin` workaround is gone; llmlang-docs fixed the file.
+- `data/sft_next`: 3,488 training rows and 33 validation rows, audited, untrained.

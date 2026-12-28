@@ -1,20 +1,21 @@
 {
   "stats": {
-    "unit:module": 768,
-    "unit:function": 794,
-    "unit:program": 103,
-    "dropped:holdout_overlap": 50,
+    "unit:module": 787,
+    "unit:function": 813,
+    "unit:program": 109,
+    "dropped:holdout_overlap": 53,
     "skip_file:no_compile": 1,
-    "too_long:program": 26,
+    "too_long:program": 27,
     "skip_file:debruijn": 8,
     "too_long:module": 29,
     "too_long:function": 3
   },
-  "files": 147,
-  "code_tokens": 382180,
+  "files": 157,
+  "code_tokens": 386891,
   "dropped_for_holdout_overlap": [
     "llmlang/benchmarks/03_recursion/fib.llm:fib",
     "llmlang/examples/collatz_stats.llm:collatz_steps",
+    "llmlang/examples/functional_test.llm:double",
     "llmlang/examples/markdown_to_html.llm:starts_with",
     "llmlang/examples/money_mul_div_basics.llm:safe_div",
     "llmlang/examples/money_retail_pricing.llm:discount_15_pct",
@@ -29,6 +30,8 @@
     "llmlang/tests/lang/early_return_match_test.llm:take_owned",
     "llmlang/tests/lang/lib_ap.llm:sum_from",
     "llmlang/tests/lang/lib_math.llm:greet",
-    "llmlang/tests/lang/remit_import_test.llm:same"
+    "llmlang/tests/lang/p2_features_test.llm:dbl",
+    "llmlang/tests/lang/remit_import_test.llm:same",
+    "llmlang-docs/examples/functional_test.llm:double"
   ]
 }
