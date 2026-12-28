@@ -1,0 +1,69 @@
+{
+  "zero": {
+    "tasks": 30,
+    "compile_pass@1": 0.7333333333333333,
+    "test_pass@1": 0.6,
+    "passed": [
+      "prog-borrowed_to_owned_params",
+      "prog-cell_ownership",
+      "prog-complex_ownership",
+      "prog-float_ffi_money_test",
+      "prog-fn_result_shape_test",
+      "prog-json_children",
+      "prog-len_of_temporary",
+      "prog-named_params_typed_json_test",
+      "prog-negative_numbers_test",
+      "prog-prune_concat_test",
+      "prog-regex_cache_test",
+      "prog-result_set_cells",
+      "prog-security_bounds_arith_test",
+      "prog-security_unwind_and_emit",
+      "prog-simd_perf_test",
+      "prog-soa_refcount_ops",
+      "prog-typed_shapes_test",
+      "prog-user_fn_borrows"
+    ],
+    "failure_diagnostics": {
+      "runtime/test": 4,
+      "E024": 3,
+      "E002": 2,
+      "E027": 1,
+      "E013": 1,
+      "E022": 1
+    }
+  },
+  "spec": {
+    "tasks": 30,
+    "compile_pass@1": 0.6666666666666666,
+    "test_pass@1": 0.6333333333333333,
+    "passed": [
+      "prog-borrowed_to_owned_params",
+      "prog-business",
+      "prog-complex_ownership",
+      "prog-complex_soa_transform",
+      "prog-db_rows_param",
+      "prog-fn_result_shape_test",
+      "prog-join_shared_cells",
+      "prog-len_of_temporary",
+      "prog-named_params_typed_json_test",
+      "prog-negative_numbers_test",
+      "prog-prune_concat_test",
+      "prog-regex_cache_test",
+      "prog-result_set_cells",
+      "prog-security_bounds_arith_test",
+      "prog-security_unwind_and_emit",
+      "prog-soa_refcount_ops",
+      "prog-str_eq_leak",
+      "prog-typed_params",
+      "prog-typed_shapes_test"
+    ],
+    "failure_diagnostics": {
+      "E009": 3,
+      "E005": 2,
+      "E004": 2,
+      "E001": 2,
+      "E002": 1,
+      "runtime/test": 1
+    }
+  }
+}

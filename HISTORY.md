@@ -280,3 +280,20 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 
 - The programs gain is clear: every seed scored 19 against 12. On the other two sets the means are higher but the ranges overlap (functions) or touch (sealed), so with three seeds those gains are likely rather than established.
 - With the specification in the prompt the 30B averages 31 of 55 and 16.3 of 30, below its scores from memory.
+
+## 2026-12-27: Qwen4 35B, three seeds
+
+| From memory, seeds 3407 / 1 / 2 | 55 functions | 30 programs | 36 sealed |
+|---|---|---|---|
+| Qwen2.5-Coder 7B v3 | 38 / 31 / 29 (mean 32.7) | 12 / 12 / 12 (12) | 15 / 15 / 13 (14.3) |
+| Qwen3-Coder 30B | 41 / 39 / 33 (37.7) | 19 / 19 / 19 (19) | 18 / 20 / 15 (17.7) |
+| Qwen4 35B | 36 / 39 / 39 (38) | 14 / 18 / 20 (17.3) | 23 / 20 / 19 (20.7) |
+
+- Qwen4 beats the 7B on programs and the sealed set at every seed. Against Qwen3-Coder it is ahead on the sealed set and behind on programs, with overlapping ranges, so the two larger models are not separated by this data.
+- With the specification in the prompt Qwen4 averages 36 of 55 and 18.3 of 30, about the same as from memory.
+
+## 2026-12-27: llmlang 2.0.4 adds arguments and directory reads
+
+- Ports of command-line tools were blocked by missing arguments and directory listing. Commit `5825d2f` adds an `args` module and directory and entry functions in `io`.
+- Checked in a separate build: both new test programs pass, all 55 reference solutions pass, and a small file lister with short and long options works on a 20,000-file directory.
+- The pin stays at `9710ed9` until the retry runs finish, so every round 10 score uses one compiler.
