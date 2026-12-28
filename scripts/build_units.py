@@ -261,7 +261,7 @@ def main() -> None:
             ctx = [u for u in used if u["kind"] != "fn"]
             sigs = [u["sig"] for u in used if u["kind"] == "fn" and u["name"] != b["name"]]
             add("function", b, b["text"], used, join(ctx) + "".join(f"\n{s}" for s in sigs),
-                helpers=sigs, prelude=join(ctx))
+                helpers=sigs, prelude=join(ctx), module=code)
         mains = [b for b in blocks if b["kind"] == "fn" and b["name"] == "main"]
         if mains and not bad:
             keep = [b for b in blocks if b["kind"] != "test"]

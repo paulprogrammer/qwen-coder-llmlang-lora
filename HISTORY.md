@@ -365,3 +365,14 @@ Up to three retries, only on answers that fail to compile. The error arm shows t
 - `scripts/build_compiler.sh` named the build after the tag object when given an annotated tag. It now uses the commit.
 - The `03-httpbin` workaround is gone; llmlang-docs fixed the file.
 - `data/sft_next`: 3,488 training rows and 33 validation rows, audited, untrained.
+
+## 2026-12-28: training data in the 2.1 style, with and without `@N`
+
+- Decision: training answers drop `$` and use the 2.1 forms (`x.f`, `?!`, `ge`/`le`/`ne`, grouped imports). Whether calls should keep their argument count is an open question, because operand counting is the most common failure, so there are two versions to compare: `data/sft_count` keeps `@N`, `data/sft_bare` drops it. Build with `scripts/build_sft.py --style count|bare --out <dir>`.
+- `synth/restyle.py` keeps a rewrite only if the old and new code compile to byte-identical object files. Every ordinary answer converted. One repair example, used twice, did not and is left out of both.
+- `$` and `@N` remain where a function body starts with a name or call, because the grammar requires them there. In the last inspected build that was nearly all of the 833 `@N` left in the bare version, against 9,353 in the other.
+- Prompts still show surrounding declarations as the benchmarks do. Broken code inside repair prompts is converted too. Where dropping the count would have removed the mistake, the broken code keeps its counts.
+- `synth/break_code.py` now handles bare names and grouped imports, and adds two mistakes that only exist in 2.1: a body that starts with a bare name or call, and `?` mixed up with `?!`. No model has been observed making these yet, so their share (3% each) is a guess.
+- Each version has 3,490 training rows and 33 validation rows, with no benchmark overlap. Answers total 449,236 tokens with counts and 434,704 without.
+- Gap: the new library functions barely appear. `dict`, `cmp`, `trim`, padding, and `A` each occur in a handful of answers, so a model trained on this will rarely use them.
+- Neither version has been trained on.

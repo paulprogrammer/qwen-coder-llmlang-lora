@@ -1,4 +1,14 @@
 {
+ "dd809cf7b894c763": {
+  "id": "llmlang-docs/examples/growable_records.llm#add_line:function",
+  "text": "Append a row to rows holding sku, qty, and the amount (unit price times qty). Then add 1 to lines and the amount to total in row 0 of t. Return the index of the new row.",
+  "reviewed": true
+ },
+ "038747aa8301809e": {
+  "id": "llmlang-docs/examples/growable_records.llm#add_line:module",
+  "text": "Append a row to rows holding sku, qty, and the amount (unit price times qty). Then add 1 to lines and the amount to total in row 0 of t. Return the index of the new row.",
+  "reviewed": true
+ },
  "0c2ef5bd98d4b17d": {
   "id": "llmlang-docs/examples/money_precision.llm#bool_str:function",
   "text": "Return a string representation of a boolean value. If the input boolean is true, return \"true\". If the input boolean is false, return \"false\".",
@@ -1164,6 +1174,16 @@
   "id": "llmlang/tests/lang/file_io_test.llm#main:program",
   "text": "The program opens and writes to a file named `test_file.txt`, reads it back, and checks if the content matches expectations. It then doubles a string multiple times and writes the result to another file, reading it back to verify correctness. Finally, it attempts to read a long line from a file and compares its length and content against expected values. It uses a single data structure: a file path `test_file.txt`. The constants and literals include strings like \"Hello File I/O\", \"x\", and numeric values for string doubling (14). It prints the text \"File read mismatch 1\" if the first file content check fails, \"File read mismatch 2\" if the second file content check fails, and \"Long line read truncated\" or \"Long line read content mismatch\" if the long line read checks fail. If all operations succeed, it does not print anything (returns 0).",
   "reviewed": false
+ },
+ "cff93a5d34c4b300": {
+  "id": "llmlang/tests/lang/growable_shape_test.llm#ingest_csv:function",
+  "text": "Split csv on commas and append one row to items for each field, starting from field idx and stopping at the first empty field. For the new row number r, set id to r + 100, name to the field, price to 1.25 times (r + 1), weight to r + 0.5, and raw to the bytes of \"raw:\" followed by the field. Return 0.",
+  "reviewed": true
+ },
+ "55b6331bbd69dfeb": {
+  "id": "llmlang/tests/lang/growable_shape_test.llm#ingest_csv:module",
+  "text": "Split csv on commas and append one row to items for each field, starting from field idx and stopping at the first empty field. For the new row number r, set id to r + 100, name to the field, price to 1.25 times (r + 1), weight to r + 0.5, and raw to the bytes of \"raw:\" followed by the field. Return 0.",
+  "reviewed": true
  },
  "e2b7031c2af0fd24": {
   "id": "llmlang/tests/lang/http_db_test.llm#h_db:function",

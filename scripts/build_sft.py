@@ -17,6 +17,7 @@ import hashlib
 import json
 import random
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -26,6 +27,7 @@ sys.path.insert(0, str(ROOT / "synth"))
 from build_units import DOCS, PROJ, blocks_of, holdout_functions, is_near_copy, ntok  # noqa: E402
 from break_code import make_repairs  # noqa: E402
 from repo_prompts import RepoPrompts  # noqa: E402
+from restyle import STYLES, restyle_row  # noqa: E402
 from order import helpers_first  # noqa: E402
 from describe_units import clean, key, load  # noqa: E402
 from run_holdout_b import RULES  # noqa: E402
@@ -130,6 +132,8 @@ def main() -> None:
                     help="leave out four translations the published 7B v3 data did not have")
     ap.add_argument("--repairs", type=int, default=600,
                     help="repair examples to make by breaking training answers (synth/break_code.py)")
+    ap.add_argument("--style", choices=("old", *STYLES), default="old",
+                    help="rewrite answers in the 2.1 style, keeping (count) or dropping (bare) `@N` on calls")
     ap.add_argument("--targeted-repeat", type=int, default=2)
     ap.add_argument("--out", default=str(ROOT / "data" / "sft"))
     args = ap.parse_args()
@@ -166,7 +170,7 @@ def main() -> None:
                 continue
             rows.append(chat(module_prompt(u, desc), order(u["code"]), "module", u["source"]))
         elif u["kind"] == "function":
-            rows.append(chat(function_prompt(u, desc), u["code"], "function", u["source"]))
+            rows.append(chat(function_prompt(u, desc), u["code"], "function", u["source"]) | {"module": u["module"]})
         else:
             rows.append(chat(program_prompt(desc, hint), u["code"], "program", u["source"]))
     rows += port_examples()
@@ -186,6 +190,13 @@ def main() -> None:
         train += synth_examples(args.targeted_repeat, not args.no_loops, order)
         if args.published:
             train = [r for r in train if r["source"] not in ADDED_SINCE]
+    if args.style != "old":
+        with ThreadPoolExecutor(8) as ex:
+            train, val = [list(ex.map(lambda r: restyle_row(r, args.style), part)) for part in (train, val)]
+        skipped["not_restyled"] = sum(r is None for r in train + val)
+        train, val = [[r for r in part if r] for part in (train, val)]
+    for r in train + val:
+        r.pop("module", None)
     if args.repairs and not args.published and not args.corpus_only:
         made = make_repairs(train, args.repairs, lambda r: sum(ntok(m["content"]) for m in r["messages"]) + 30 <= MAX_SEQ)
         breaks = collections.Counter(r.pop("break") for r in made)
