@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Build data/sft/{train,val}.jsonl from the source repos and the public
 # self-oss-instruct set. CPU only. Run scripts/setup.sh first.
-# Pass --published to rebuild the exact data behind the 7B v3 results:
+# The exact data behind the 7B v3 results needs the compiler pin and sources of
+# commit f0c419d: check that out, then pass --published. Expected there:
 #   train sha256 1810431d919bf6d4..., val cad6cf1d80a507b5...
 set -euo pipefail
 cd "$(dirname "$0")/.."

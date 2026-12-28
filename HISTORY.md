@@ -335,3 +335,12 @@ Up to three retries, only on answers that fail to compile. The error arm shows t
 - All 121 reference solutions pass, none of the 1,089 regraded answers changed, and the 2,414 distinct training answers give the same compiler result as under 2.0.4.
 - The `go-mod-outdated` port now uses `get_bool` in place of its regular expression, which removes one known difference. It matches the original on 2,000 more random inputs, including flags in nested objects.
 - Still open: `ju` returns 0 without an error for a plain object, and tokens after a complete function body are ignored without a diagnostic.
+
+## 2026-12-28: llmlang v2.0.6 rejects stray tokens
+
+- 2.0.6 (`ac08b8a`) reports tokens left over after a function body, and `ju` reads plain objects and arrays of objects. The pin is now 2.0.6.
+- The new check found hidden mistakes. In llmlang's own tests, 11 files no longer compile. In four of them a check without its leading `.` ended the function early, so every later check was dropped and had never run: `structured_fan_pmap_test`, `structured_par_test`, `typed_channels_test`, and `leak/structured_concurrency_leak`. Repaired copies of those four and of `str_eq_test`, `float_ffi_money_test`, and `typed_params_test` pass, so the features work. The four HTTP files were only compiled. Two llmlang-docs servers have a stray `0` after `rt`.
+- Two of our program tasks carried a stray number from those files. It was removed from the hidden harness; prompts and references are unchanged. All 121 references pass.
+- Regrading the nine trained runs changed five answers from pass to fail. Qwen2.5-Coder 7B: programs 12/12/12 to 11/11/11, sealed 15/15/13 to 14/15/13. Qwen3-Coder 30B: sealed 18/20/15 to 18/20/14. Qwen4 35B: none. The saved result files keep their original grades, which are the published ones.
+- The next dataset is in `data/sft_next`: 2,796 rows against 2,736. It gains 111 rows from the `tsort` and `ledger-balance` ports, 15 from new llmlang tests, and 8 repairs, and loses 74 whose sources no longer compile. Two validation files are among those, so validation falls to 9 rows until llmlang's tests are repaired.
+- No model has been trained on it.

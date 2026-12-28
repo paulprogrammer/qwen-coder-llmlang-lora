@@ -25,3 +25,9 @@ python3 ports/compare.py tsort --original /path/to/original --fuzz 1500   # and 
 
 - `go-mod-outdated` words its input errors differently, and does not wrap table cells longer than 30 characters that contain spaces. JSON keys must match case.
 - `ledger-balance` reads year/month/day dates only and rejects amounts written as expressions. `include` takes one path, without wildcards. Whole amounts are limited to 14 digits. Options for date ranges, payees, and periods are not ported.
+
+## Use in training
+
+`scripts/build_units.py` slices `tsort` and `ledger-balance` into function and module examples. `go-mod-outdated` is held out by path as a realistic test program, and must never be trained on. A few one-line helpers, such as `repeat` and `max`, are the same in it and in `ledger-balance`. Both training ports are too long for the 2,048-token window as whole programs, so they add no whole-program examples.
+
+Rows whose `source` starts with `ports/tsort` are MIT, and those starting with `ports/ledger-balance` are ISC.

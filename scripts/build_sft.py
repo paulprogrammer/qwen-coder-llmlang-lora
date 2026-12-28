@@ -136,7 +136,7 @@ def main() -> None:
     units = [json.loads(l) for l in open(ROOT / "data" / "units.jsonl")]
     descs = {k: {**v, "text": v["text"] if v["reviewed"] else clean(v["text"])} for k, v in load().items()}
     hints = RepoPrompts({"llmlang": args.llmlang_src, "llmlang-docs": PROJ / "llmlang-docs",
-                         "pepperminto-enhanced": PROJ / "pepperminto-enhanced"})
+                         "pepperminto-enhanced": PROJ / "pepperminto-enhanced", "ports": ROOT / "ports"})
     fn_desc = {(u["source"], u["name"]): hints.function(u["source"], u["name"]) or descs.get(key(u), {}).get("text", "")
                for u in units if u["kind"] == "function"}
     rows, seen, skipped = [], set(), collections.Counter()

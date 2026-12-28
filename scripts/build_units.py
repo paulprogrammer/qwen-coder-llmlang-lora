@@ -37,6 +37,8 @@ PROJ = ROOT.parent
 # The compiler repo is read from the pinned build, not the live checkout.
 LLMLANG, DOCS = (ROOT / "work" / "llmlang").resolve(), PROJ / "llmlang-docs"
 PEPPER = PROJ / "pepperminto-enhanced" / "services"
+PORTS = ROOT / "ports"  # MIT and ISC, not CC0: see ports/README.md
+PORTS_HELDOUT = {"ports/go-mod-outdated/go-mod-outdated.llm"}
 PPL_HELDOUT = [PEPPER / "knowledge/knowledge.llm",
                DOCS / "rosetta/08-bounded-channel/llmlang/main.llm",
                DOCS / "rosetta/09-auth-guards/llmlang/main.llm"]
@@ -169,11 +171,13 @@ def is_near_copy(text: str, held: list[list[str]]) -> bool:
 
 
 def label(p: Path) -> str:
+    if p.is_relative_to(PORTS):
+        return f"ports/{p.relative_to(PORTS)}"
     return f"llmlang/{p.relative_to(LLMLANG)}" if p.is_relative_to(LLMLANG) else str(p.relative_to(PROJ))
 
 
 def corpus_files() -> list[tuple[Path, str]]:
-    held_paths = {str(p.relative_to(PROJ)) for p in PPL_HELDOUT}
+    held_paths = {str(p.relative_to(PROJ)) for p in PPL_HELDOUT} | PORTS_HELDOUT
     held_hash = {norm_hash(migrate(p.read_text())) for p in PPL_HELDOUT}
     for t in json.loads((ROOT / "eval/programs/tasks.json").read_text()):
         if t["mode"] == "harness":
@@ -181,7 +185,7 @@ def corpus_files() -> list[tuple[Path, str]]:
             held_paths.add(f"llmlang/{t['source']}")
             held_hash.add(norm_hash(migrate(p.read_text())))
     out, seen = [], set()
-    for base in (LLMLANG, DOCS, PEPPER):
+    for base in (LLMLANG, DOCS, PEPPER, PORTS):
         for p in sorted(base.rglob("*.llm")):
             if SKIP_DIRS & set(p.relative_to(base).parts):
                 continue

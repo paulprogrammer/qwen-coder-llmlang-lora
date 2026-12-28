@@ -1,17 +1,17 @@
 {
   "stats": {
-    "unit:module": 700,
-    "unit:function": 720,
-    "unit:program": 100,
+    "unit:module": 722,
+    "unit:function": 748,
+    "unit:program": 93,
     "dropped:holdout_overlap": 50,
-    "skip_file:no_compile": 1,
-    "too_long:program": 24,
+    "skip_file:no_compile": 11,
+    "too_long:program": 26,
     "skip_file:debruijn": 8,
-    "too_long:module": 22,
-    "too_long:function": 2
+    "too_long:module": 29,
+    "too_long:function": 3
   },
-  "files": 142,
-  "code_tokens": 352184,
+  "files": 137,
+  "code_tokens": 369641,
   "dropped_for_holdout_overlap": [
     "llmlang/benchmarks/03_recursion/fib.llm:fib",
     "llmlang/examples/collatz_stats.llm:collatz_steps",
