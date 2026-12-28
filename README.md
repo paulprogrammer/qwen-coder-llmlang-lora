@@ -101,6 +101,7 @@ The llmlang commit is pinned in `data_src/llmlang.commit`, and the scripts build
 
 ```bash
 scripts/setup.sh                      # Python environment, tools, base models, datasets, compiler
+# --published needs the compiler pin of commit f0c419d: check that commit out first
 scripts/build_data.sh --published     # about 90 seconds; prints the checksums to compare
 eval "$(scripts/build_compiler.sh)"   # put the pinned compiler on PATH
 
