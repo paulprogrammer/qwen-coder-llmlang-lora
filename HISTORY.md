@@ -236,3 +236,7 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 - Confirmed by the author: the spearmint services under `services/` are new code, with nothing translated from the original Node backend. The 225 training rows taken from them stay CC0.
 - The first model upload failed on a dropped connection. The dataset arrived intact, and the model upload was restarted.
 - Both Hugging Face repositories are uploaded and private. Every file matches the local package by checksum.
+
+## 2026-12-27: Published
+
+- The GitHub repository and both Hugging Face repositories are public. Checked without logging in: all three pages load, their links work, and the downloaded training file matches the local package by checksum.
