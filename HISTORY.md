@@ -312,4 +312,10 @@ Up to three retries, only on answers that fail to compile. The error arm shows t
 
 - Trained models: the compiler message fixed 22 of 247 failed compiles (9%), against 9 for the control. Real but small, and nearly all of it lands on the first or second retry.
 - Untrained Qwen4 with the specification gained most: programs went from 10 to 18 of 30, against 13 for the control.
-- The trained models saw few repair examples in training, so weak use of diagnostics is a plausible cause. That is untested.
+- Only 136 of 2,736 training rows (5%) are repairs from a compiler error, so weak use of diagnostics is a plausible cause. That is untested.
+
+## 2026-12-28: compiler pin moved to v2.0.4
+
+- `data_src/llmlang.commit` is now `v2.0.4` (`5825d2f`), which is tagged and public.
+- All 121 reference solutions pass, and regrading 1,089 saved answers from the nine trained runs changed no result. Round 10 scores stand under both compilers.
+- The training data predates 2.0.4, so no model has seen the `args` module or the directory functions.
