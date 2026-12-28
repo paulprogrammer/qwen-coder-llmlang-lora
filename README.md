@@ -1,4 +1,4 @@
-# qwen-coder-lora
+# qwen-coder-llmlang-lora
 
 Fine-tuning Qwen2.5-Coder to write [llmlang](https://github.com/paulprogrammer/llmlang), with a compiler-graded benchmark and everything needed to repeat the work.
 

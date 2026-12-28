@@ -39,7 +39,7 @@ Little public llmlang code exists, so code models cannot write it. This set pair
 
 ## Do not train on the benchmark
 
-The test tasks are in the [GitHub repository](https://github.com/paulprogrammer/qwen-coder-lora), in `eval/`. They are not in this set, and training functions that matched or closely resembled them were removed. Keep them out of anything built from this data, or its scores will mean nothing.
+The test tasks are in the [GitHub repository](https://github.com/paulprogrammer/qwen-coder-llmlang-lora), in `eval/`. They are not in this set, and training functions that matched or closely resembled them were removed. Keep them out of anything built from this data, or its scores will mean nothing.
 
 ## License
 

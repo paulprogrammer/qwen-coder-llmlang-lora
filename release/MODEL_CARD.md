@@ -58,7 +58,7 @@ tokenizer = AutoTokenizer.from_pretrained(base)
 
 ## Training
 
-4-bit QLoRA, two epochs, 2,736 examples. The code, benchmark, and full history are at [qwen-coder-lora](https://github.com/paulprogrammer/qwen-coder-lora), and the data is at [aviancer/llmlang-instruct](https://huggingface.co/datasets/aviancer/llmlang-instruct).
+4-bit QLoRA, two epochs, 2,736 examples. The code, benchmark, and full history are at [qwen-coder-llmlang-lora](https://github.com/paulprogrammer/qwen-coder-llmlang-lora), and the data is at [aviancer/llmlang-instruct](https://huggingface.co/datasets/aviancer/llmlang-instruct).
 
 ## License
 
