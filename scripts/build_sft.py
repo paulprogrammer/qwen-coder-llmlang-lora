@@ -24,6 +24,7 @@ sys.path.insert(0, str(ROOT / "eval"))
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "synth"))
 from build_units import DOCS, PROJ, blocks_of, holdout_functions, is_near_copy, ntok  # noqa: E402
+from break_code import make_repairs  # noqa: E402
 from repo_prompts import RepoPrompts  # noqa: E402
 from order import helpers_first  # noqa: E402
 from describe_units import clean, key, load  # noqa: E402
@@ -127,6 +128,8 @@ def main() -> None:
     ap.add_argument("--callers-first", action="store_true", help="round 2 behavior: keep the original function order")
     ap.add_argument("--published", action="store_true",
                     help="leave out four translations the published 7B v3 data did not have")
+    ap.add_argument("--repairs", type=int, default=600,
+                    help="repair examples to make by breaking training answers (synth/break_code.py)")
     ap.add_argument("--targeted-repeat", type=int, default=2)
     ap.add_argument("--out", default=str(ROOT / "data" / "sft"))
     args = ap.parse_args()
@@ -183,6 +186,12 @@ def main() -> None:
         train += synth_examples(args.targeted_repeat, not args.no_loops, order)
         if args.published:
             train = [r for r in train if r["source"] not in ADDED_SINCE]
+    if args.repairs and not args.published and not args.corpus_only:
+        made = make_repairs(train, args.repairs, lambda r: sum(ntok(m["content"]) for m in r["messages"]) + 30 <= MAX_SEQ)
+        breaks = collections.Counter(r.pop("break") for r in made)
+        train += made
+    else:
+        breaks = {}
     rng.shuffle(train)
     rng.shuffle(val)
     for name, part in (("train", train), ("val", val)):
@@ -191,7 +200,7 @@ def main() -> None:
               "train_mix": dict(collections.Counter(r["family"] for r in train).most_common()),
               "val_mix": dict(collections.Counter(r["family"] for r in val).most_common()),
               "train_answer_tokens": sum(ntok(r["messages"][2]["content"]) for r in train),
-              "described_by_repo_hint": dict(from_hint), "skipped": dict(skipped), "val_sources": sorted(val_src)}
+              "made_repairs": dict(breaks), "described_by_repo_hint": dict(from_hint), "skipped": dict(skipped), "val_sources": sorted(val_src)}
     (ROOT / "data" / "sft_mix.json" if out == ROOT / "data" / "sft" else out / "mix.json").write_text(json.dumps(report, indent=2))
     print(json.dumps(report, indent=2))
 

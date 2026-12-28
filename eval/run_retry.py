@@ -62,6 +62,8 @@ def compile_error(code: str, prelude: str = "", postlude: str = "") -> str:
     if not msg:
         return ""
     lines = [_WHERE.sub(lambda m: f"(line {int(m.group(1)) - offset})", l) for l in msg.splitlines()]
+    # Some messages from 2.0.6 on repeat the line number in their text.
+    lines = [re.sub(r"\bat line (\d+)", lambda m: f"at line {int(m[1]) - offset}", l) for l in lines]
     lines = [l for l in lines if "/tmp/" not in l]
     return "\n".join(lines) or "the module does not compile"
 

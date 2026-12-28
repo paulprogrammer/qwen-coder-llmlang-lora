@@ -191,6 +191,9 @@ def corpus_files() -> list[tuple[Path, str]]:
                 continue
             src = migrate(p.read_text(errors="replace"))
             rel = label(p)
+            if rel == "llmlang-docs/rosetta/03-httpbin/llmlang/server.llm":
+                # A `0` left over after `rt`, which compilers from 2.0.6 on reject.
+                src = re.sub(r"(        h_404\n)    0\s*$", r"\1", src)
             h = norm_hash(src)
             if h in seen or rel in held_paths or h in held_hash:
                 continue
