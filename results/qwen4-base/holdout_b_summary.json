@@ -1,0 +1,37 @@
+{
+  "zero": {
+    "tasks": 30,
+    "compile_pass@1": 0.0,
+    "test_pass@1": 0.0,
+    "passed": [],
+    "failure_diagnostics": {
+      "E022": 28,
+      "E001": 2
+    }
+  },
+  "spec": {
+    "tasks": 30,
+    "compile_pass@1": 0.4,
+    "test_pass@1": 0.3333333333333333,
+    "passed": [
+      "prog-borrowed_to_owned_params",
+      "prog-business",
+      "prog-complex_ownership",
+      "prog-complex_soa_transform",
+      "prog-db_rows_param",
+      "prog-fn_result_shape_test",
+      "prog-len_of_temporary",
+      "prog-security_bounds_arith_test",
+      "prog-simd_perf_test",
+      "prog-soa_refcount_ops"
+    ],
+    "failure_diagnostics": {
+      "E001": 9,
+      "E024": 6,
+      "runtime/test": 2,
+      "E009": 1,
+      "E010": 1,
+      "E004": 1
+    }
+  }
+}

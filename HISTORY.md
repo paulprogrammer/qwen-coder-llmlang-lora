@@ -256,3 +256,5 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 - Qwen4 test: about 5 s per step once compiled, 51.2 GiB peak, 1.88 billion trainable weights, validation loss 1.80 to 1.01 in 10 steps. The adapter loads in llama.cpp and changes the output.
 - Full runs started for both models with seeds 3407, 1, and 2. Limits: 60 minutes each for Qwen3-Coder, 75 for Qwen4.
 - `provenance.json` records only the first shard's hash for the Qwen4 GGUF, which comes in two files. Both are pinned by `unsloth/Qwen4-35B-A3B-GGUF` revision `3260a77d6f04ad2a5b227b1915b6a1d148140fad`. Qwen3-Coder uses `unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF` revision `b17cb02dd882d5b6ab62fc777ad2995f19668350`.
+- Untrained Qwen4 35B: 0 of 55, 0 of 30, and 0 of 36 from memory. With the specification: 17 of 55 and 10 of 30. The gain from reading the specification grows with the model (7B: 2 and 1, Qwen3-Coder 30B: 8 and 6), so the case for training over prompting is weaker for stronger models. No frontier model has been tested.
+- The three Qwen3-Coder runs finished in 22 to 26 minutes each. For seed 3407, validation loss flattened near 0.35 about halfway through.

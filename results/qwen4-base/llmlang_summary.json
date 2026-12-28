@@ -1,0 +1,67 @@
+{
+  "zero": {
+    "tasks": 55,
+    "greedy_pass@1": 0.0,
+    "greedy_compile_rate": 0.0,
+    "sampled_compile_rate": 0.0,
+    "per_category_greedy": {
+      "control": "0/6",
+      "json": "0/2",
+      "money": "0/6",
+      "scalar": "0/17",
+      "shape": "0/7",
+      "stdlib": "0/4",
+      "string": "0/13"
+    },
+    "failure_diagnostics": {
+      "E001": 35,
+      "E022": 18,
+      "E002": 1,
+      "E013": 1
+    },
+    "passed_tasks_greedy": []
+  },
+  "spec": {
+    "tasks": 55,
+    "greedy_pass@1": 0.3090909090909091,
+    "greedy_compile_rate": 0.4727272727272727,
+    "sampled_compile_rate": 0.0,
+    "per_category_greedy": {
+      "control": "4/6",
+      "json": "2/2",
+      "money": "2/6",
+      "scalar": "4/17",
+      "shape": "2/7",
+      "stdlib": "1/4",
+      "string": "2/13"
+    },
+    "failure_diagnostics": {
+      "E001": 16,
+      "runtime/test": 9,
+      "E002": 5,
+      "E010": 5,
+      "E006": 1,
+      "E009": 1,
+      "E018": 1
+    },
+    "passed_tasks_greedy": [
+      "add_tax",
+      "apply_discount",
+      "collatz_steps",
+      "day_name",
+      "double_qty",
+      "fizzbuzz",
+      "gcd",
+      "json_name",
+      "lcm",
+      "pairs_json",
+      "same_ci",
+      "sign",
+      "starts_with",
+      "status_text",
+      "sum_digits",
+      "trap_risky",
+      "user_age"
+    ]
+  }
+}
