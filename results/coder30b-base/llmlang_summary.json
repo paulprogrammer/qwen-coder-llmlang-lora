@@ -1,0 +1,59 @@
+{
+  "zero": {
+    "tasks": 55,
+    "greedy_pass@1": 0.0,
+    "greedy_compile_rate": 0.0,
+    "sampled_compile_rate": 0.0,
+    "per_category_greedy": {
+      "control": "0/6",
+      "json": "0/2",
+      "money": "0/6",
+      "scalar": "0/17",
+      "shape": "0/7",
+      "stdlib": "0/4",
+      "string": "0/13"
+    },
+    "failure_diagnostics": {
+      "E022": 37,
+      "E001": 10,
+      "E002": 7,
+      "E013": 1
+    },
+    "passed_tasks_greedy": []
+  },
+  "spec": {
+    "tasks": 55,
+    "greedy_pass@1": 0.14545454545454545,
+    "greedy_compile_rate": 0.23636363636363636,
+    "sampled_compile_rate": 0.0,
+    "per_category_greedy": {
+      "control": "3/6",
+      "json": "1/2",
+      "money": "0/6",
+      "scalar": "2/17",
+      "shape": "1/7",
+      "stdlib": "1/4",
+      "string": "0/13"
+    },
+    "failure_diagnostics": {
+      "E001": 15,
+      "E002": 15,
+      "E022": 6,
+      "runtime/test": 5,
+      "E018": 3,
+      "E009": 1,
+      "E024": 1,
+      "E013": 1
+    },
+    "passed_tasks_greedy": [
+      "abs_diff",
+      "day_name",
+      "gcd",
+      "pairs_json",
+      "safe_div",
+      "same_ci",
+      "sign",
+      "user_age"
+    ]
+  }
+}

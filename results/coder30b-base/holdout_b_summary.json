@@ -1,0 +1,35 @@
+{
+  "zero": {
+    "tasks": 30,
+    "compile_pass@1": 0.0,
+    "test_pass@1": 0.0,
+    "passed": [],
+    "failure_diagnostics": {
+      "E022": 29,
+      "E001": 1
+    }
+  },
+  "spec": {
+    "tasks": 30,
+    "compile_pass@1": 0.23333333333333334,
+    "test_pass@1": 0.2,
+    "passed": [
+      "prog-complex_ownership",
+      "prog-fn_result_shape_test",
+      "prog-prune_concat_test",
+      "prog-result_set_cells",
+      "prog-security_bounds_arith_test",
+      "prog-user_fn_borrows"
+    ],
+    "failure_diagnostics": {
+      "E024": 11,
+      "E001": 5,
+      "E002": 3,
+      "E010": 1,
+      "runtime/test": 1,
+      "E009": 1,
+      "E013": 1,
+      "E022": 1
+    }
+  }
+}
