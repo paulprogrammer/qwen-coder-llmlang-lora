@@ -15,6 +15,7 @@ last checkpoint. Reusing a finished run name is refused.
 from __future__ import annotations
 
 import hashlib
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -30,7 +31,18 @@ volume = modal.Volume.from_name("qwen-coder-lora", create_if_missing=True)
 if modal.is_local():
     image = (modal.Image.debian_slim(python_version="3.12")
              .apt_install("git", "build-essential")
-             .uv_sync(str(ROOT))
+             .uv_sync(str(ROOT)))
+    if os.environ.get("LLMLANG_IMAGE") == "qwen4":
+        # The locked transformers predates Qwen4. These are the versions in Unsloth's
+        # Qwen4 notebook, with its development builds pinned to commits.
+        image = (image.uv_pip_install("transformers==5.27.0")
+                 .uv_pip_install(
+                     "trl==1.15.0",
+                     "unsloth @ git+https://github.com/unslothai/unsloth@940a178961a41e5b96f28a789d6e21695b724497",
+                     "unsloth_zoo @ git+https://github.com/unslothai/unsloth-zoo@8797e3b74ab31f75686c8fe8a4acc410cb4baad2",
+                     extra_options="--no-deps --reinstall")
+                 .run_commands("python -c 'import transformers, trl; print(transformers.__version__, trl.__version__)'"))
+    image = (image
              .add_local_file(ROOT / "train" / "train_lora.py", "/repo/train/train_lora.py"))
 else:
     image = modal.Image.debian_slim()

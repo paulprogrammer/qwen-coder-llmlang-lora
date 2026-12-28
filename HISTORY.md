@@ -250,3 +250,5 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 - Benchmarks run on the laptop with experts in system RAM (`eval/run_moe.sh`), greedy only, with the adapter applied at load time instead of merged. The 7B scores used a merged GGUF.
 - These runs change architecture, size, and training vintage together, so they can show how good a result is without isolating why.
 - First step: a 10-step paid test of each, plus untrained baselines with and without the specification.
+- Qwen3-Coder 30B test: 4.5 s per step, 37.4 GiB peak, under 5 minutes of GPU time. Validation loss went from 2.96 to 1.30 in 10 steps. The LoRA has 1.29 billion trainable weights because it covers every expert (the 7B's has about 80 million). The GGUF adapter loads in llama.cpp and changes the output. The full run was started with a 60-minute limit.
+- Qwen4 test: the first attempt failed before training because the locked `transformers` 5.18 does not know the architecture. Its Modal image now uses `transformers` 5.27.0, `trl` 1.15.0, and pinned Unsloth development commits, so the two models are trained with different library versions.
