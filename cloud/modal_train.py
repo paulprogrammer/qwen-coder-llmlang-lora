@@ -43,7 +43,7 @@ def fetch_model(repo: str, revision: str) -> str:
     dest = Path(VOL) / "models" / repo.split("/")[-1]
     if not (dest / ".complete").exists():
         snapshot_download(repo, revision=revision or None, local_dir=dest,
-                          allow_patterns=["*.json", "*.txt", "*.safetensors"])
+                          allow_patterns=["*.json", "*.txt", "*.safetensors", "*.py", "*.jinja", "*.model"])
         (dest / ".complete").write_text(revision)
         volume.commit()
     return str(dest)
@@ -69,7 +69,10 @@ def train(run: str, model: str, extra: list[str]) -> str:
 @app.local_entrypoint()
 def main(run: str, epochs: float = 2, gpu: str = "A10", max_steps: int = 0, save_steps: int = 40,
          batch: int = 1, grad_accum: int = 16, seed: int = 3407, data: str = "data/sft",
-         repo: str = "Qwen/Qwen2.5-Coder-7B-Instruct", revision: str = "") -> None:
+         repo: str = "Qwen/Qwen2.5-Coder-7B-Instruct", revision: str = "",
+         memory_gib: int = 32, minutes: int = 120, retries: int = 2, flags: str = "") -> None:
+    """minutes and retries cap the bill: worst case is minutes * (retries + 1) of GPU time.
+    flags is passed to train_lora.py as is, for example "--gguf-lora --trust-remote-code"."""
     src = ROOT / data
     try:
         taken = any(volume.iterdir(f"runs/{run}/adapter"))
@@ -83,5 +86,6 @@ def main(run: str, epochs: float = 2, gpu: str = "A10", max_steps: int = 0, save
             up.put_file(src / name, f"runs/{run}/data/{name}")
     model = fetch_model.remote(repo, revision)
     extra = ["--epochs", str(epochs), "--save-steps", str(save_steps), "--max-steps", str(max_steps),
-             "--batch", str(batch), "--grad-accum", str(grad_accum), "--seed", str(seed)]
-    print(train.with_options(gpu=gpu).remote(run, model, extra))
+             "--batch", str(batch), "--grad-accum", str(grad_accum), "--seed", str(seed), *flags.split()]
+    print(train.with_options(gpu=gpu, memory=memory_gib * 1024, timeout=minutes * 60,
+                             retries=retries).remote(run, model, extra))

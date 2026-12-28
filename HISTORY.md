@@ -240,3 +240,13 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 ## 2026-12-27: Published
 
 - The GitHub repository and both Hugging Face repositories are public. Checked without logging in: all three pages load, their links work, and the downloaded training file matches the local package by checksum.
+
+## 2026-12-27: Round 10, two larger models (started)
+
+- Question: how much of the 7B's failure rate is model capability? Candidates: Qwen3-Coder-30B-A3B-Instruct and Qwen4-35B-A3B, trained in parallel on Modal RTX PRO 6000 cards. Data, rank (32), learning rate, and epochs match 7B v3.
+- Budget: $27.31 of the December credit remained at the start. Self-imposed stop at $25 of new spend. Every job has a time limit and no automatic retries.
+- Both are mixture-of-experts models, so the LoRA covers the expert weights too. Qwen4 also gets its linear-attention layers. Thinking is off in training and in benchmarks, and its empty think tags are excluded from the loss.
+- Qwen4 trains from Unsloth's prequantized build, where only the experts are 4-bit. The 7B quantized every linear layer.
+- Benchmarks run on the laptop with experts in system RAM (`eval/run_moe.sh`), greedy only, with the adapter applied at load time instead of merged. The 7B scores used a merged GGUF.
+- These runs change architecture, size, and training vintage together, so they can show how good a result is without isolating why.
+- First step: a 10-step paid test of each, plus untrained baselines with and without the specification.

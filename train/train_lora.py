@@ -51,6 +51,10 @@ def main() -> None:
                     help="checkpoint every N steps; rerunning with the same --out resumes")
     ap.add_argument("--max-steps", type=int, default=0, help="stop after N steps (timing and memory tests)")
     ap.add_argument("--no-merge", action="store_true")
+    ap.add_argument("--extra-targets", default="",
+                    help="comma-separated module names to add, for layers the Qwen2.5 list does not cover")
+    ap.add_argument("--trust-remote-code", action="store_true")
+    ap.add_argument("--gguf-lora", action="store_true", help="also save the adapter as GGUF for llama.cpp --lora")
     args = ap.parse_args()
 
     out = Path(args.out)
@@ -59,15 +63,17 @@ def main() -> None:
 
     model, tokenizer = FastLanguageModel.from_pretrained(
         model_name=args.model, max_seq_length=args.max_seq,
-        load_in_4bit=True, dtype=None)
+        load_in_4bit=True, dtype=None,
+        **({"trust_remote_code": True} if args.trust_remote_code else {}))
     model = FastLanguageModel.get_peft_model(
         model, r=args.rank, lora_alpha=args.alpha, lora_dropout=args.dropout,
         target_modules=["q_proj", "k_proj", "v_proj", "o_proj",
-                        "gate_proj", "up_proj", "down_proj"],
+                        "gate_proj", "up_proj", "down_proj",
+                        *filter(None, args.extra_targets.split(","))],
         bias="none", use_gradient_checkpointing="unsloth", random_state=args.seed)
 
     def render(batch):
-        return {"text": [tokenizer.apply_chat_template(m, tokenize=False) for m in batch["messages"]]}
+        return {"text": [tokenizer.apply_chat_template(m, tokenize=False, enable_thinking=False) for m in batch["messages"]]}
 
     ds = load_dataset("json", data_files={"train": args.train, "val": args.val})
     ds = ds.map(render, batched=True, remove_columns=ds["train"].column_names)
@@ -91,8 +97,20 @@ def main() -> None:
             eval_strategy="steps", eval_steps=args.eval_steps, eval_on_start=True,
             save_strategy="steps" if args.save_steps else "no", save_steps=args.save_steps or 500, save_total_limit=2,
             seed=args.seed, report_to="none"))
+    # Hybrid-reasoning templates prefill an empty think block. It is part of the
+    # prompt at inference, so keep it out of the loss.
+    response = "<|im_start|>assistant\n"
+    if response + "<think></think>" in ds["train"][0]["text"]:
+        response += "<think></think>"
     trainer = train_on_responses_only(
-        trainer, instruction_part="<|im_start|>user\n", response_part="<|im_start|>assistant\n")
+        trainer, instruction_part="<|im_start|>user\n", response_part=response)
+    row = trainer.train_dataset[0]
+    if "labels" in row:
+        kept = [t for t, l in zip(row["input_ids"], row["labels"]) if l != -100]
+        print("LOSS TEXT:", repr(getattr(tokenizer, "tokenizer", tokenizer).decode(kept))[:300])
+    model.print_trainable_parameters()
+    names = [n for n, p in model.named_parameters() if p.requires_grad]
+    print("TRAINED LAYER TYPES:", sorted({n.split(".lora_")[0].split(".layers.")[-1].split(".", 1)[-1] for n in names}))
 
     torch.cuda.reset_peak_memory_stats()
     t0 = time.time()
@@ -118,6 +136,8 @@ def main() -> None:
 
     model.save_pretrained(str(out / "adapter"))
     tokenizer.save_pretrained(str(out / "adapter"))
+    if args.gguf_lora:
+        model.save_pretrained_gguf(str(out / "gguf"), tokenizer, save_method="lora", quantization_method="q8_0")
     if not args.no_merge:
         model.save_pretrained_merged(str(out / "merged"), tokenizer, save_method="merged_16bit")
 
