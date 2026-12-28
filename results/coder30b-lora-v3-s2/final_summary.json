@@ -1,0 +1,41 @@
+{
+  "zero": {
+    "tasks": 36,
+    "greedy_pass@1": 0.4166666666666667,
+    "greedy_compile_rate": 0.8055555555555556,
+    "sampled_compile_rate": 0.0,
+    "per_category_greedy": {
+      "control": "1/4",
+      "json": "2/2",
+      "money": "2/4",
+      "scalar": "3/8",
+      "shape": "1/5",
+      "stdlib": "1/4",
+      "string": "5/9"
+    },
+    "failure_diagnostics": {
+      "runtime/test": 14,
+      "E001": 3,
+      "E002": 2,
+      "E018": 1,
+      "E007": 1
+    },
+    "passed_tasks_greedy": [
+      "active_names",
+      "bit_length",
+      "common_prefix",
+      "dedupe_adjacent",
+      "elevator_step",
+      "is_hex_color",
+      "json_flag",
+      "json_last_id",
+      "last_slash",
+      "months_to_pay",
+      "quote_wrap",
+      "refund_net",
+      "swap_halves",
+      "trailing_zeros",
+      "tribonacci"
+    ]
+  }
+}

@@ -270,3 +270,13 @@ How to read the scores: greedy pass@1, no language spec in the prompt, unless a 
 - Only errors from compiling the model's own code are shown, and an answer that compiles is final even if hidden tests fail. One exception for Holdout B: a call to a helper the prompt says is defined below the code is checked against the whole file, because compiling it alone reports a false "unknown function". That can reveal the helper's parameter types.
 - Queued: all three seeds of the 7B, Qwen3-Coder 30B, and Qwen4 35B from memory, plus both larger untrained models with the specification. Retry scores are reported separately from the single-attempt headline scores.
 - The sealed set is included, totals only. Its failures were not read when deciding to build this.
+
+## 2026-12-27: Qwen3-Coder 30B, three seeds
+
+| From memory, seeds 3407 / 1 / 2 | 55 functions | 30 programs | 36 sealed |
+|---|---|---|---|
+| Qwen2.5-Coder 7B v3 | 38 / 31 / 29 (mean 32.7) | 12 / 12 / 12 (12) | 15 / 15 / 13 (14.3) |
+| Qwen3-Coder 30B | 41 / 39 / 33 (37.7) | 19 / 19 / 19 (19) | 18 / 20 / 15 (17.7) |
+
+- The programs gain is clear: every seed scored 19 against 12. On the other two sets the means are higher but the ranges overlap (functions) or touch (sealed), so with three seeds those gains are likely rather than established.
+- With the specification in the prompt the 30B averages 31 of 55 and 16.3 of 30, below its scores from memory.
