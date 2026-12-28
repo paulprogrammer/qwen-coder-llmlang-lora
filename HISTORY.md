@@ -384,3 +384,6 @@ Up to three retries, only on answers that fail to compile. The error arm shows t
 - The question is `count` against `bare`. A difference from v3 would not isolate one cause, because the style, the repair examples, and the training length all changed.
 - Scored from memory and with compile-and-retry, by `scripts/round11.sh`. No pass with the specification: 2.1.0 has a different one, so it could not be compared with earlier results.
 - Modal prints a warning about kernel 4.19 on every run. It is the kernel their sandbox reports, the three v3 runs had it too, and they finished normally.
+- All six runs finished in 24 to 28 minutes each, without failures. New spend: $10.88 of the $14.18 ceiling, leaving about $3.30 of December credit. One launch was refused by Modal's app-creation rate limit and was repeated; starting four at once is too many.
+- Final validation loss, seeds 3407, 1, 2: `count` 0.370, 0.402, 0.373; `bare` 0.382, 0.403, 0.388. The answers contain different tokens, so these do not rank the versions.
+- A finished detached job can keep its GPU container alive. `cloud/stop_finished.sh` now stops each app once its log reports the job done.
