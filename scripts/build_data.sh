@@ -14,5 +14,6 @@ step uv run python scripts/build_repairs.py              # negative tests to rep
 step uv run python synth/translate_pool.py               # Python to llmlang, verified
 step uv run python synth/targeted.py                     # hand-written, verified
 step uv run python synth/loops.py                        # integer loops, verified
+step uv run python synth/coverage.py                     # rare features, verified; used with --coverage
 step uv run python scripts/build_sft.py "$@"
 sha256sum data/sft/train.jsonl data/sft/val.jsonl

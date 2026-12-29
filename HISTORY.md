@@ -422,3 +422,14 @@ Up to three retries, only on answers that fail to compile. The error arm shows t
 - AMD alone takes 28% less time than the current setup and leaves the NVIDIA card free. The model already lives in system memory, which the AMD GPU shares, so nothing crosses the PCIe bus.
 - One short run per setup, except the current one. Four matching answers do not prove identical scores. Before switching, rerun one saved benchmark on AMD and compare it task by task. Use one setup for all runs in a comparison.
 - `scripts/serve_moe.sh` is unchanged.
+
+## 2026-12-29: training examples for rarely shown features
+
+- Problem: of 2,563 distinct training answers, the built-in `map` appears in 7, `flt` in 6, `ju` in 6, `dict` in 5, and `fan` in 3. In round 11 the tasks that need `map`, `flt`, or `ju` failed on every seed with `@N`.
+- `synth/coverage.py` adds 288 checked examples: 20 kinds of function over 12 record types, less 9 dropped for overlap with benchmark helpers, and 57 written by hand (`synth/coverage_singles.txt`: strings, money, traps, JSON, dictionaries, `par`, `fan`, channels, small multi-function programs).
+- Expected values come from Python or were written by hand. Replacing each of the 529 expected values with a wrong one made its test fail every time.
+- `data/sft_v5` is `sft_count` plus two copies of each: 4,066 training rows, 494,688 answer tokens, same 33 validation rows. No existing row changed, so v5 against v4 with `@N` measures the new data alone. Build with `scripts/build_sft.py --style count --coverage 2 --out data/sft_v5`.
+- Distinct answers after the change: `map` 49, `flt` 51, `ju` 54, `dict` 32, `fan` 17, `par` 11, `pmap` 11, channels 12.
+- The gaps were chosen from failures on the function and program tasks, so gains there are partly by design. The sealed set is the fair test. Its tasks were used only by the automatic overlap filter.
+- No model has been trained on it.
+- `scripts/serve_moe.sh` now accepts several adapters, applied together at equal strength, and `DEVICE=amd`. `scripts/round12_local.sh` uses both: the average of the three `@N` seeds, then seed 3407 on the AMD GPU.

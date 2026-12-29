@@ -135,6 +135,8 @@ def main() -> None:
     ap.add_argument("--style", choices=("old", *STYLES), default="old",
                     help="rewrite answers in the 2.1 style, keeping (count) or dropping (bare) `@N` on calls")
     ap.add_argument("--targeted-repeat", type=int, default=2)
+    ap.add_argument("--coverage", type=int, default=0, metavar="N",
+                    help="add N copies of the rare-feature examples from synth/coverage.py (2.1 syntax, so use with --style)")
     ap.add_argument("--out", default=str(ROOT / "data" / "sft"))
     args = ap.parse_args()
     order = (lambda c: c) if args.callers_first else helpers_first
@@ -203,6 +205,15 @@ def main() -> None:
         train += made
     else:
         breaks = {}
+    # Last, so every other row matches a build without them and the two can be compared.
+    if args.coverage:
+        for r in map(json.loads, open(ROOT / "data" / "synth" / "coverage.jsonl")):
+            row = chat(r["prompt"] + "\n" + FORMAT_RULES, order(r["code"]), "coverage", r["id"])
+            row = row if args.style == "old" else restyle_row(row, args.style)
+            if row and sum(ntok(m["content"]) for m in row["messages"]) + 30 <= MAX_SEQ:
+                train += [row] * args.coverage
+            else:
+                skipped["coverage_dropped"] += 1
     rng.shuffle(train)
     rng.shuffle(val)
     for name, part in (("train", train), ("val", val)):

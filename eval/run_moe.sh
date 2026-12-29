@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Greedy llmlang benchmark for a model served with experts in system RAM.
-# Usage: eval/run_moe.sh <run_name> <model.gguf> [adapter.gguf]
+# Usage: eval/run_moe.sh <run_name> <model.gguf> [adapter.gguf[,adapter.gguf...]]
 #
 # CONDITIONS=zero skips the pass with the specification in the prompt.
 #
@@ -12,7 +12,7 @@ cd "$(dirname "$0")/.."
 eval "$(scripts/build_compiler.sh)"
 mkdir -p runs "results/$RUN"
 scripts/provenance.sh "$RUN" "$GGUF"
-[ -z "$LORA" ] || sha256sum "$LORA" | awk '{print $1}' > "results/$RUN/adapter_gguf.sha256"
+[ -z "$LORA" ] || sha256sum ${LORA//,/ } | awk '{print $1}' > "results/$RUN/adapter_gguf.sha256"
 scripts/serve_moe.sh "$GGUF" "$LORA" > "runs/server_$RUN.log" 2>&1 &
 trap 'podman rm -f llm-serve >/dev/null 2>&1 || true' EXIT
 scripts/wait_server.sh

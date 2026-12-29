@@ -1,0 +1,617 @@
+Write `: first_nonempty:str a:str b:str` returning a, or b when a is the empty string.
+: first_nonempty:str a:str b:str
+    ? = a "" b a
+@2 first_nonempty "x" "y" => "x" ;; @2 first_nonempty "" "y" => "y"
+###
+Write `: keep_left:str a:str b:str` returning its first argument unchanged and ignoring the second.
+: keep_left:str a:str b:str
+    $ a
+@2 keep_left "l" "r" => "l"
+###
+Write `: unit_price:money listed:money` returning the listed price unchanged.
+: unit_price:money listed:money
+    $ listed
+@1 unit_price 💰3.20 => 💰3.20
+###
+Write `: file_ext:str path:str` returning the text after the last dot, or "" when there is no dot. Use the standard library to search from the right.
+I str rfind
+
+: file_ext:str path:str
+    L at @2 rfind path "."
+    ? lt at 0
+        ""
+        ss path + at 1 - - sl path at 1
+@1 file_ext "a/b.tar.gz" => "gz" ;; @1 file_ext "README" => "" ;; @1 file_ext "x." => ""
+###
+Write `: base_name:str path:str` returning the part of a slash-separated path after the last slash, or the whole path when it has none.
+I str rfind
+
+: base_name:str path:str
+    L at + @2 rfind path "/" 1
+    ss path at - sl path at
+@1 base_name "/usr/lib/a.so" => "a.so" ;; @1 base_name "plain" => "plain"
+###
+Write `: setting:str text:str key:str` that finds key in text made of `name=value` entries separated by semicolons and returns its value, or "" when the key is absent.
+: setting:str text:str key:str
+    @3 setting_from text key 0
+
+: setting_from:str text:str key:str i:int
+    L entry sp text ";" i
+    ? = entry ""
+        ""
+        ? = sp entry "=" 0 key
+            sp entry "=" 1
+            @3 setting_from text key + i 1
+@2 setting "host=db;port=5432" "port" => "5432" ;; @2 setting "host=db" "user" => "" ;; @2 setting "a=1;b=2" "a" => "1"
+###
+Write `: snake_to_kebab:str s:str` returning s with every underscore turned into a hyphen. Look at one byte at a time.
+: snake_to_kebab:str s:str
+    @3 kebab_from s 0 ""
+
+: kebab_from:str s:str i:int out:str
+    ? = i sl s
+        out
+        L c ss s i 1
+        @3 kebab_from s + i 1 sc out ? = c "_" "-" c
+@1 snake_to_kebab "max_open_files" => "max-open-files" ;; @1 snake_to_kebab "" => ""
+###
+Write `: mask_card:str digits:str` returning the last four characters with a "*" in place of each earlier character. Shorter text is returned unchanged.
+I str repeat
+
+: mask_card:str digits:str
+    L hidden - sl digits 4
+    ? lt hidden 1
+        digits
+        sc @2 repeat "*" hidden ss digits hidden 4
+@1 mask_card "4111111111111234" => "************1234" ;; @1 mask_card "123" => "123"
+###
+Write `: initials:str full:str` returning the first letter of each word of a name whose words are separated by one space.
+: initials:str full:str
+    @3 initials_from full 0 ""
+
+: initials_from:str full:str i:int out:str
+    L part sp full " " i
+    ? = part ""
+        out
+        @3 initials_from full + i 1 sc out ss part 0 1
+@1 initials "ada king lovelace" => "akl" ;; @1 initials "bo" => "b"
+###
+Write `: between:str s:str open:str close:str` returning the text between the first occurrence of open and the next occurrence of close after it, or "" when either is missing.
+: between:str s:str open:str close:str
+    L start sf s open
+    ? lt start 0
+        ""
+        L from + start sl open
+        L rest ss s from - sl s from
+        L stop sf rest close
+        ? lt stop 0 "" ss rest 0 stop
+@3 between "id=<42>;" "<" ">" => "42" ;; @3 between "none" "<" ">" => "" ;; @3 between "a<b" "<" ">" => ""
+###
+Write `: count_text:int s:str pat:str` returning how many non-overlapping times the non-empty text pat occurs in s.
+: count_text:int s:str pat:str
+    @3 count_text_from s pat 0
+
+: count_text_from:int s:str pat:str acc:int
+    L at sf s pat
+    ? lt at 0
+        acc
+        L next + at sl pat
+        @3 count_text_from ss s next - sl s next pat + acc 1
+@2 count_text "abcabcab" "abc" => 2 ;; @2 count_text "zzz" "q" => 0 ;; @2 count_text "aaaa" "aa" => 2
+###
+Write `: table_cell:str name:str amount:int` returning name padded on the right to 8 characters, then amount padded on the left to 5.
+I str pad_left pad_right
+
+: table_cell:str name:str amount:int
+    sc @2 pad_right name 8 @2 pad_left str amount 5
+@2 table_cell "tea" 42 => "tea        42" ;; @2 table_cell "biscuits" 12345 => "biscuits12345"
+###
+Write `: clean_tag:str raw:str` returning raw without surrounding whitespace, or "none" when nothing is left.
+I str trim
+
+: clean_tag:str raw:str
+    L t @1 trim raw
+    ? = t "" "none" t
+@1 clean_tag "  red " => "red" ;; @1 clean_tag "   " => "none"
+###
+Write `: earlier_name:str a:str b:str` returning whichever of the two names sorts first by byte order. Use the standard library comparison.
+I str cmp
+
+: earlier_name:str a:str b:str
+    ? gt @2 cmp a b 0 b a
+@2 earlier_name "pear" "fig" => "fig" ;; @2 earlier_name "ant" "bee" => "ant" ;; @2 earlier_name "x" "x" => "x"
+###
+Write `: rule_line:str width:int` returning a line of width hyphens followed by a newline.
+I str repeat
+
+: rule_line:str width:int
+    sc @2 repeat "-" width "\n"
+@1 rule_line 3 => "---\n" ;; @1 rule_line 0 => "\n"
+###
+Write `: seconds_of:int clock:str` converting "MM:SS" to a number of seconds.
+I num int
+
+: seconds_of:int clock:str
+    L m @1 int sp clock ":" 0
+    L s @1 int sp clock ":" 1
+    + * m 60 s
+@1 seconds_of "02:30" => 150 ;; @1 seconds_of "00:07" => 7
+###
+Write `: product_of_list:int s:str` returning the product of positive integers separated by "x", such as "2x3x4".
+I num int
+
+: product_of_list:int s:str
+    @3 product_from s 0 1
+
+: product_from:int s:str i:int acc:int
+    L part sp s "x" i
+    ? = part ""
+        acc
+        @3 product_from s + i 1 * acc @1 int part
+@1 product_of_list "2x3x4" => 24 ;; @1 product_of_list "7" => 7
+###
+Write `: largest_in:int s:str` returning the largest of the space-separated positive integers in s, or 0 for empty text.
+I num int
+
+: largest_in:int s:str
+    @3 largest_from s 0 0
+
+: largest_from:int s:str i:int best:int
+    L part sp s " " i
+    ? = part ""
+        best
+        L v @1 int part
+        @3 largest_from s + i 1 ? gt v best v best
+@1 largest_in "4 19 7" => 19 ;; @1 largest_in "" => 0
+###
+Write `: port_or:int s:str` returning s as a port number, or 8080 when s is not a number or is outside 1 to 65535. Check the standard library's last error right after parsing.
+I num int
+I err code
+
+: port_or:int s:str
+    L p @1 int s
+    L bad @0 code
+    ? | ne bad 0 | lt p 1 gt p 65535
+        8080
+        p
+@1 port_or "443" => 443 ;; @1 port_or "abc" => 8080 ;; @1 port_or "70000" => 8080
+###
+Write `: is_whole:bool s:str` returning 1 when s parses as an integer and 0 otherwise.
+I num int
+I err code
+
+: is_whole:bool s:str
+    L v @1 int s
+    = @0 code 0
+@1 is_whole "12" => 1 ;; @1 is_whole "1x" => 0
+###
+Write `: amount_or_zero:money s:str` reading s as money, with 💰0 when it is not valid.
+I num money
+I err code
+
+: amount_or_zero:money s:str
+    L m @1 money s
+    ? = @0 code 0 m 💰0
+@1 amount_or_zero "12.50" => 💰12.50 ;; @1 amount_or_zero "free" => 💰0
+###
+Write `: pay_for:money hourly:money hours:int` returning hourly pay times a whole number of hours. A plain integer count scales money with `*`; `💰*` is only for money times money.
+: pay_for:money hourly:money hours:int
+    * hourly hours
+@2 pay_for 💰18.25 4 => 💰73.00 ;; @2 pay_for 💰9.99 0 => 💰0
+###
+Write `: pack_cost:money each:money count:int fee:money` returning count items at each plus one flat fee.
+: pack_cost:money each:money count:int fee:money
+    💰+ * each count fee
+@3 pack_cost 💰1.10 12 💰2.50 => 💰15.70 ;; @3 pack_cost 💰1.10 0 💰2.50 => 💰2.50
+###
+Write `: monthly:money yearly:money` returning a yearly amount divided into 12 equal parts, truncated to four decimals. A plain integer divides money with `/`.
+: monthly:money yearly:money
+    / yearly 12
+@1 monthly 💰120.00 => 💰10.00 ;; @1 monthly 💰100.00 => 💰8.3333
+###
+Write `: convert:money amount:money rate:money` returning amount times an exchange rate. Both are money, so use `💰*`.
+: convert:money amount:money rate:money
+    💰* amount rate
+@2 convert 💰200.00 💰1.0850 => 💰217.00 ;; @2 convert 💰10.00 💰0.50 => 💰5.00
+###
+Write `: rate_of:money part:money whole:money` returning part divided by whole as a money-scaled ratio, or 💰0 when whole is zero.
+: rate_of:money part:money whole:money
+    ? = whole 💰0
+        💰0
+        💰/ part whole
+@2 rate_of 💰25.00 💰200.00 => 💰0.1250 ;; @2 rate_of 💰5.00 💰0 => 💰0
+###
+Write `: commission:money sale:money pct:int` returning pct percent of a sale, where pct is a whole number.
+: commission:money sale:money pct:int
+    / * sale pct 100
+@2 commission 💰250.00 8 => 💰20.00 ;; @2 commission 💰99.00 0 => 💰0
+###
+Write `: price_tag:str p:money` returning "$" followed by the price with four decimals, or "free" when it is zero.
+: price_tag:str p:money
+    ? = p 💰0
+        "free"
+        sc "$" 💰str p
+@1 price_tag 💰4.5 => "$4.5000" ;; @1 price_tag 💰0 => "free"
+###
+Write `: capped:money spend:money cap:money` returning the smaller of the two amounts.
+: capped:money spend:money cap:money
+    ? gt spend cap cap spend
+@2 capped 💰80.00 💰50.00 => 💰50.00 ;; @2 capped 💰12.00 💰50.00 => 💰12.00
+###
+Write `: tiered_fee:money volume:money` charging 2% on the first 💰1000 and 1% on anything above it.
+: tiered_fee:money volume:money
+    ? le volume 💰1000
+        💰* volume 💰0.02
+        💰+ 💰20 💰* 💰- volume 💰1000 💰0.01
+@1 tiered_fee 💰500.00 => 💰10.00 ;; @1 tiered_fee 💰3000.00 => 💰40.00 ;; @1 tiered_fee 💰1000.00 => 💰20.00
+###
+Write `: must_positive:int n:int` that panics with "not positive" when n is below 1 and otherwise returns n. Then write `: safe_positive:int n:int` returning must_positive of n, or -1 when it panics.
+: must_positive:int n:int
+    . ?! lt n 1 ! "not positive"
+      n
+
+: safe_positive:int n:int
+    ^ @1 must_positive n -1
+@1 safe_positive 5 => 5 ;; @1 safe_positive 0 => -1
+###
+Write `: ratio_or:int a:int b:int fallback:int` returning a / b, trapping the panic from a zero divisor and returning fallback instead.
+: ratio_or:int a:int b:int fallback:int
+    ^ / a b fallback
+@3 ratio_or 12 4 -1 => 3 ;; @3 ratio_or 12 0 -1 => -1
+###
+Write `: open_name:str id:int` that panics with "unknown id" unless id is 1 ("north") or 2 ("south"). Then write `: name_or_blank:str id:int` that calls it inside a trap and returns "" on a panic.
+: open_name:str id:int
+    match id 2
+        1 "north"
+        2 "south"
+        ! "unknown id"
+
+: name_or_blank:str id:int
+    ^ @1 open_name id ""
+@1 name_or_blank 2 => "south" ;; @1 name_or_blank 9 => ""
+###
+Write `: twice_or_zero:int n:int` that doubles n through a helper which panics when n is over 100, and returns 0 if the helper panics.
+: strict_double:int n:int
+    ? gt n 100
+        ! "too large"
+        * n 2
+
+: twice_or_zero:int n:int
+    ^ @1 strict_double n 0
+@1 twice_or_zero 50 => 100 ;; @1 twice_or_zero 101 => 0
+###
+Write `: order_city:str js:str` returning the "city" string inside the "address" object of a JSON order, or "" when there is no address.
+I json parse has get_obj get_str
+
+: order_city:str js:str
+    L h @1 parse js
+    ? @2 has $ h "address"
+        @2 get_str @2 get_obj $ h "address" "city"
+        ""
+@1 order_city "{\"id\":4,\"address\":{\"city\":\"Oslo\"}}" => "Oslo" ;; @1 order_city "{\"id\":4}" => ""
+###
+Write `: sum_scores:int js:str` returning the sum of the integers in the "scores" array of a JSON object.
+I json parse get_arr arr_len arr_get as_int
+
+: sum_scores:int js:str
+    L scores @2 get_arr @1 parse js "scores"
+    @4 sum_scores_from $ scores @1 arr_len $ scores 0 0
+
+: sum_scores_from:int scores:handle n:int i:int acc:int
+    ? = i n
+        acc
+        @4 sum_scores_from $ scores n + i 1 + acc @1 as_int @2 arr_get $ scores i
+@1 sum_scores "{\"scores\":[3,4,10]}" => 17 ;; @1 sum_scores "{\"scores\":[]}" => 0
+###
+Write `: retries_of:int js:str` returning the integer "retries" of a JSON object, or 3 when the key is absent.
+I json parse has get_int
+
+: retries_of:int js:str
+    L h @1 parse js
+    ? @2 has $ h "retries"
+        @2 get_int $ h "retries"
+        3
+@1 retries_of "{\"retries\":7}" => 7 ;; @1 retries_of "{}" => 3
+###
+Write `: first_tag:str js:str` returning the first string of a JSON array, or "untagged" when it is empty.
+I json parse arr_len arr_get as_str
+
+: first_tag:str js:str
+    L tags @1 parse js
+    ? = @1 arr_len $ tags 0
+        "untagged"
+        @1 as_str @2 arr_get $ tags 0
+@1 first_tag "[\"new\",\"sale\"]" => "new" ;; @1 first_tag "[]" => "untagged"
+###
+Write `: most_common:str text:str` returning the word that occurs most often in space-separated text. The word seen first wins a tie. Count with a dictionary.
+I dict new set_int get_int get_int_or key_at len
+
+: most_common:str text:str
+    L counts @0 new
+    . @3 tally_words $ counts text 0
+      @4 most_from $ counts 1 0 @1 len $ counts
+
+: tally_words:int counts:handle text:str i:int
+    L w sp text " " i
+    ?! ne w ""
+        . @3 set_int $ counts w + @3 get_int_or $ counts w 0 1
+          @3 tally_words $ counts text + i 1
+
+: most_from:str counts:handle i:int best:int n:int
+    ? ge i n
+        @2 key_at $ counts best
+        L here @2 get_int $ counts @2 key_at $ counts i
+        L top @2 get_int $ counts @2 key_at $ counts best
+        @4 most_from $ counts + i 1 ? gt here top i best n
+@1 most_common "a b b c a b" => "b" ;; @1 most_common "x y" => "x"
+###
+Write `: price_lookup:money sku:str` that stores "nut" at 💰0.15 and "bolt" at 💰0.40 in a dictionary and returns the price of sku, or 💰1.00 when it is not listed.
+I dict new set_money get_money_or
+
+: price_lookup:money sku:str
+    L prices @0 new
+    . @3 set_money $ prices "nut" 💰0.15
+    . @3 set_money $ prices "bolt" 💰0.40
+      @3 get_money_or $ prices sku 💰1.00
+@1 price_lookup "bolt" => 💰0.40 ;; @1 price_lookup "gear" => 💰1.00
+###
+Write `: has_repeat:bool text:str` returning 1 when any word of space-separated text appears twice. Remember seen words in a dictionary.
+I dict new has set_int
+
+: has_repeat:bool text:str
+    @3 repeat_from @0 new text 0
+
+: repeat_from:bool seen:handle text:str i:int
+    L w sp text " " i
+    ? = w ""
+        0
+        ? @2 has $ seen w
+            1
+            . @3 set_int $ seen w 1
+              @3 repeat_from $ seen text + i 1
+@1 has_repeat "a b a" => 1 ;; @1 has_repeat "a b c" => 0
+###
+Write `: area_and_edge:int w:int h:int` that computes the area and the perimeter of a rectangle in two parallel branches, at most 2 at a time, and returns their sum. Use `par`.
+: area_and_edge:int w:int h:int
+    par 2 2
+        area * w h
+        edge * 2 + w h
+        + area edge
+@2 area_and_edge 3 4 => 26 ;; @2 area_and_edge 1 1 => 5
+###
+Write `: three_way:str a:int b:int c:int` that turns three integers into text in three parallel branches and returns them joined by "/". Use `par`.
+: three_way:str a:int b:int c:int
+    par 3 3
+        x str a
+        y str b
+        z str c
+        sc x sc "/" sc y sc "/" z
+@3 three_way 1 20 3 => "1/20/3"
+###
+Write `: quote_total:money base:money qty:int` that computes the goods price and a 5% handling charge on base in parallel and returns their total. Use `par` with a limit of 2.
+: goods:money base:money qty:int
+    * base qty
+
+: handling:money base:money
+    💰* base 💰0.05
+
+: quote_total:money base:money qty:int
+    par 2 2
+        g @2 goods base qty
+        h @1 handling base
+        💰+ g h
+@2 quote_total 💰20.00 3 => 💰61.00
+###
+Write `: cubes_total:int n:int` returning the sum of i * i * i for i from 0 up to but not including n, one task per i and at most 4 at a time. Use `fan`.
+: cube:int x:int
+    * x * x x
+
+: cubes_total:int n:int
+    fan 4 n i
+        @1 cube i
+        acc v 0
+        + acc v
+@1 cubes_total 4 => 36 ;; @1 cubes_total 0 => 0
+###
+Write `: labels_in_order:str n:int` that builds the texts "t0;", "t1;", and so on up to n of them in parallel and joins them in index order. Use `fan` with a limit of 3.
+: labels_in_order:str n:int
+    fan 3 n i
+        sc "t" sc str i ";"
+        acc piece ""
+        sc acc piece
+@1 labels_in_order 3 => "t0;t1;t2;" ;; @1 labels_in_order 0 => ""
+###
+Write `: queue_sum:int n:int` that sends the integers 1 to n through a bounded channel, closes it, and returns the sum of what is received. The channel must hold all of them. n is at most 100.
+: queue_sum:int n:int
+    L q chan int 100
+    . @3 fill_queue $ q 1 n
+    . cclose $ q
+      @2 drain_queue $ q 0
+
+: fill_queue:int q:chan:int i:int n:int
+    ?! le i n
+        . csend $ q i
+          @3 fill_queue $ q + i 1 n
+
+: drain_queue:int q:chan:int acc:int
+    ? = sl $ q 0
+        acc
+        L v crecv $ q
+        @2 drain_queue $ q + acc v
+@1 queue_sum 4 => 10 ;; @1 queue_sum 0 => 0
+###
+Write `: relay_words:str text:str` where one parallel branch sends each space-separated word into a channel of capacity 2 and closes it, and the other receives them and joins them with "+". A parameter's channel type is written `chan:str`. Use `par`.
+I err code
+
+: relay_words:str text:str
+    L q chan str 2
+    par 2 2
+        sent @3 send_words $ q text 0
+        got @2 join_words $ q ""
+        got
+
+: send_words:int q:chan:str text:str i:int
+    L w sp text " " i
+    ? = w ""
+        cclose $ q
+        . csend $ q w
+          @3 send_words $ q text + i 1
+
+: join_words:str q:chan:str out:str
+    L w crecv $ q
+    ? ne @0 code 0
+        out
+        @2 join_words $ q ? = out "" w sc out sc "+" w
+@1 relay_words "a b c d" => "a+b+c+d" ;; @1 relay_words "solo" => "solo"
+###
+Declare the shape `# Job id:int cost:int` exactly as written, then write `: run_jobs:int n:int` where one parallel branch sends n Job instances (one row each, id i and cost i * 10) into a channel of capacity 4 and closes it, and the other receives them and adds up the costs. Use `par`.
+# Job id:int cost:int
+
+I err code
+
+: run_jobs:int n:int
+    L q chan Job 4
+    par 2 2
+        sent @3 send_jobs_from $ q 0 n
+        total @2 add_costs $ q 0
+        total
+
+: send_jobs_from:int q:chan:Job i:int n:int
+    ? ge i n
+        cclose $ q
+        L j N Job 1
+        . S j.id i
+        . S j.cost * i 10
+        . csend $ q > j
+          @3 send_jobs_from $ q + i 1 n
+
+: add_costs:int q:chan:Job acc:int
+    L j crecv $ q
+    ? ne @0 code 0
+        acc
+        @2 add_costs $ q + acc j.cost
+@1 run_jobs 5 => 100 ;; @1 run_jobs 0 => 0
+###
+Declare the shape `# Tally hits:int misses:int` exactly as written, then write `: score:int marks:str` that counts "x" (hit) and "o" (miss) characters in marks using one Tally row as mutable state, and returns hits minus misses.
+# Tally hits:int misses:int
+
+: score:int marks:str
+    L t N Tally 1
+    . @3 score_from t marks 0
+      - t.hits t.misses
+
+: score_from:int t:Tally marks:str i:int
+    ?! lt i sl marks
+        . ? = ss marks i 1 "x"
+            S t.hits + t.hits 1
+            S t.misses + t.misses 1
+          @3 score_from t marks + i 1
+@1 score "xxox" => 2 ;; @1 score "" => 0
+###
+Declare the shape `# Account owner:str balance:money open:bool` exactly as written, then write `: withdraw:int a:Account amount:money` that lowers the row-0 balance and returns 1, or returns 0 without changing anything when the account is closed or the balance is too small. Use early returns. Also write `: demo_balance:money amount:money` that opens an account with 💰100.00, withdraws amount, and returns the balance left.
+# Account owner:str balance:money open:bool
+
+: withdraw:int a:Account amount:money
+    . ?! = a.open 0 R 0
+    . ?! gt amount a.balance R 0
+    . S a.balance 💰- a.balance amount
+      1
+
+: demo_balance:money amount:money
+    L a N Account 1
+    . S a.owner "kim"
+    . S a.balance 💰100.00
+    . S a.open 1
+    . @2 withdraw a amount
+      a.balance
+@1 demo_balance 💰30.00 => 💰70.00 ;; @1 demo_balance 💰130.00 => 💰100.00
+###
+Write `: roman_small:str n:int` returning the Roman numeral of n for 1 to 39, built by a helper that subtracts the largest value that fits.
+: roman_small:str n:int
+    ? = n 0
+        ""
+        L step @1 roman_step n
+        sc @1 roman_mark step @1 roman_small - n step
+
+: roman_step:int n:int
+    ? ge n 10 10 ? = n 9 9 ? ge n 5 5 ? = n 4 4 1
+
+: roman_mark:str v:int
+    match v 4
+        10 "X"
+        9 "IX"
+        5 "V"
+        4 "IV"
+        "I"
+@1 roman_small 14 => "XIV" ;; @1 roman_small 39 => "XXXIX" ;; @1 roman_small 8 => "VIII"
+###
+Write `: eval_rpn:int s:str` evaluating space-separated tokens where "+" and "-" act on the running value and the next number, reading left to right (for example "10 - 3 + 5" gives 12).
+I num int
+
+: eval_rpn:int s:str
+    @3 eval_from s 1 @1 int sp s " " 0
+
+: eval_from:int s:str i:int acc:int
+    L op sp s " " i
+    ? = op ""
+        acc
+        L v @1 int sp s " " + i 1
+        @3 eval_from s + i 2 @3 apply_op op acc v
+
+: apply_op:int op:str a:int b:int
+    ? = op "+" + a b - a b
+@1 eval_rpn "10 - 3 + 5" => 12 ;; @1 eval_rpn "8" => 8
+###
+Write `: run_lengths:str s:str` returning each run of equal characters as the character followed by the run length, so "aaab" gives "a3b1".
+: run_lengths:str s:str
+    @3 runs_from s 0 ""
+
+: runs_from:str s:str i:int out:str
+    ? = i sl s
+        out
+        L n @3 run_size s i 1
+        @3 runs_from s + i n sc out sc ss s i 1 str n
+
+: run_size:int s:str i:int n:int
+    ? & lt + i n sl s = ss s + i n 1 ss s i 1
+        @3 run_size s i + n 1
+        n
+@1 run_lengths "aaab" => "a3b1" ;; @1 run_lengths "" => "" ;; @1 run_lengths "xyy" => "x1y2"
+###
+Write `: brackets_ok:bool s:str` returning 1 when every "(" in s has a matching later ")" and no ")" comes first. Other characters are ignored.
+: brackets_ok:bool s:str
+    @3 depth_ok s 0 0
+
+: depth_ok:bool s:str i:int depth:int
+    . ?! lt depth 0 R 0
+      ? = i sl s
+        = depth 0
+        @3 depth_ok s + i 1 + depth @1 depth_step ss s i 1
+
+: depth_step:int c:str
+    ? = c "(" 1 ? = c ")" -1 0
+@1 brackets_ok "a(b(c)d)" => 1 ;; @1 brackets_ok ")(" => 0 ;; @1 brackets_ok "((" => 0
+###
+Write `: version_newer:bool a:str b:str` returning 1 when version a ("major.minor.patch") is later than version b.
+I num int
+
+: version_newer:bool a:str b:str
+    @3 newer_from a b 0
+
+: newer_from:bool a:str b:str i:int
+    ? = i 3
+        0
+        L x @1 int sp a "." i
+        L y @1 int sp b "." i
+        ? = x y
+            @3 newer_from a b + i 1
+            gt x y
+@2 version_newer "1.10.0" "1.9.3" => 1 ;; @2 version_newer "2.0.0" "2.0.0" => 0 ;; @2 version_newer "0.9.9" "1.0.0" => 0
+###
+Write `: hex_byte:str n:int` returning n (0 to 255) as two lowercase hexadecimal digits.
+: hex_byte:str n:int
+    sc @1 hex_digit / n 16 @1 hex_digit % n 16
+
+: hex_digit:str d:int
+    ss "0123456789abcdef" d 1
+@1 hex_byte 255 => "ff" ;; @1 hex_byte 10 => "0a"
