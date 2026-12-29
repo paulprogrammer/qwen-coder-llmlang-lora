@@ -289,7 +289,7 @@
 - id: modpow
   category: scalar
   prompt: |
-    Write `: modpow:int b:int e:int m:int` returning (b^e) mod m for non-negative b, e and m > 1, using fast exponentiation so e up to 1000000000 finishes instantly. Note: llmlang has no modulo operator.
+    Write `: modpow:int b:int e:int m:int` returning (b^e) mod m for non-negative b, e and m > 1, using fast exponentiation so e up to 1000000000 finishes instantly.
   solution: |
     : imod:int a:int m:int
         - $ a * / $ a $ m $ m

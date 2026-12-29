@@ -450,3 +450,11 @@ Up to three retries, only on answers that fail to compile. The error arm shows t
 - Next full round: serve all runs on AMD, including a rerun of the v4 `@N` seeds as the baseline.
 - `scripts/provenance.sh` always recorded the CUDA image. It now records the device and image in use, and the AMD run's file is corrected.
 - Approved for the start of the next full round: remove the note in the `modpow` prompt that llmlang has no modulo operator. It has been false since 2.0.
+
+## 2026-12-29: round 13, training on the rare-feature data (running)
+
+- Question: does `data/sft_v5` (the v4 `@N` data plus 288 new examples, twice each) improve Qwen3-Coder 30B? One Modal run, `coder30b-lora-v5`: seed 3407, 1.5 epochs, same settings as v4.
+- Cost: about $2 expected at $4.09 per hour. A 42-minute limit without retries caps it below $3, within the $3.30 left under the author's ceiling.
+- The `modpow` prompt no longer says that llmlang has no modulo operator. The benchmark therefore differs from rounds up to 12 on that one task.
+- Because of that change and the move to the AMD GPU, the three v4 `@N` seeds are scored again. Runs of this round end in `-r13` and are comparable only with each other. Script: `scripts/round13.sh`.
+- One seed can only show a large effect: the three v4 seeds ranged from 69 to 78 of 121 in round 11.
