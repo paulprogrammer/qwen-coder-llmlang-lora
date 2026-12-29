@@ -458,3 +458,20 @@ Up to three retries, only on answers that fail to compile. The error arm shows t
 - The `modpow` prompt no longer says that llmlang has no modulo operator. The benchmark therefore differs from rounds up to 12 on that one task.
 - Because of that change and the move to the AMD GPU, the three v4 `@N` seeds are scored again. Runs of this round end in `-r13` and are comparable only with each other. Script: `scripts/round13.sh`.
 - One seed can only show a large effect: the three v4 seeds ranged from 69 to 78 of 121 in round 11.
+
+### Round 13 results
+
+- Qwen3-Coder 30B, one attempt from memory, all served from the AMD GPU:
+
+| Run | Functions (55) | Programs (30) | Sealed (36) | Total (121) | Compiles (121) |
+|---|---|---|---|---|---|
+| v4 with `@N`, seed 3407 | 37 | 19 | 21 | 77 | 92 |
+| v4 with `@N`, seed 1 | 38 | 14 | 19 | 71 | 87 |
+| v4 with `@N`, seed 2 | 34 | 16 | 21 | 71 | 89 |
+| v5, rare-feature data, seed 3407 | 46 | 14 | 21 | 81 | 95 |
+
+- Functions improve: 46 against 34 to 38, and above every earlier 30B run (best 41). Programs sit at the bottom of the baseline range and the sealed set is level with its top. The total is 4 above the same seed and 8 above the baseline mean (p = 0.13), so this is not proof of a general gain.
+- The gain is on the set whose failures chose the examples. `user_age` (`ju`), `count_out_of_stock` (`flt`), `modpow`, `parse_sum`, `sum_csv`, and `trap_risky` pass, all of which failed on all three baseline seeds. The sealed set does not confirm that it carries over.
+- Still failing: `double_qty` has the right structure but calls the invented `map_col` instead of `map`; `make_squares` writes out rows one by one until the token limit instead of looping; `binom` recurses without advancing its counter. Programs still fail mostly on operand counts and on bodies that start with a bare name.
+- Training took 1,550 s of container time and $1.78. About $1.50 of the author's ceiling is left, less than one more run. No containers are running.
+- Next: more multi-function programs in the data, since 57 hand-written singles and the generated reports did not move that set. Then three seeds of the final dataset.
