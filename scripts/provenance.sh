@@ -21,7 +21,8 @@ cat > "$ROOT/results/$RUN/provenance.json" <<JSON
   "pepperminto_commit": "$(rev "$ROOT/../pepperminto-enhanced")",
   "gguf": "$(basename "$GGUF")",
   "gguf_sha256": "$(sha256sum "$GGUF" | cut -d' ' -f1)",
-  "serve_image": "$(podman image inspect ghcr.io/ggml-org/llama.cpp:server-cuda --format '{{.Digest}}' 2>/dev/null)",
+  "serve_device": "${DEVICE:-nvidia}",
+  "serve_image": "$(podman image inspect "${LLAMA_IMAGE:-ghcr.io/ggml-org/llama.cpp:server-$([ "${DEVICE:-nvidia}" = amd ] && echo vulkan || echo cuda)}" --format '{{.Digest}}' 2>/dev/null)",
   "tasks_sha256": "$(sha256sum "$ROOT/eval/llmlang/tasks.yaml" | cut -d' ' -f1)",
   "spec_sha256": "$(sha256sum "$ROOT/work/llmlang/LLM_SPEC.md" | cut -d' ' -f1)"
 }

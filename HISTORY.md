@@ -433,3 +433,20 @@ Up to three retries, only on answers that fail to compile. The error arm shows t
 - The gaps were chosen from failures on the function and program tasks, so gains there are partly by design. The sealed set is the fair test. Its tasks were used only by the automatic overlap filter.
 - No model has been trained on it.
 - `scripts/serve_moe.sh` now accepts several adapters, applied together at equal strength, and `DEVICE=amd`. `scripts/round12_local.sh` uses both: the average of the three `@N` seeds, then seed 3407 on the AMD GPU.
+
+## 2026-12-29: round 12, averaging adapters does not help, and the AMD GPU is usable
+
+- No training. Qwen3-Coder 30B, one attempt from memory, on functions (55), programs (30), sealed (36):
+
+| Run | Functions | Programs | Sealed | Total (121) |
+|---|---|---|---|---|
+| v4 with `@N`, seeds 3407, 1, 2 | 38, 38, 35 | 18, 16, 15 | 22, 21, 19 | 78, 75, 69 |
+| Those three adapters averaged | 37 | 16 | 18 | 71 |
+| Seed 3407 served from the AMD GPU | 37 | 19 | 22 | 78 |
+
+- Averaging lands below the mean of the three seeds (74), within seed variation. Dropped.
+- AMD Radeon 860M through Vulkan: same total as NVIDIA plus CPU, about 6 minutes against 10, and 17.1 against 9.6 tokens per second per request. Its load was up to 98% with the NVIDIA card at 0%, measured in a separate short run with the same settings.
+- The two setups are not interchangeable task by task. 38 of 121 answers differ in wording, and 8 tasks change result, 4 in each direction. Serve every run in a comparison the same way. The same 8 flips also show how little a difference of a few tasks between two single runs means.
+- Next full round: serve all runs on AMD, including a rerun of the v4 `@N` seeds as the baseline.
+- `scripts/provenance.sh` always recorded the CUDA image. It now records the device and image in use, and the AMD run's file is corrected.
+- Approved for the start of the next full round: remove the note in the `modpow` prompt that llmlang has no modulo operator. It has been false since 2.0.
